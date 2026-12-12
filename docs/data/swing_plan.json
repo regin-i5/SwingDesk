@@ -1,8 +1,9 @@
 {
   "meta": {
-    "generated_at_ist": "12 Dec 2026, 10:17 PM IST",
-    "generated_at_iso": "2026-12-12T22:17:11+05:30",
-    "model": "gemini-4-hydrogen",
+    "signal_date": "2026-12-11",
+    "generated_at_ist": "12 Dec 2026, 11:25 PM IST",
+    "generated_at_iso": "2026-12-12T23:25:37+05:30",
+    "model": "gemini-3.5-flash-lite, gemini-4-hydrogen",
     "capital_inr": 10000.0,
     "max_net_risk_inr": 500.0,
     "broker": "Zerodha",
@@ -16,24 +17,1144 @@
         "dp_per_sell_day": 23.6
       }
     },
-    "watchlist": [
-      "MOTHERSON.NS",
-      "EICHERMOT.NS",
-      "TVSMOTOR.NS",
-      "BAJAJ-AUTO.NS"
-    ]
+    "max_ai_candidates": 6,
+    "pinned_watchlist": [],
+    "scan_summary": {
+      "summary_text": "Scanned 100 stocks → 6 Shortlisted → 3 READY NOW",
+      "total_scanned": 100,
+      "ohlcv_fetched": 100,
+      "qualifying_count": 26,
+      "shortlisted_count": 6,
+      "ready_now_count": 3,
+      "wait_count": 3,
+      "avoid_count": 0,
+      "setup_counts": {
+        "BREAKOUT": 1,
+        "RETEST": 21,
+        "SUPPORT_BOUNCE": 4
+      }
+    }
   },
   "stocks": [
     {
-      "ticker": "MOTHERSON.NS",
-      "symbol": "MOTHERSON",
-      "name": "SAMVRDHNA MTHRSN INTL LTD",
+      "ticker": "INDIGO.NS",
+      "symbol": "INDIGO",
+      "name": "InterGlobe Aviation Ltd.",
+      "industry": "Services",
+      "is_pinned": false,
+      "swing_score": 84.3,
+      "best_rr": 3.98,
+      "primary_setup": "BREAKOUT",
+      "setup_events": [
+        {
+          "setup_type": "BREAKOUT",
+          "timeframe": "Weekly",
+          "line_key": "weekly_resistance",
+          "line_level": 5820.0,
+          "touches": 7,
+          "distance_pct": 0.0,
+          "note": "Broke above Weekly resistance (₹5,820.00, +0.00%) on 1.62x vol."
+        },
+        {
+          "setup_type": "BREAKOUT",
+          "timeframe": "Daily",
+          "line_key": "daily_resistance",
+          "line_level": 5767.16,
+          "touches": 14,
+          "distance_pct": 0.92,
+          "note": "Broke above Daily resistance (₹5,767.16, +0.92%) on 1.62x vol."
+        }
+      ],
+      "trendlines": {
+        "monthly_resistance": {
+          "timeframe": "Monthly",
+          "kind": "resistance",
+          "color": "red",
+          "origin_date": "2022-01-31",
+          "x1_date": "2025-11-30",
+          "y1": 5970.0,
+          "x2_date": "2026-12-31",
+          "y2": 5820.0,
+          "slope_per_day": -0.3787878787878788,
+          "intercept": 6499.924242424242,
+          "y_today": 5827.58,
+          "touches": 4,
+          "distance_pct": -0.13
+        },
+        "monthly_support": {
+          "timeframe": "Monthly",
+          "kind": "support",
+          "color": "red",
+          "origin_date": "2022-01-31",
+          "x1_date": "2023-03-31",
+          "y1": 1807.6,
+          "x2_date": "2026-03-31",
+          "y2": 3895.2,
+          "slope_per_day": 1.904748726073736,
+          "intercept": 999.9818875397965,
+          "y_today": 4380.91,
+          "touches": 4,
+          "distance_pct": 32.85
+        },
+        "weekly_resistance": {
+          "timeframe": "Weekly",
+          "kind": "resistance",
+          "color": "purple",
+          "origin_date": "2024-12-20",
+          "x1_date": "2025-10-24",
+          "y1": 5950.0,
+          "x2_date": "2026-12-11",
+          "y2": 5820.0,
+          "slope_per_day": -0.31476997578692495,
+          "intercept": 6046.949152542373,
+          "y_today": 5820.0,
+          "touches": 7,
+          "distance_pct": 0.0
+        },
+        "weekly_support": {
+          "timeframe": "Weekly",
+          "kind": "support",
+          "color": "purple",
+          "origin_date": "2024-12-20",
+          "x1_date": "2026-03-27",
+          "y1": 3895.2,
+          "x2_date": "2026-10-23",
+          "y2": 4464.4,
+          "slope_per_day": 2.7104759579613096,
+          "intercept": 2642.9600585937496,
+          "y_today": 4597.21,
+          "touches": 4,
+          "distance_pct": 26.6
+        },
+        "daily_resistance": {
+          "timeframe": "Daily",
+          "kind": "resistance",
+          "color": "blue",
+          "origin_date": "2026-06-11",
+          "x1_date": "2026-07-03",
+          "y1": 5476.5,
+          "x2_date": "2026-11-11",
+          "y2": 5713.0,
+          "slope_per_day": 1.8053435114503817,
+          "intercept": 5436.782442748092,
+          "y_today": 5767.16,
+          "touches": 14,
+          "distance_pct": 0.92
+        },
+        "daily_support": {
+          "timeframe": "Daily",
+          "kind": "support",
+          "color": "blue",
+          "origin_date": "2026-06-11",
+          "x1_date": "2026-10-23",
+          "y1": 4464.4,
+          "x2_date": "2026-12-03",
+          "y2": 5429.0,
+          "slope_per_day": 23.526831650152438,
+          "intercept": 1311.8044612233234,
+          "y_today": 5617.21,
+          "touches": 14,
+          "distance_pct": 3.61
+        }
+      },
       "indicators": {
         "candle_date": "2026-12-11",
+        "last_open": 5631.0,
+        "last_close": 5820.0,
+        "prev_close": 5664.0,
+        "day_change": 156.0,
+        "day_change_pct": 2.75,
+        "is_green": true,
+        "high_52w": 5820.0,
+        "low_52w": 3895.2,
+        "ema_20": 5556.99,
+        "sma_50": 5198.15,
+        "sma_200": 4892.38,
+        "rsi_14": 67.51,
+        "atr_14": 133.78,
+        "atr_pct": 2.3,
+        "today_volume": 1243133,
+        "avg_volume_20d": 765353,
+        "volume_vs_20d_avg": 1.62,
+        "swing_high_20d": 5820.0,
+        "swing_low_20d": 5409.0,
+        "swing_high_60d": 5820.0,
+        "swing_low_60d": 4464.4
+      },
+      "levels": {
+        "sl_1": 5463.35,
+        "sl_2": 5619.4,
+        "entry_1": 5617.2,
+        "entry_2": 5853.45,
+        "target_1": 6066.05,
+        "target_2": 6368.35,
+        "sr_lines": {
+          "monthly_support": 4380.9,
+          "weekly_support": 4597.2,
+          "daily_support": 5617.2,
+          "daily_resistance": 5767.15,
+          "weekly_resistance": 5834.05,
+          "monthly_resistance": 5827.6,
+          "has_manual_overrides": false
+        }
+      },
+      "sizing": {
+        "two_tranche": {
+          "style": "two_tranche",
+          "label": "Two-Tranche",
+          "qty_1": 1,
+          "qty_2": 0,
+          "total_qty": 1,
+          "avg_entry": 5617.2,
+          "capital_deployed": 5617.2,
+          "worst_case_net_loss": 181.51,
+          "worst_case_branch": "Tranche 1 -> SL 1",
+          "net_profit_at_t1": 420.56,
+          "net_profit_at_t2": 722.55,
+          "net_rr_ratio": 3.98,
+          "stopped_out": {
+            "gross_pnl": -153.85,
+            "net_pnl": -181.51,
+            "charges": {
+              "buy_value": 5617.2,
+              "sell_value": 5463.35,
+              "turnover": 11080.55,
+              "orders_count": 2,
+              "brokerage": 0.0,
+              "stt": 11.08,
+              "stamp_duty": 0.84,
+              "exchange_sebi": 0.34,
+              "gst": 0.06,
+              "dp_charge": 15.34,
+              "total_charges": 27.66
+            }
+          },
+          "target_hit": {
+            "gross_pnl": 751.15,
+            "net_pnl": 722.55,
+            "charges": {
+              "buy_value": 5617.2,
+              "sell_value": 6368.35,
+              "turnover": 11985.55,
+              "orders_count": 2,
+              "brokerage": 0.0,
+              "stt": 11.99,
+              "stamp_duty": 0.84,
+              "exchange_sebi": 0.37,
+              "gst": 0.07,
+              "dp_charge": 15.34,
+              "total_charges": 28.6
+            }
+          },
+          "sizing_note": "Risk ₹181.51 / ₹500 cap"
+        },
+        "single_shot_dip": {
+          "style": "single_shot_dip",
+          "label": "Single-Shot Dip",
+          "qty": 1,
+          "entry_price": 5617.2,
+          "sl_price": 5463.35,
+          "capital_deployed": 5617.2,
+          "worst_case_net_loss": 181.51,
+          "net_profit_at_t1": 420.56,
+          "net_profit_at_t2": 722.55,
+          "net_rr_ratio": 3.98,
+          "stopped_out": {
+            "gross_pnl": -153.85,
+            "net_pnl": -181.51,
+            "charges": {
+              "buy_value": 5617.2,
+              "sell_value": 5463.35,
+              "turnover": 11080.55,
+              "orders_count": 2,
+              "brokerage": 0.0,
+              "stt": 11.08,
+              "stamp_duty": 0.84,
+              "exchange_sebi": 0.34,
+              "gst": 0.06,
+              "dp_charge": 15.34,
+              "total_charges": 27.66
+            }
+          },
+          "target_hit": {
+            "gross_pnl": 751.15,
+            "net_pnl": 722.55,
+            "charges": {
+              "buy_value": 5617.2,
+              "sell_value": 6368.35,
+              "turnover": 11985.55,
+              "orders_count": 2,
+              "brokerage": 0.0,
+              "stt": 11.99,
+              "stamp_duty": 0.84,
+              "exchange_sebi": 0.37,
+              "gst": 0.07,
+              "dp_charge": 15.34,
+              "total_charges": 28.6
+            }
+          },
+          "sizing_note": "Risk ₹181.51 / ₹500 cap"
+        },
+        "pure_breakout": {
+          "style": "pure_breakout",
+          "label": "Pure Breakout",
+          "qty": 1,
+          "entry_price": 5853.45,
+          "sl_price": 5619.4,
+          "capital_deployed": 5853.45,
+          "worst_case_net_loss": 262.16,
+          "net_profit_at_t1": 184.03,
+          "net_profit_at_t2": 486.02,
+          "net_rr_ratio": 1.85,
+          "stopped_out": {
+            "gross_pnl": -234.05,
+            "net_pnl": -262.16,
+            "charges": {
+              "buy_value": 5853.45,
+              "sell_value": 5619.4,
+              "turnover": 11472.85,
+              "orders_count": 2,
+              "brokerage": 0.0,
+              "stt": 11.47,
+              "stamp_duty": 0.88,
+              "exchange_sebi": 0.35,
+              "gst": 0.06,
+              "dp_charge": 15.34,
+              "total_charges": 28.11
+            }
+          },
+          "target_hit": {
+            "gross_pnl": 514.9,
+            "net_pnl": 486.02,
+            "charges": {
+              "buy_value": 5853.45,
+              "sell_value": 6368.35,
+              "turnover": 12221.8,
+              "orders_count": 2,
+              "brokerage": 0.0,
+              "stt": 12.22,
+              "stamp_duty": 0.88,
+              "exchange_sebi": 0.38,
+              "gst": 0.07,
+              "dp_charge": 15.34,
+              "total_charges": 28.88
+            }
+          },
+          "sizing_note": "Risk ₹262.16 / ₹500 cap"
+        }
+      },
+      "gtt_orders": {
+        "entry_1": {
+          "title": "Entry 1 — Dip Buy GTT",
+          "side": "BUY",
+          "qty": 1,
+          "trigger": 5617.2,
+          "limit": 5631.25
+        },
+        "sl_1": {
+          "title": "SL 1 — Initial Stop GTT",
+          "side": "SELL",
+          "qty": 1,
+          "trigger": 5463.35,
+          "limit": 5449.7
+        },
+        "entry_2": {
+          "title": "Entry 2 — Breakout Buy GTT",
+          "side": "BUY",
+          "qty": 0,
+          "trigger": 5853.45,
+          "limit": 5868.1
+        },
+        "final_oco_sell": {
+          "title": "Final OCO Sell GTT",
+          "side": "SELL (OCO)",
+          "qty": 1,
+          "target_price": 6368.35,
+          "target_1_reference": 6066.05,
+          "target_trigger": 6368.35,
+          "target_limit": 6352.45,
+          "sl_trigger": 5619.4,
+          "sl_limit": 5605.35
+        }
+      },
+      "chart_path": "./charts/INDIGO.png",
+      "candles": [
+        [
+          "2026-08-03",
+          5300.0,
+          5402.0,
+          5276.0,
+          5400.0
+        ],
+        [
+          "2026-08-04",
+          5400.0,
+          5429.0,
+          5297.5,
+          5358.0
+        ],
+        [
+          "2026-08-05",
+          5460.0,
+          5508.0,
+          5367.0,
+          5400.0
+        ],
+        [
+          "2026-08-06",
+          5400.5,
+          5424.0,
+          5315.0,
+          5318.5
+        ],
+        [
+          "2026-08-07",
+          5284.0,
+          5367.5,
+          5281.0,
+          5333.0
+        ],
+        [
+          "2026-08-10",
+          5305.0,
+          5355.0,
+          5297.0,
+          5333.5
+        ],
+        [
+          "2026-08-11",
+          5330.0,
+          5330.0,
+          5217.5,
+          5284.0
+        ],
+        [
+          "2026-08-12",
+          5266.5,
+          5333.0,
+          5228.0,
+          5333.0
+        ],
+        [
+          "2026-08-13",
+          5334.0,
+          5370.0,
+          5281.5,
+          5370.0
+        ],
+        [
+          "2026-08-14",
+          5370.0,
+          5370.0,
+          5310.0,
+          5310.0
+        ],
+        [
+          "2026-08-17",
+          5271.0,
+          5332.5,
+          5262.5,
+          5275.5
+        ],
+        [
+          "2026-08-18",
+          5220.0,
+          5238.0,
+          5138.0,
+          5220.0
+        ],
+        [
+          "2026-08-19",
+          5189.5,
+          5218.0,
+          5149.5,
+          5193.0
+        ],
+        [
+          "2026-08-20",
+          5235.0,
+          5235.0,
+          5152.0,
+          5165.0
+        ],
+        [
+          "2026-08-21",
+          5155.0,
+          5172.5,
+          5055.5,
+          5110.0
+        ],
+        [
+          "2026-08-24",
+          5100.0,
+          5170.0,
+          5088.0,
+          5115.0
+        ],
+        [
+          "2026-08-25",
+          5088.0,
+          5227.5,
+          5080.5,
+          5218.0
+        ],
+        [
+          "2026-08-26",
+          5275.0,
+          5280.0,
+          5221.5,
+          5250.5
+        ],
+        [
+          "2026-08-27",
+          5255.0,
+          5258.5,
+          5178.0,
+          5189.0
+        ],
+        [
+          "2026-08-28",
+          5199.0,
+          5200.5,
+          5137.5,
+          5166.0
+        ],
+        [
+          "2026-08-31",
+          5130.0,
+          5234.0,
+          5056.5,
+          5234.0
+        ],
+        [
+          "2026-09-01",
+          5065.0,
+          5106.5,
+          5010.0,
+          5052.0
+        ],
+        [
+          "2026-09-02",
+          4957.0,
+          5020.0,
+          4908.5,
+          5020.0
+        ],
+        [
+          "2026-09-03",
+          5035.0,
+          5047.0,
+          4925.0,
+          4980.0
+        ],
+        [
+          "2026-09-04",
+          4980.0,
+          5035.0,
+          4977.0,
+          4977.0
+        ],
+        [
+          "2026-09-07",
+          4950.0,
+          5008.0,
+          4944.0,
+          5001.0
+        ],
+        [
+          "2026-09-08",
+          4971.0,
+          5022.5,
+          4952.0,
+          5000.0
+        ],
+        [
+          "2026-09-09",
+          4950.0,
+          5009.0,
+          4950.0,
+          4975.0
+        ],
+        [
+          "2026-09-10",
+          4964.5,
+          4966.0,
+          4877.0,
+          4945.0
+        ],
+        [
+          "2026-09-11",
+          4875.0,
+          4973.0,
+          4822.0,
+          4973.0
+        ],
+        [
+          "2026-09-15",
+          4955.5,
+          4963.5,
+          4773.0,
+          4776.0
+        ],
+        [
+          "2026-09-16",
+          4799.5,
+          4806.0,
+          4701.5,
+          4733.5
+        ],
+        [
+          "2026-09-17",
+          4746.5,
+          4855.5,
+          4746.5,
+          4845.0
+        ],
+        [
+          "2026-09-18",
+          4925.0,
+          4970.0,
+          4881.0,
+          4920.0
+        ],
+        [
+          "2026-09-21",
+          4925.0,
+          5030.5,
+          4925.0,
+          4941.0
+        ],
+        [
+          "2026-09-22",
+          5000.0,
+          5064.0,
+          4943.0,
+          5030.0
+        ],
+        [
+          "2026-09-23",
+          5026.0,
+          5061.0,
+          5000.0,
+          5028.5
+        ],
+        [
+          "2026-09-24",
+          4975.0,
+          4975.0,
+          4874.5,
+          4890.0
+        ],
+        [
+          "2026-09-25",
+          4890.0,
+          4956.0,
+          4890.0,
+          4940.0
+        ],
+        [
+          "2026-09-28",
+          4933.0,
+          4933.0,
+          4845.0,
+          4874.5
+        ],
+        [
+          "2026-09-29",
+          4870.0,
+          4898.0,
+          4851.0,
+          4872.0
+        ],
+        [
+          "2026-09-30",
+          4915.5,
+          5021.5,
+          4893.5,
+          4984.0
+        ],
+        [
+          "2026-10-01",
+          4936.0,
+          5016.2,
+          4878.0,
+          4929.9
+        ],
+        [
+          "2026-10-05",
+          4945.0,
+          4999.0,
+          4907.7,
+          4935.0
+        ],
+        [
+          "2026-10-06",
+          4954.9,
+          5057.6,
+          4925.1,
+          5050.5
+        ],
+        [
+          "2026-10-07",
+          5015.0,
+          5069.5,
+          4972.3,
+          4990.0
+        ],
+        [
+          "2026-10-08",
+          4975.0,
+          4983.7,
+          4782.2,
+          4813.1
+        ],
+        [
+          "2026-10-09",
+          4821.0,
+          4884.0,
+          4783.0,
+          4833.0
+        ],
+        [
+          "2026-10-12",
+          4869.0,
+          4898.2,
+          4782.1,
+          4795.0
+        ],
+        [
+          "2026-10-13",
+          4795.0,
+          4815.5,
+          4749.6,
+          4800.4
+        ],
+        [
+          "2026-10-14",
+          4788.1,
+          4829.2,
+          4679.6,
+          4718.5
+        ],
+        [
+          "2026-10-15",
+          4721.9,
+          4825.9,
+          4698.0,
+          4778.3
+        ],
+        [
+          "2026-10-16",
+          4780.0,
+          4807.9,
+          4615.0,
+          4686.9
+        ],
+        [
+          "2026-10-19",
+          4690.0,
+          4744.2,
+          4663.4,
+          4700.0
+        ],
+        [
+          "2026-10-21",
+          4650.0,
+          4722.6,
+          4585.0,
+          4641.5
+        ],
+        [
+          "2026-10-22",
+          4593.9,
+          4670.0,
+          4546.6,
+          4600.0
+        ],
+        [
+          "2026-10-23",
+          4577.0,
+          4588.5,
+          4464.4,
+          4549.0
+        ],
+        [
+          "2026-10-26",
+          4530.0,
+          4608.0,
+          4485.1,
+          4608.0
+        ],
+        [
+          "2026-10-27",
+          4590.0,
+          4672.0,
+          4589.7,
+          4596.5
+        ],
+        [
+          "2026-10-28",
+          4594.0,
+          4714.6,
+          4581.3,
+          4690.0
+        ],
+        [
+          "2026-10-29",
+          4690.0,
+          4710.3,
+          4659.2,
+          4675.0
+        ],
+        [
+          "2026-10-30",
+          4667.8,
+          4877.6,
+          4635.4,
+          4877.6
+        ],
+        [
+          "2026-11-02",
+          4951.0,
+          4979.0,
+          4870.0,
+          4919.9
+        ],
+        [
+          "2026-11-03",
+          5024.0,
+          5120.1,
+          4976.0,
+          5025.0
+        ],
+        [
+          "2026-11-04",
+          5049.0,
+          5154.9,
+          5030.0,
+          5140.8
+        ],
+        [
+          "2026-11-05",
+          5480.0,
+          5489.0,
+          5360.1,
+          5420.0
+        ],
+        [
+          "2026-11-06",
+          5330.0,
+          5476.0,
+          5290.6,
+          5476.0
+        ],
+        [
+          "2026-11-09",
+          5416.9,
+          5477.1,
+          5394.6,
+          5430.0
+        ],
+        [
+          "2026-11-11",
+          5520.4,
+          5713.0,
+          5520.0,
+          5665.0
+        ],
+        [
+          "2026-11-12",
+          5647.8,
+          5712.0,
+          5631.1,
+          5660.0
+        ],
+        [
+          "2026-11-13",
+          5621.0,
+          5626.0,
+          5543.4,
+          5587.3
+        ],
+        [
+          "2026-11-16",
+          5595.0,
+          5613.8,
+          5491.1,
+          5544.0
+        ],
+        [
+          "2026-11-17",
+          5595.0,
+          5665.4,
+          5595.0,
+          5611.0
+        ],
+        [
+          "2026-11-18",
+          5595.5,
+          5610.0,
+          5486.6,
+          5499.3
+        ],
+        [
+          "2026-11-19",
+          5499.4,
+          5625.0,
+          5450.0,
+          5475.0
+        ],
+        [
+          "2026-11-20",
+          5450.0,
+          5594.9,
+          5409.0,
+          5587.6
+        ],
+        [
+          "2026-11-23",
+          5599.0,
+          5611.2,
+          5508.0,
+          5523.0
+        ],
+        [
+          "2026-11-25",
+          5650.7,
+          5765.0,
+          5600.0,
+          5720.0
+        ],
+        [
+          "2026-11-26",
+          5700.0,
+          5700.0,
+          5608.0,
+          5625.0
+        ],
+        [
+          "2026-11-27",
+          5625.0,
+          5700.0,
+          5610.2,
+          5659.6
+        ],
+        [
+          "2026-11-30",
+          5624.9,
+          5644.1,
+          5507.0,
+          5644.1
+        ],
+        [
+          "2026-12-01",
+          5660.0,
+          5730.0,
+          5625.5,
+          5644.0
+        ],
+        [
+          "2026-12-02",
+          5575.0,
+          5578.5,
+          5437.5,
+          5470.0
+        ],
+        [
+          "2026-12-03",
+          5481.0,
+          5499.0,
+          5429.0,
+          5499.0
+        ],
+        [
+          "2026-12-04",
+          5628.0,
+          5655.5,
+          5516.0,
+          5563.5
+        ],
+        [
+          "2026-12-07",
+          5591.5,
+          5591.5,
+          5490.0,
+          5580.0
+        ],
+        [
+          "2026-12-08",
+          5600.0,
+          5695.0,
+          5598.0,
+          5675.0
+        ],
+        [
+          "2026-12-09",
+          5675.0,
+          5675.0,
+          5608.0,
+          5655.0
+        ],
+        [
+          "2026-12-10",
+          5657.5,
+          5714.5,
+          5632.0,
+          5664.0
+        ],
+        [
+          "2026-12-11",
+          5631.0,
+          5820.0,
+          5617.5,
+          5820.0
+        ]
+      ],
+      "ai_analysis": {
+        "verdict": "READY NOW",
+        "verdict_reason": "The stock is READY NOW because it has successfully cleared multi-touch weekly and daily resistance levels at 5,820.00 accompanied by a strong surge in volume (1.62x average).",
+        "trendline_audit": "Clean multi-touch red monthly, purple weekly, and blue daily resistance lines converging near the 5,820 mark with a decisive breakout candle closing on highs.",
+        "rationale": [
+          "Price closed at a new 52-week high of 5,820.00, breaking out of a well-defined consolidation zone.",
+          "Breakout is strongly backed by expansion in volume at 1.62x the 20-day average, confirming institutional participation."
+        ],
+        "time_stop_rule": "Maximum holding duration of 15 trading days with an early invalidation stop-loss if price drops below 5,619.40.",
+        "execution_styles": {
+          "two_tranche": {
+            "win_rate_band": "52%–60%",
+            "primary_failure_mode": "Failure to hold the breakout level followed by a sharp mean-reversion back inside the previous range."
+          },
+          "single_shot_dip": {
+            "win_rate_band": "48%–56%",
+            "primary_failure_mode": "Entering on a dip that continues lower without finding support at the 20 EMA."
+          },
+          "pure_breakout": {
+            "win_rate_band": "54%–62%",
+            "primary_failure_mode": "Immediate bull trap and false breakout with heavy upper-wick rejection on the breakout candle."
+          }
+        }
+      }
+    },
+    {
+      "ticker": "MOTHERSON.NS",
+      "symbol": "MOTHERSON",
+      "name": "Samvardhana Motherson International Ltd.",
+      "industry": "Automobile and Auto Components",
+      "is_pinned": false,
+      "swing_score": 76.6,
+      "best_rr": 3.96,
+      "primary_setup": "RETEST",
+      "setup_events": [
+        {
+          "setup_type": "RETEST",
+          "timeframe": "Daily",
+          "line_key": "daily_resistance",
+          "line_level": 168.94,
+          "touches": 19,
+          "distance_pct": 0.18,
+          "note": "Retesting broken Daily trendline (₹168.94, +0.18%)."
+        }
+      ],
+      "trendlines": {
+        "monthly_resistance": {
+          "timeframe": "Monthly",
+          "kind": "resistance",
+          "color": "red",
+          "origin_date": "2022-01-31",
+          "x1_date": "2026-08-31",
+          "y1": 173.27,
+          "x2_date": "2026-12-31",
+          "y2": 174.5,
+          "slope_per_day": 0.010081932192943135,
+          "intercept": 156.40293171366707,
+          "y_today": 174.3,
+          "touches": 3,
+          "distance_pct": -2.9
+        },
+        "monthly_support": {
+          "timeframe": "Monthly",
+          "kind": "support",
+          "color": "red",
+          "origin_date": "2022-01-31",
+          "x1_date": "2026-04-30",
+          "y1": 102.64,
+          "x2_date": "2026-10-31",
+          "y2": 147.27,
+          "slope_per_day": 0.24254585080197746,
+          "intercept": -273.30450101816797,
+          "y_today": 157.21,
+          "touches": 3,
+          "distance_pct": 7.66
+        },
+        "weekly_resistance": {
+          "timeframe": "Weekly",
+          "kind": "resistance",
+          "color": "purple",
+          "origin_date": "2024-12-20",
+          "x1_date": "2026-01-02",
+          "y1": 124.11,
+          "x2_date": "2026-08-21",
+          "y2": 173.27,
+          "slope_per_day": 0.2128206767557681,
+          "intercept": 43.66221212819816,
+          "y_today": 197.11,
+          "touches": 6,
+          "distance_pct": -14.13
+        },
+        "weekly_support": {
+          "timeframe": "Weekly",
+          "kind": "support",
+          "color": "purple",
+          "origin_date": "2024-12-20",
+          "x1_date": "2026-04-03",
+          "y1": 102.64,
+          "x2_date": "2026-10-30",
+          "y2": 147.27,
+          "slope_per_day": 0.21251636451220882,
+          "intercept": 2.9713927686711514,
+          "y_today": 156.2,
+          "touches": 3,
+          "distance_pct": 8.36
+        },
+        "daily_resistance": {
+          "timeframe": "Daily",
+          "kind": "resistance",
+          "color": "blue",
+          "origin_date": "2026-06-11",
+          "x1_date": "2026-08-10",
+          "y1": 172.0,
+          "x2_date": "2026-11-11",
+          "y2": 169.69,
+          "slope_per_day": -0.024838683425739246,
+          "intercept": 173.49032100554436,
+          "y_today": 168.94,
+          "touches": 19,
+          "distance_pct": 0.18
+        },
+        "daily_support": {
+          "timeframe": "Daily",
+          "kind": "support",
+          "color": "blue",
+          "origin_date": "2026-06-11",
+          "x1_date": "2026-10-26",
+          "y1": 147.27,
+          "x2_date": "2026-11-19",
+          "y2": 156.25,
+          "slope_per_day": 0.37416648864746094,
+          "intercept": 96.00919532775879,
+          "y_today": 164.48,
+          "touches": 12,
+          "distance_pct": 2.9
+        }
+      },
+      "indicators": {
+        "candle_date": "2026-12-11",
+        "last_open": 164.61,
         "last_close": 169.25,
         "prev_close": 165.0,
         "day_change": 4.25,
         "day_change_pct": 2.58,
+        "is_green": true,
         "high_52w": 174.5,
         "low_52w": 102.64,
         "ema_20": 165.63,
@@ -51,19 +1172,19 @@
         "swing_low_60d": 147.27
       },
       "levels": {
-        "sl_1": 158.9,
-        "sl_2": 165.65,
-        "entry_1": 165.65,
-        "entry_2": 174.55,
-        "target_1": 183.4,
-        "target_2": 194.15,
+        "sl_1": 161.85,
+        "sl_2": 167.5,
+        "entry_1": 168.95,
+        "entry_2": 174.85,
+        "target_1": 183.7,
+        "target_2": 192.55,
         "sr_lines": {
-          "monthly_support": 145.85,
-          "weekly_support": 158.7,
-          "daily_support": 164.15,
-          "daily_resistance": 174.5,
-          "weekly_resistance": 177.45,
-          "monthly_resistance": 180.4,
+          "monthly_support": 157.2,
+          "weekly_support": 156.2,
+          "daily_support": 164.5,
+          "daily_resistance": 168.95,
+          "weekly_resistance": 197.1,
+          "monthly_resistance": 174.3,
           "has_manual_overrides": false
         }
       },
@@ -71,489 +1192,1979 @@
         "two_tranche": {
           "style": "two_tranche",
           "label": "Two-Tranche",
-          "qty_1": 34,
-          "qty_2": 25,
-          "total_qty": 59,
-          "avg_entry": 169.42,
-          "capital_deployed": 9995.85,
-          "worst_case_net_loss": 259.82,
+          "qty_1": 29,
+          "qty_2": 29,
+          "total_qty": 58,
+          "avg_entry": 171.9,
+          "capital_deployed": 9970.2,
+          "worst_case_net_loss": 292.43,
           "worst_case_branch": "Both Tranches -> SL 2",
-          "net_profit_at_t1": 786.34,
-          "net_profit_at_t2": 1419.93,
-          "net_rr_ratio": 5.47,
+          "net_profit_at_t1": 646.19,
+          "net_profit_at_t2": 1158.96,
+          "net_rr_ratio": 3.96,
           "stopped_out": {
-            "gross_pnl": -222.5,
-            "net_pnl": -259.82,
+            "gross_pnl": -255.2,
+            "net_pnl": -292.43,
             "charges": {
-              "buy_value": 9995.85,
-              "sell_value": 9773.35,
-              "turnover": 19769.2,
+              "buy_value": 9970.2,
+              "sell_value": 9715.0,
+              "turnover": 19685.2,
               "orders_count": 3,
               "brokerage": 0.0,
-              "stt": 19.77,
+              "stt": 19.69,
               "stamp_duty": 1.5,
-              "exchange_sebi": 0.61,
+              "exchange_sebi": 0.6,
               "gst": 0.11,
               "dp_charge": 15.34,
-              "total_charges": 37.32
+              "total_charges": 37.23
             }
           },
           "target_hit": {
-            "gross_pnl": 1459.0,
-            "net_pnl": 1419.93,
+            "gross_pnl": 1197.7,
+            "net_pnl": 1158.96,
             "charges": {
-              "buy_value": 9995.85,
-              "sell_value": 11454.85,
-              "turnover": 21450.7,
+              "buy_value": 9970.2,
+              "sell_value": 11167.9,
+              "turnover": 21138.1,
               "orders_count": 3,
               "brokerage": 0.0,
-              "stt": 21.45,
+              "stt": 21.14,
               "stamp_duty": 1.5,
-              "exchange_sebi": 0.66,
+              "exchange_sebi": 0.65,
               "gst": 0.12,
               "dp_charge": 15.34,
-              "total_charges": 39.07
+              "total_charges": 38.74
             }
           },
-          "sizing_note": "Risk ₹259.82 / ₹500 cap"
+          "sizing_note": "Risk ₹292.43 / ₹500 cap"
         },
         "single_shot_dip": {
           "style": "single_shot_dip",
           "label": "Single-Shot Dip",
-          "qty": 60,
-          "entry_price": 165.65,
-          "sl_price": 158.9,
-          "capital_deployed": 9939.0,
-          "worst_case_net_loss": 442.01,
-          "net_profit_at_t1": 1026.47,
-          "net_profit_at_t2": 1670.8,
-          "net_rr_ratio": 3.78,
+          "qty": 59,
+          "entry_price": 168.95,
+          "sl_price": 161.85,
+          "capital_deployed": 9968.05,
+          "worst_case_net_loss": 455.96,
+          "net_profit_at_t1": 831.85,
+          "net_profit_at_t2": 1353.46,
+          "net_rr_ratio": 2.97,
           "stopped_out": {
-            "gross_pnl": -405.0,
-            "net_pnl": -442.01,
+            "gross_pnl": -418.9,
+            "net_pnl": -455.96,
             "charges": {
-              "buy_value": 9939.0,
-              "sell_value": 9534.0,
-              "turnover": 19473.0,
+              "buy_value": 9968.05,
+              "sell_value": 9549.15,
+              "turnover": 19517.2,
               "orders_count": 2,
               "brokerage": 0.0,
-              "stt": 19.47,
+              "stt": 19.52,
+              "stamp_duty": 1.5,
+              "exchange_sebi": 0.6,
+              "gst": 0.11,
+              "dp_charge": 15.34,
+              "total_charges": 37.06
+            }
+          },
+          "target_hit": {
+            "gross_pnl": 1392.4,
+            "net_pnl": 1353.46,
+            "charges": {
+              "buy_value": 9968.05,
+              "sell_value": 11360.45,
+              "turnover": 21328.5,
+              "orders_count": 2,
+              "brokerage": 0.0,
+              "stt": 21.33,
+              "stamp_duty": 1.5,
+              "exchange_sebi": 0.65,
+              "gst": 0.12,
+              "dp_charge": 15.34,
+              "total_charges": 38.94
+            }
+          },
+          "sizing_note": "Risk ₹455.96 / ₹500 cap"
+        },
+        "pure_breakout": {
+          "style": "pure_breakout",
+          "label": "Pure Breakout",
+          "qty": 57,
+          "entry_price": 174.85,
+          "sl_price": 167.5,
+          "capital_deployed": 9966.45,
+          "worst_case_net_loss": 456.01,
+          "net_profit_at_t1": 466.44,
+          "net_profit_at_t2": 970.36,
+          "net_rr_ratio": 2.13,
+          "stopped_out": {
+            "gross_pnl": -418.95,
+            "net_pnl": -456.01,
+            "charges": {
+              "buy_value": 9966.45,
+              "sell_value": 9547.5,
+              "turnover": 19513.95,
+              "orders_count": 2,
+              "brokerage": 0.0,
+              "stt": 19.51,
               "stamp_duty": 1.49,
               "exchange_sebi": 0.6,
               "gst": 0.11,
               "dp_charge": 15.34,
-              "total_charges": 37.01
+              "total_charges": 37.06
             }
           },
           "target_hit": {
-            "gross_pnl": 1710.0,
-            "net_pnl": 1670.8,
+            "gross_pnl": 1008.9,
+            "net_pnl": 970.36,
             "charges": {
-              "buy_value": 9939.0,
-              "sell_value": 11649.0,
-              "turnover": 21588.0,
+              "buy_value": 9966.45,
+              "sell_value": 10975.35,
+              "turnover": 20941.8,
               "orders_count": 2,
               "brokerage": 0.0,
-              "stt": 21.59,
+              "stt": 20.94,
               "stamp_duty": 1.49,
-              "exchange_sebi": 0.66,
+              "exchange_sebi": 0.64,
               "gst": 0.12,
               "dp_charge": 15.34,
-              "total_charges": 39.2
+              "total_charges": 38.54
             }
           },
-          "sizing_note": "Risk ₹442.01 / ₹500 cap"
+          "sizing_note": "Risk ₹456.01 / ₹500 cap"
+        }
+      },
+      "gtt_orders": {
+        "entry_1": {
+          "title": "Entry 1 — Dip Buy GTT",
+          "side": "BUY",
+          "qty": 29,
+          "trigger": 168.95,
+          "limit": 169.35
         },
-        "pure_breakout": {
-          "style": "pure_breakout",
-          "label": "Pure Breakout",
-          "qty": 52,
-          "entry_price": 174.55,
-          "sl_price": 165.65,
-          "capital_deployed": 9076.6,
-          "worst_case_net_loss": 497.83,
-          "net_profit_at_t1": 424.21,
-          "net_profit_at_t2": 982.63,
+        "sl_1": {
+          "title": "SL 1 — Initial Stop GTT",
+          "side": "SELL",
+          "qty": 29,
+          "trigger": 161.85,
+          "limit": 161.45
+        },
+        "entry_2": {
+          "title": "Entry 2 — Breakout Buy GTT",
+          "side": "BUY",
+          "qty": 29,
+          "trigger": 174.85,
+          "limit": 175.3
+        },
+        "final_oco_sell": {
+          "title": "Final OCO Sell GTT",
+          "side": "SELL (OCO)",
+          "qty": 58,
+          "target_price": 192.55,
+          "target_1_reference": 183.7,
+          "target_trigger": 192.55,
+          "target_limit": 192.05,
+          "sl_trigger": 167.5,
+          "sl_limit": 167.1
+        }
+      },
+      "chart_path": "./charts/MOTHERSON.png",
+      "candles": [
+        [
+          "2026-08-03",
+          152.9,
+          155.01,
+          152.03,
+          155.01
+        ],
+        [
+          "2026-08-04",
+          155.01,
+          155.87,
+          148.34,
+          151.0
+        ],
+        [
+          "2026-08-05",
+          152.0,
+          156.39,
+          150.9,
+          154.35
+        ],
+        [
+          "2026-08-06",
+          155.3,
+          157.99,
+          151.61,
+          155.0
+        ],
+        [
+          "2026-08-07",
+          155.17,
+          169.8,
+          155.17,
+          168.5
+        ],
+        [
+          "2026-08-10",
+          170.0,
+          172.0,
+          167.16,
+          167.99
+        ],
+        [
+          "2026-08-11",
+          168.5,
+          170.03,
+          167.44,
+          169.26
+        ],
+        [
+          "2026-08-12",
+          170.1,
+          171.83,
+          168.62,
+          169.5
+        ],
+        [
+          "2026-08-13",
+          170.37,
+          171.27,
+          167.14,
+          167.4
+        ],
+        [
+          "2026-08-14",
+          167.42,
+          169.28,
+          166.71,
+          168.3
+        ],
+        [
+          "2026-08-17",
+          168.1,
+          169.34,
+          167.58,
+          168.06
+        ],
+        [
+          "2026-08-18",
+          168.1,
+          170.9,
+          168.1,
+          170.4
+        ],
+        [
+          "2026-08-19",
+          170.8,
+          173.27,
+          169.31,
+          170.29
+        ],
+        [
+          "2026-08-20",
+          171.15,
+          171.8,
+          168.84,
+          169.58
+        ],
+        [
+          "2026-08-21",
+          170.41,
+          170.41,
+          167.66,
+          169.38
+        ],
+        [
+          "2026-08-24",
+          169.0,
+          169.14,
+          166.71,
+          169.0
+        ],
+        [
+          "2026-08-25",
+          167.61,
+          168.28,
+          164.81,
+          166.45
+        ],
+        [
+          "2026-08-26",
+          167.0,
+          167.0,
+          164.91,
+          165.0
+        ],
+        [
+          "2026-08-27",
+          166.0,
+          167.94,
+          164.77,
+          166.0
+        ],
+        [
+          "2026-08-28",
+          166.78,
+          167.15,
+          164.68,
+          165.6
+        ],
+        [
+          "2026-08-31",
+          164.69,
+          170.68,
+          163.74,
+          170.68
+        ],
+        [
+          "2026-09-01",
+          170.0,
+          170.0,
+          163.3,
+          165.6
+        ],
+        [
+          "2026-09-02",
+          163.8,
+          163.8,
+          159.92,
+          163.3
+        ],
+        [
+          "2026-09-03",
+          164.0,
+          164.34,
+          161.35,
+          162.0
+        ],
+        [
+          "2026-09-04",
+          162.01,
+          162.9,
+          160.26,
+          160.7
+        ],
+        [
+          "2026-09-07",
+          160.5,
+          164.65,
+          160.12,
+          162.0
+        ],
+        [
+          "2026-09-08",
+          162.8,
+          164.5,
+          161.17,
+          163.85
+        ],
+        [
+          "2026-09-09",
+          162.99,
+          165.04,
+          162.5,
+          163.7
+        ],
+        [
+          "2026-09-10",
+          163.7,
+          164.7,
+          162.33,
+          163.2
+        ],
+        [
+          "2026-09-11",
+          161.44,
+          165.58,
+          160.71,
+          164.45
+        ],
+        [
+          "2026-09-15",
+          165.0,
+          165.41,
+          158.15,
+          158.15
+        ],
+        [
+          "2026-09-16",
+          157.19,
+          160.4,
+          156.4,
+          158.27
+        ],
+        [
+          "2026-09-17",
+          159.02,
+          162.84,
+          158.66,
+          161.87
+        ],
+        [
+          "2026-09-18",
+          161.87,
+          165.37,
+          161.84,
+          162.57
+        ],
+        [
+          "2026-09-21",
+          163.12,
+          163.88,
+          160.5,
+          162.91
+        ],
+        [
+          "2026-09-22",
+          162.75,
+          163.9,
+          161.21,
+          161.77
+        ],
+        [
+          "2026-09-23",
+          162.99,
+          165.2,
+          162.33,
+          164.4
+        ],
+        [
+          "2026-09-24",
+          163.75,
+          164.8,
+          162.5,
+          162.5
+        ],
+        [
+          "2026-09-25",
+          162.6,
+          166.22,
+          160.72,
+          165.71
+        ],
+        [
+          "2026-09-28",
+          165.0,
+          165.49,
+          161.3,
+          162.37
+        ],
+        [
+          "2026-09-29",
+          162.08,
+          163.24,
+          158.56,
+          158.56
+        ],
+        [
+          "2026-09-30",
+          160.35,
+          164.1,
+          160.35,
+          163.26
+        ],
+        [
+          "2026-10-01",
+          161.35,
+          162.27,
+          153.81,
+          157.03
+        ],
+        [
+          "2026-10-05",
+          157.0,
+          159.39,
+          154.76,
+          156.5
+        ],
+        [
+          "2026-10-06",
+          156.28,
+          160.69,
+          155.68,
+          160.0
+        ],
+        [
+          "2026-10-07",
+          158.73,
+          159.98,
+          156.99,
+          159.2
+        ],
+        [
+          "2026-10-08",
+          158.57,
+          158.9,
+          153.08,
+          153.08
+        ],
+        [
+          "2026-10-09",
+          154.0,
+          154.94,
+          151.37,
+          153.0
+        ],
+        [
+          "2026-10-12",
+          153.0,
+          156.99,
+          152.77,
+          156.99
+        ],
+        [
+          "2026-10-13",
+          154.98,
+          160.08,
+          153.67,
+          160.0
+        ],
+        [
+          "2026-10-14",
+          159.98,
+          162.69,
+          158.67,
+          159.8
+        ],
+        [
+          "2026-10-15",
+          159.79,
+          162.6,
+          158.7,
+          160.66
+        ],
+        [
+          "2026-10-16",
+          160.66,
+          162.77,
+          159.8,
+          160.0
+        ],
+        [
+          "2026-10-19",
+          160.39,
+          161.22,
+          157.65,
+          158.15
+        ],
+        [
+          "2026-10-21",
+          157.9,
+          159.06,
+          155.7,
+          157.27
+        ],
+        [
+          "2026-10-22",
+          153.85,
+          155.8,
+          152.37,
+          154.64
+        ],
+        [
+          "2026-10-23",
+          153.2,
+          153.74,
+          148.07,
+          151.67
+        ],
+        [
+          "2026-10-26",
+          150.5,
+          153.85,
+          147.27,
+          153.75
+        ],
+        [
+          "2026-10-27",
+          153.75,
+          157.95,
+          153.12,
+          157.95
+        ],
+        [
+          "2026-10-28",
+          157.8,
+          161.0,
+          156.59,
+          160.33
+        ],
+        [
+          "2026-10-29",
+          160.3,
+          160.59,
+          157.7,
+          160.0
+        ],
+        [
+          "2026-10-30",
+          159.9,
+          160.47,
+          155.57,
+          156.5
+        ],
+        [
+          "2026-11-02",
+          156.55,
+          159.0,
+          155.55,
+          159.0
+        ],
+        [
+          "2026-11-03",
+          159.18,
+          162.76,
+          155.24,
+          160.0
+        ],
+        [
+          "2026-11-04",
+          159.07,
+          160.66,
+          157.85,
+          159.49
+        ],
+        [
+          "2026-11-05",
+          161.15,
+          169.49,
+          160.5,
+          168.0
+        ],
+        [
+          "2026-11-06",
+          166.64,
+          166.88,
+          152.56,
+          158.55
+        ],
+        [
+          "2026-11-09",
+          160.0,
+          164.4,
+          159.02,
+          161.91
+        ],
+        [
+          "2026-11-11",
+          163.48,
+          169.69,
+          162.1,
+          169.69
+        ],
+        [
+          "2026-11-12",
+          168.75,
+          169.37,
+          164.86,
+          165.83
+        ],
+        [
+          "2026-11-13",
+          165.83,
+          166.98,
+          163.85,
+          164.8
+        ],
+        [
+          "2026-11-16",
+          164.0,
+          167.4,
+          160.3,
+          162.98
+        ],
+        [
+          "2026-11-17",
+          163.49,
+          165.49,
+          162.38,
+          164.39
+        ],
+        [
+          "2026-11-18",
+          162.11,
+          162.56,
+          156.75,
+          157.24
+        ],
+        [
+          "2026-11-19",
+          157.0,
+          165.44,
+          156.25,
+          165.44
+        ],
+        [
+          "2026-11-20",
+          163.67,
+          167.22,
+          162.45,
+          166.53
+        ],
+        [
+          "2026-11-23",
+          166.53,
+          166.53,
+          164.52,
+          165.76
+        ],
+        [
+          "2026-11-25",
+          167.5,
+          167.5,
+          161.02,
+          166.26
+        ],
+        [
+          "2026-11-26",
+          166.26,
+          168.6,
+          164.51,
+          164.61
+        ],
+        [
+          "2026-11-27",
+          164.48,
+          165.5,
+          160.96,
+          161.5
+        ],
+        [
+          "2026-11-30",
+          162.82,
+          172.93,
+          162.03,
+          172.93
+        ],
+        [
+          "2026-12-01",
+          171.5,
+          172.29,
+          166.22,
+          166.22
+        ],
+        [
+          "2026-12-02",
+          166.22,
+          167.66,
+          164.55,
+          167.5
+        ],
+        [
+          "2026-12-03",
+          167.92,
+          172.0,
+          166.1,
+          167.2
+        ],
+        [
+          "2026-12-04",
+          167.3,
+          167.79,
+          162.89,
+          163.32
+        ],
+        [
+          "2026-12-07",
+          164.1,
+          167.0,
+          162.02,
+          167.0
+        ],
+        [
+          "2026-12-08",
+          166.4,
+          167.53,
+          164.2,
+          165.0
+        ],
+        [
+          "2026-12-09",
+          164.0,
+          171.5,
+          163.56,
+          169.8
+        ],
+        [
+          "2026-12-10",
+          170.72,
+          174.5,
+          164.8,
+          165.0
+        ],
+        [
+          "2026-12-11",
+          164.61,
+          169.3,
+          164.05,
+          169.25
+        ]
+      ],
+      "ai_analysis": {
+        "verdict": "READY NOW",
+        "verdict_reason": "The stock is actively retesting the broken daily resistance trendline at 168.94 with strong bullish momentum and confirmed support above the 20 EMA.",
+        "trendline_audit": "The blue daily resistance line shows multiple clean touches acting as a newly flipped support level, while the red monthly resistance sits just above at 174.30.",
+        "rationale": [
+          "Price is holding above both the rising 20 EMA (165.63) and 50 SMA (161.67), confirming a steady intermediate uptrend.",
+          "The retest of the 168.94 daily resistance line offers a high-probability swing entry with clear invalidation points."
+        ],
+        "time_stop_rule": "Exit if price fails to reclaim or hold above the 50 SMA after 10 to 15 trading days.",
+        "execution_styles": {
+          "two_tranche": {
+            "win_rate_band": "52%–60%",
+            "primary_failure_mode": "Failure to hold the daily support level resulting in a quick slide back below the 20 EMA."
+          },
+          "single_shot_dip": {
+            "win_rate_band": "50%–58%",
+            "primary_failure_mode": "Premature entry during a volatile intraday dip before stabilization is confirmed."
+          },
+          "pure_breakout": {
+            "win_rate_band": "48%–56%",
+            "primary_failure_mode": "Buying a false breakout near the 52-week high resistance without sufficient follow-through volume."
+          }
+        }
+      }
+    },
+    {
+      "ticker": "PIDILITIND.NS",
+      "symbol": "PIDILITIND",
+      "name": "Pidilite Industries Ltd.",
+      "industry": "Chemicals",
+      "is_pinned": false,
+      "swing_score": 76.4,
+      "best_rr": 3.41,
+      "primary_setup": "RETEST",
+      "setup_events": [
+        {
+          "setup_type": "RETEST",
+          "timeframe": "Daily",
+          "line_key": "daily_resistance",
+          "line_level": 1614.61,
+          "touches": 17,
+          "distance_pct": 1.45,
+          "note": "Retesting broken Daily trendline (₹1,614.61, +1.45%)."
+        }
+      ],
+      "trendlines": {
+        "monthly_resistance": {
+          "timeframe": "Monthly",
+          "kind": "resistance",
+          "color": "red",
+          "origin_date": "2022-01-31",
+          "x1_date": "2022-01-31",
+          "y1": 1344.76,
+          "x2_date": "2024-09-30",
+          "y2": 1683.74,
+          "slope_per_day": 0.34838427654342585,
+          "intercept": 1344.7601044627404,
+          "y_today": 1963.14,
+          "touches": 4,
+          "distance_pct": -16.56
+        },
+        "monthly_support": {
+          "timeframe": "Monthly",
+          "kind": "support",
+          "color": "red",
+          "origin_date": "2022-01-31",
+          "x1_date": "2023-02-28",
+          "y1": 1099.14,
+          "x2_date": "2026-04-30",
+          "y2": 1250.0,
+          "slope_per_day": 0.13038573574122655,
+          "intercept": 1047.9013542248335,
+          "y_today": 1279.34,
+          "touches": 4,
+          "distance_pct": 28.04
+        },
+        "weekly_resistance": {
+          "timeframe": "Weekly",
+          "kind": "resistance",
+          "color": "purple",
+          "origin_date": "2024-12-20",
+          "x1_date": "2025-07-04",
+          "y1": 1540.71,
+          "x2_date": "2025-09-05",
+          "y2": 1563.69,
+          "slope_per_day": 0.3648257981780269,
+          "intercept": 1469.200570620035,
+          "y_today": 1732.24,
+          "touches": 12,
+          "distance_pct": -5.44
+        },
+        "weekly_support": {
+          "timeframe": "Weekly",
+          "kind": "support",
+          "color": "purple",
+          "origin_date": "2024-12-20",
+          "x1_date": "2026-07-17",
+          "y1": 1536.34,
+          "x2_date": "2026-10-30",
+          "y2": 1342.3,
+          "slope_per_day": -1.8479754058906175,
+          "intercept": 2597.0753494278542,
+          "y_today": 1264.69,
+          "touches": 3,
+          "distance_pct": 29.52
+        },
+        "daily_resistance": {
+          "timeframe": "Daily",
+          "kind": "resistance",
+          "color": "blue",
+          "origin_date": "2026-06-11",
+          "x1_date": "2026-09-18",
+          "y1": 1598.9,
+          "x2_date": "2026-11-11",
+          "y2": 1609.0,
+          "slope_per_day": 0.18703658492476852,
+          "intercept": 1580.3834025065105,
+          "y_today": 1614.61,
+          "touches": 17,
+          "distance_pct": 1.45
+        },
+        "daily_support": {
+          "timeframe": "Daily",
+          "kind": "support",
+          "color": "blue",
+          "origin_date": "2026-06-11",
+          "x1_date": "2026-10-29",
+          "y1": 1342.3,
+          "x2_date": "2026-12-07",
+          "y2": 1533.0,
+          "slope_per_day": 4.889742337740385,
+          "intercept": 657.7361215444711,
+          "y_today": 1552.56,
+          "touches": 4,
+          "distance_pct": 5.5
+        }
+      },
+      "indicators": {
+        "candle_date": "2026-12-11",
+        "last_open": 1602.0,
+        "last_close": 1638.0,
+        "prev_close": 1599.8,
+        "day_change": 38.2,
+        "day_change_pct": 2.39,
+        "is_green": true,
+        "high_52w": 1707.5,
+        "low_52w": 1250.0,
+        "ema_20": 1576.16,
+        "sma_50": 1528.25,
+        "sma_200": 1508.8,
+        "rsi_14": 62.35,
+        "atr_14": 40.01,
+        "atr_pct": 2.44,
+        "today_volume": 1100363,
+        "avg_volume_20d": 935116,
+        "volume_vs_20d_avg": 1.18,
+        "swing_high_20d": 1641.5,
+        "swing_low_20d": 1516.0,
+        "swing_high_60d": 1641.5,
+        "swing_low_60d": 1342.3
+      },
+      "levels": {
+        "sl_1": 1534.6,
+        "sl_2": 1604.6,
+        "entry_1": 1614.6,
+        "entry_2": 1654.6,
+        "target_1": 1732.25,
+        "target_2": 1792.25,
+        "sr_lines": {
+          "monthly_support": 1279.35,
+          "weekly_support": 1264.7,
+          "daily_support": 1552.55,
+          "daily_resistance": 1614.6,
+          "weekly_resistance": 1732.25,
+          "monthly_resistance": 1963.15,
+          "has_manual_overrides": false
+        }
+      },
+      "sizing": {
+        "two_tranche": {
+          "style": "two_tranche",
+          "label": "Two-Tranche",
+          "qty_1": 3,
+          "qty_2": 3,
+          "total_qty": 6,
+          "avg_entry": 1634.6,
+          "capital_deployed": 9807.6,
+          "worst_case_net_loss": 265.86,
+          "worst_case_branch": "Tranche 1 -> SL 1",
+          "net_profit_at_t1": 548.16,
+          "net_profit_at_t2": 907.78,
+          "net_rr_ratio": 3.41,
+          "stopped_out": {
+            "gross_pnl": -240.0,
+            "net_pnl": -265.86,
+            "charges": {
+              "buy_value": 4843.8,
+              "sell_value": 4603.8,
+              "turnover": 9447.6,
+              "orders_count": 2,
+              "brokerage": 0.0,
+              "stt": 9.45,
+              "stamp_duty": 0.73,
+              "exchange_sebi": 0.29,
+              "gst": 0.05,
+              "dp_charge": 15.34,
+              "total_charges": 25.86
+            }
+          },
+          "target_hit": {
+            "gross_pnl": 945.9,
+            "net_pnl": 907.78,
+            "charges": {
+              "buy_value": 9807.6,
+              "sell_value": 10753.5,
+              "turnover": 20561.1,
+              "orders_count": 3,
+              "brokerage": 0.0,
+              "stt": 20.56,
+              "stamp_duty": 1.47,
+              "exchange_sebi": 0.63,
+              "gst": 0.11,
+              "dp_charge": 15.34,
+              "total_charges": 38.12
+            }
+          },
+          "sizing_note": "Risk ₹265.86 / ₹500 cap"
+        },
+        "single_shot_dip": {
+          "style": "single_shot_dip",
+          "label": "Single-Shot Dip",
+          "qty": 5,
+          "entry_price": 1614.6,
+          "sl_price": 1534.6,
+          "capital_deployed": 8073.0,
+          "worst_case_net_loss": 432.87,
+          "net_profit_at_t1": 554.36,
+          "net_profit_at_t2": 854.05,
           "net_rr_ratio": 1.97,
           "stopped_out": {
-            "gross_pnl": -462.8,
-            "net_pnl": -497.83,
+            "gross_pnl": -400.0,
+            "net_pnl": -432.87,
             "charges": {
-              "buy_value": 9076.6,
-              "sell_value": 8613.8,
-              "turnover": 17690.4,
+              "buy_value": 8073.0,
+              "sell_value": 7673.0,
+              "turnover": 15746.0,
               "orders_count": 2,
               "brokerage": 0.0,
-              "stt": 17.69,
-              "stamp_duty": 1.36,
-              "exchange_sebi": 0.54,
-              "gst": 0.1,
-              "dp_charge": 15.34,
-              "total_charges": 35.03
-            }
-          },
-          "target_hit": {
-            "gross_pnl": 1019.2,
-            "net_pnl": 982.63,
-            "charges": {
-              "buy_value": 9076.6,
-              "sell_value": 10095.8,
-              "turnover": 19172.4,
-              "orders_count": 2,
-              "brokerage": 0.0,
-              "stt": 19.17,
-              "stamp_duty": 1.36,
-              "exchange_sebi": 0.59,
-              "gst": 0.11,
-              "dp_charge": 15.34,
-              "total_charges": 36.57
-            }
-          },
-          "sizing_note": "Risk ₹497.83 / ₹500 cap"
-        }
-      },
-      "gtt_orders": {
-        "entry_1": {
-          "title": "Entry 1 — Dip Buy GTT",
-          "side": "BUY",
-          "qty": 34,
-          "trigger": 165.65,
-          "limit": 166.05
-        },
-        "sl_1": {
-          "title": "SL 1 — Initial Stop GTT",
-          "side": "SELL",
-          "qty": 34,
-          "trigger": 158.9,
-          "limit": 158.5
-        },
-        "entry_2": {
-          "title": "Entry 2 — Breakout Buy GTT",
-          "side": "BUY",
-          "qty": 25,
-          "trigger": 174.55,
-          "limit": 175.0
-        },
-        "final_oco_sell": {
-          "title": "Final OCO Sell GTT",
-          "side": "SELL (OCO)",
-          "qty": 59,
-          "target_price": 194.15,
-          "target_1_reference": 183.4,
-          "target_trigger": 194.15,
-          "target_limit": 193.65,
-          "sl_trigger": 165.65,
-          "sl_limit": 165.25
-        }
-      },
-      "ai_analysis": {
-        "readiness_verdict": "WAIT FOR PULLBACK",
-        "technical_rationale": [
-          "Price (169.25) holds bullish alignment above EMA 20 (165.63), SMA 50 (161.67), and SMA 200 (145.86) with constructive RSI (54.62).",
-          "Bounce occurred on weak volume (0.56x 20d avg), leaving price extended above Entry 1 (165.65) and below Entry 2 resistance (174.55)."
-        ],
-        "time_stop_and_rejection_rule": "Exit if price fails to reclaim 174.55 within 10–12 trading days, or invalidate on a high-volume (>1.2x avg) close below 164.15 daily support.",
-        "execution_style_outlook": {
-          "two_tranche": {
-            "win_rate_band": "50%–58%",
-            "primary_failure_mode": "A shallow pullback misses Entry 1 (165.65) before breaking out, or a low-volume fade stalls below 174.50 resistance."
-          },
-          "single_shot_dip": {
-            "win_rate_band": "46%–54%",
-            "primary_failure_mode": "Catching a falling knife if 165.63 EMA 20 support breaks on heavy volume, triggering full-size stop-out at 158.90."
-          },
-          "pure_breakout": {
-            "win_rate_band": "42%–50%",
-            "primary_failure_mode": "False breakout above 174.55 52-week high due to tepid volume, trapping longs into a sharp reversal toward 165.65."
-          }
-        }
-      }
-    },
-    {
-      "ticker": "EICHERMOT.NS",
-      "symbol": "EICHERMOT",
-      "name": "EICHER MOTORS LTD",
-      "indicators": {
-        "candle_date": "2026-12-11",
-        "last_close": 8301.0,
-        "prev_close": 8252.0,
-        "day_change": 49.0,
-        "day_change_pct": 0.59,
-        "high_52w": 8400.0,
-        "low_52w": 6375.24,
-        "ema_20": 8039.7,
-        "sma_50": 7563.63,
-        "sma_200": 7429.1,
-        "rsi_14": 66.49,
-        "atr_14": 182.82,
-        "atr_pct": 2.2,
-        "today_volume": 343301,
-        "avg_volume_20d": 670289,
-        "volume_vs_20d_avg": 0.51,
-        "swing_high_20d": 8400.0,
-        "swing_low_20d": 7451.5,
-        "swing_high_60d": 8400.0,
-        "swing_low_60d": 6767.5
-      },
-      "levels": {
-        "sl_1": 7829.45,
-        "sl_2": 8057.7,
-        "entry_1": 8039.7,
-        "entry_2": 8400.05,
-        "target_1": 8706.35,
-        "target_2": 9153.2,
-        "sr_lines": {
-          "monthly_support": 7429.1,
-          "weekly_support": 7472.2,
-          "daily_support": 7994.0,
-          "daily_resistance": 8400.0,
-          "weekly_resistance": 8491.4,
-          "monthly_resistance": 8582.8,
-          "has_manual_overrides": false
-        }
-      },
-      "sizing": {
-        "two_tranche": {
-          "style": "two_tranche",
-          "label": "Two-Tranche",
-          "qty_1": 1,
-          "qty_2": 0,
-          "total_qty": 1,
-          "avg_entry": 8039.7,
-          "capital_deployed": 8039.7,
-          "worst_case_net_loss": 243.24,
-          "worst_case_branch": "Tranche 1 -> SL 1",
-          "net_profit_at_t1": 632.75,
-          "net_profit_at_t2": 1079.14,
-          "net_rr_ratio": 4.44,
-          "stopped_out": {
-            "gross_pnl": -210.25,
-            "net_pnl": -243.24,
-            "charges": {
-              "buy_value": 8039.7,
-              "sell_value": 7829.45,
-              "turnover": 15869.15,
-              "orders_count": 2,
-              "brokerage": 0.0,
-              "stt": 15.87,
+              "stt": 15.75,
               "stamp_duty": 1.21,
-              "exchange_sebi": 0.49,
+              "exchange_sebi": 0.48,
               "gst": 0.09,
               "dp_charge": 15.34,
-              "total_charges": 32.99
+              "total_charges": 32.87
             }
           },
           "target_hit": {
-            "gross_pnl": 1113.5,
-            "net_pnl": 1079.14,
+            "gross_pnl": 888.25,
+            "net_pnl": 854.05,
             "charges": {
-              "buy_value": 8039.7,
-              "sell_value": 9153.2,
-              "turnover": 17192.9,
+              "buy_value": 8073.0,
+              "sell_value": 8961.25,
+              "turnover": 17034.25,
               "orders_count": 2,
               "brokerage": 0.0,
-              "stt": 17.19,
+              "stt": 17.03,
               "stamp_duty": 1.21,
-              "exchange_sebi": 0.53,
-              "gst": 0.1,
-              "dp_charge": 15.34,
-              "total_charges": 34.36
-            }
-          },
-          "sizing_note": "Risk ₹243.24 / ₹500 cap"
-        },
-        "single_shot_dip": {
-          "style": "single_shot_dip",
-          "label": "Single-Shot Dip",
-          "qty": 1,
-          "entry_price": 8039.7,
-          "sl_price": 7829.45,
-          "capital_deployed": 8039.7,
-          "worst_case_net_loss": 243.24,
-          "net_profit_at_t1": 632.75,
-          "net_profit_at_t2": 1079.14,
-          "net_rr_ratio": 4.44,
-          "stopped_out": {
-            "gross_pnl": -210.25,
-            "net_pnl": -243.24,
-            "charges": {
-              "buy_value": 8039.7,
-              "sell_value": 7829.45,
-              "turnover": 15869.15,
-              "orders_count": 2,
-              "brokerage": 0.0,
-              "stt": 15.87,
-              "stamp_duty": 1.21,
-              "exchange_sebi": 0.49,
+              "exchange_sebi": 0.52,
               "gst": 0.09,
               "dp_charge": 15.34,
-              "total_charges": 32.99
+              "total_charges": 34.2
             }
           },
-          "target_hit": {
-            "gross_pnl": 1113.5,
-            "net_pnl": 1079.14,
-            "charges": {
-              "buy_value": 8039.7,
-              "sell_value": 9153.2,
-              "turnover": 17192.9,
-              "orders_count": 2,
-              "brokerage": 0.0,
-              "stt": 17.19,
-              "stamp_duty": 1.21,
-              "exchange_sebi": 0.53,
-              "gst": 0.1,
-              "dp_charge": 15.34,
-              "total_charges": 34.36
-            }
-          },
-          "sizing_note": "Risk ₹243.24 / ₹500 cap"
+          "sizing_note": "Risk ₹432.87 / ₹500 cap"
         },
         "pure_breakout": {
           "style": "pure_breakout",
           "label": "Pure Breakout",
-          "qty": 1,
-          "entry_price": 8400.05,
-          "sl_price": 8057.7,
-          "capital_deployed": 8400.05,
-          "worst_case_net_loss": 376.0,
-          "net_profit_at_t1": 271.97,
-          "net_profit_at_t2": 718.36,
-          "net_rr_ratio": 1.91,
+          "qty": 6,
+          "entry_price": 1654.6,
+          "sl_price": 1604.6,
+          "capital_deployed": 9927.6,
+          "worst_case_net_loss": 337.09,
+          "net_profit_at_t1": 428.01,
+          "net_profit_at_t2": 787.64,
+          "net_rr_ratio": 2.34,
           "stopped_out": {
-            "gross_pnl": -342.35,
-            "net_pnl": -376.0,
+            "gross_pnl": -300.0,
+            "net_pnl": -337.09,
             "charges": {
-              "buy_value": 8400.05,
-              "sell_value": 8057.7,
-              "turnover": 16457.75,
+              "buy_value": 9927.6,
+              "sell_value": 9627.6,
+              "turnover": 19555.2,
               "orders_count": 2,
               "brokerage": 0.0,
-              "stt": 16.46,
-              "stamp_duty": 1.26,
-              "exchange_sebi": 0.51,
-              "gst": 0.09,
+              "stt": 19.56,
+              "stamp_duty": 1.49,
+              "exchange_sebi": 0.6,
+              "gst": 0.11,
               "dp_charge": 15.34,
-              "total_charges": 33.65
+              "total_charges": 37.09
             }
           },
           "target_hit": {
-            "gross_pnl": 753.15,
-            "net_pnl": 718.36,
+            "gross_pnl": 825.9,
+            "net_pnl": 787.64,
             "charges": {
-              "buy_value": 8400.05,
-              "sell_value": 9153.2,
-              "turnover": 17553.25,
+              "buy_value": 9927.6,
+              "sell_value": 10753.5,
+              "turnover": 20681.1,
               "orders_count": 2,
               "brokerage": 0.0,
-              "stt": 17.55,
-              "stamp_duty": 1.26,
-              "exchange_sebi": 0.54,
-              "gst": 0.1,
+              "stt": 20.68,
+              "stamp_duty": 1.49,
+              "exchange_sebi": 0.63,
+              "gst": 0.11,
               "dp_charge": 15.34,
-              "total_charges": 34.79
+              "total_charges": 38.26
             }
           },
-          "sizing_note": "Risk ₹376.00 / ₹500 cap"
+          "sizing_note": "Risk ₹337.09 / ₹500 cap"
         }
       },
       "gtt_orders": {
         "entry_1": {
           "title": "Entry 1 — Dip Buy GTT",
           "side": "BUY",
-          "qty": 1,
-          "trigger": 8039.7,
-          "limit": 8059.8
+          "qty": 3,
+          "trigger": 1614.6,
+          "limit": 1618.65
         },
         "sl_1": {
           "title": "SL 1 — Initial Stop GTT",
           "side": "SELL",
-          "qty": 1,
-          "trigger": 7829.45,
-          "limit": 7809.9
+          "qty": 3,
+          "trigger": 1534.6,
+          "limit": 1530.75
         },
         "entry_2": {
           "title": "Entry 2 — Breakout Buy GTT",
           "side": "BUY",
-          "qty": 0,
-          "trigger": 8400.05,
-          "limit": 8421.05
+          "qty": 3,
+          "trigger": 1654.6,
+          "limit": 1658.75
         },
         "final_oco_sell": {
           "title": "Final OCO Sell GTT",
           "side": "SELL (OCO)",
-          "qty": 1,
-          "target_price": 9153.2,
-          "target_1_reference": 8706.35,
-          "target_trigger": 9153.2,
-          "target_limit": 9130.3,
-          "sl_trigger": 8057.7,
-          "sl_limit": 8037.55
+          "qty": 6,
+          "target_price": 1792.25,
+          "target_1_reference": 1732.25,
+          "target_trigger": 1792.25,
+          "target_limit": 1787.75,
+          "sl_trigger": 1604.6,
+          "sl_limit": 1600.6
         }
       },
-      "ai_analysis": {
-        "readiness_verdict": "WAIT FOR PULLBACK",
-        "technical_rationale": [
-          "Price (8301.0) is extended above EMA 20 (8039.7) in a strong uptrend above 50/200 SMAs, with RSI at 66.49.",
-          "Trading just below 52-week/daily resistance (8400.0) on muted 0.51x 20-day volume, lacking breakout confirmation."
+      "chart_path": "./charts/PIDILITIND.png",
+      "candles": [
+        [
+          "2026-08-03",
+          1623.0,
+          1642.5,
+          1622.0,
+          1642.5
         ],
-        "time_stop_and_rejection_rule": "Exit if price fails to reclaim 8400.05 within 8–10 trading days or closes below SL 1 (7829.45) on >1.2x volume.",
-        "execution_style_outlook": {
+        [
+          "2026-08-04",
+          1642.5,
+          1659.0,
+          1602.0,
+          1620.0
+        ],
+        [
+          "2026-08-05",
+          1638.0,
+          1665.0,
+          1613.9,
+          1665.0
+        ],
+        [
+          "2026-08-06",
+          1658.0,
+          1686.4,
+          1652.0,
+          1686.0
+        ],
+        [
+          "2026-08-07",
+          1675.0,
+          1675.0,
+          1648.1,
+          1660.0
+        ],
+        [
+          "2026-08-10",
+          1660.0,
+          1685.4,
+          1652.8,
+          1685.0
+        ],
+        [
+          "2026-08-11",
+          1684.0,
+          1686.3,
+          1663.6,
+          1685.8
+        ],
+        [
+          "2026-08-12",
+          1685.8,
+          1701.5,
+          1679.0,
+          1701.5
+        ],
+        [
+          "2026-08-13",
+          1701.5,
+          1702.9,
+          1682.1,
+          1696.1
+        ],
+        [
+          "2026-08-14",
+          1690.1,
+          1707.5,
+          1684.4,
+          1693.0
+        ],
+        [
+          "2026-08-17",
+          1689.8,
+          1700.0,
+          1667.3,
+          1669.0
+        ],
+        [
+          "2026-08-18",
+          1665.0,
+          1674.0,
+          1657.3,
+          1674.0
+        ],
+        [
+          "2026-08-19",
+          1670.0,
+          1673.0,
+          1644.1,
+          1650.0
+        ],
+        [
+          "2026-08-20",
+          1658.5,
+          1666.9,
+          1647.5,
+          1660.0
+        ],
+        [
+          "2026-08-21",
+          1648.5,
+          1664.4,
+          1644.1,
+          1649.0
+        ],
+        [
+          "2026-08-24",
+          1646.0,
+          1660.0,
+          1638.0,
+          1660.0
+        ],
+        [
+          "2026-08-25",
+          1660.0,
+          1660.0,
+          1636.6,
+          1651.1
+        ],
+        [
+          "2026-08-26",
+          1651.3,
+          1669.6,
+          1641.0,
+          1650.0
+        ],
+        [
+          "2026-08-27",
+          1650.0,
+          1668.5,
+          1640.0,
+          1656.0
+        ],
+        [
+          "2026-08-28",
+          1656.0,
+          1658.5,
+          1617.0,
+          1629.5
+        ],
+        [
+          "2026-08-31",
+          1625.1,
+          1687.7,
+          1612.4,
+          1687.7
+        ],
+        [
+          "2026-09-01",
+          1675.0,
+          1675.5,
+          1637.5,
+          1643.5
+        ],
+        [
+          "2026-09-02",
+          1639.0,
+          1639.5,
+          1624.1,
+          1637.0
+        ],
+        [
+          "2026-09-03",
+          1633.0,
+          1638.3,
+          1621.2,
+          1638.3
+        ],
+        [
+          "2026-09-04",
+          1635.2,
+          1638.3,
+          1625.0,
+          1629.5
+        ],
+        [
+          "2026-09-07",
+          1625.9,
+          1628.9,
+          1575.0,
+          1575.0
+        ],
+        [
+          "2026-09-08",
+          1579.8,
+          1593.0,
+          1565.0,
+          1593.0
+        ],
+        [
+          "2026-09-09",
+          1579.0,
+          1585.6,
+          1566.0,
+          1572.0
+        ],
+        [
+          "2026-09-10",
+          1572.0,
+          1577.9,
+          1553.5,
+          1569.0
+        ],
+        [
+          "2026-09-11",
+          1550.0,
+          1567.9,
+          1540.4,
+          1566.9
+        ],
+        [
+          "2026-09-15",
+          1566.9,
+          1575.7,
+          1521.1,
+          1521.1
+        ],
+        [
+          "2026-09-16",
+          1521.2,
+          1546.9,
+          1521.2,
+          1543.8
+        ],
+        [
+          "2026-09-17",
+          1543.0,
+          1561.1,
+          1535.0,
+          1551.5
+        ],
+        [
+          "2026-09-18",
+          1559.9,
+          1598.9,
+          1559.9,
+          1572.1
+        ],
+        [
+          "2026-09-21",
+          1598.0,
+          1598.0,
+          1573.2,
+          1573.2
+        ],
+        [
+          "2026-09-22",
+          1576.3,
+          1587.0,
+          1562.7,
+          1572.7
+        ],
+        [
+          "2026-09-23",
+          1575.1,
+          1591.7,
+          1575.1,
+          1588.1
+        ],
+        [
+          "2026-09-24",
+          1561.0,
+          1579.0,
+          1517.5,
+          1522.0
+        ],
+        [
+          "2026-09-25",
+          1525.0,
+          1530.0,
+          1495.7,
+          1517.2
+        ],
+        [
+          "2026-09-28",
+          1508.0,
+          1508.0,
+          1486.8,
+          1503.0
+        ],
+        [
+          "2026-09-29",
+          1493.0,
+          1500.4,
+          1461.0,
+          1461.0
+        ],
+        [
+          "2026-09-30",
+          1481.0,
+          1496.9,
+          1465.1,
+          1465.1
+        ],
+        [
+          "2026-10-01",
+          1468.1,
+          1486.9,
+          1456.8,
+          1464.0
+        ],
+        [
+          "2026-10-05",
+          1464.2,
+          1487.7,
+          1458.2,
+          1487.7
+        ],
+        [
+          "2026-10-06",
+          1485.9,
+          1524.6,
+          1472.8,
+          1520.5
+        ],
+        [
+          "2026-10-07",
+          1515.0,
+          1515.0,
+          1483.1,
+          1488.5
+        ],
+        [
+          "2026-10-08",
+          1485.0,
+          1498.0,
+          1460.1,
+          1460.1
+        ],
+        [
+          "2026-10-09",
+          1466.4,
+          1488.9,
+          1466.1,
+          1482.0
+        ],
+        [
+          "2026-10-12",
+          1495.0,
+          1499.8,
+          1462.0,
+          1477.7
+        ],
+        [
+          "2026-10-13",
+          1477.7,
+          1497.6,
+          1465.7,
+          1497.6
+        ],
+        [
+          "2026-10-14",
+          1496.0,
+          1506.2,
+          1485.2,
+          1499.5
+        ],
+        [
+          "2026-10-15",
+          1495.0,
+          1514.0,
+          1492.3,
+          1505.0
+        ],
+        [
+          "2026-10-16",
+          1514.0,
+          1514.0,
+          1490.1,
+          1502.8
+        ],
+        [
+          "2026-10-19",
+          1505.0,
+          1506.0,
+          1477.1,
+          1482.6
+        ],
+        [
+          "2026-10-21",
+          1482.6,
+          1489.8,
+          1460.3,
+          1484.9
+        ],
+        [
+          "2026-10-22",
+          1470.0,
+          1481.2,
+          1450.5,
+          1481.2
+        ],
+        [
+          "2026-10-23",
+          1479.6,
+          1487.7,
+          1455.9,
+          1487.7
+        ],
+        [
+          "2026-10-26",
+          1477.0,
+          1484.3,
+          1460.0,
+          1478.0
+        ],
+        [
+          "2026-10-27",
+          1477.9,
+          1477.9,
+          1443.2,
+          1450.0
+        ],
+        [
+          "2026-10-28",
+          1457.0,
+          1457.0,
+          1389.6,
+          1389.6
+        ],
+        [
+          "2026-10-29",
+          1385.0,
+          1428.6,
+          1342.3,
+          1422.0
+        ],
+        [
+          "2026-10-30",
+          1421.1,
+          1461.6,
+          1400.2,
+          1461.6
+        ],
+        [
+          "2026-11-02",
+          1457.9,
+          1488.0,
+          1456.0,
+          1488.0
+        ],
+        [
+          "2026-11-03",
+          1502.0,
+          1528.5,
+          1500.0,
+          1510.9
+        ],
+        [
+          "2026-11-04",
+          1512.8,
+          1523.6,
+          1498.1,
+          1510.2
+        ],
+        [
+          "2026-11-05",
+          1548.0,
+          1566.7,
+          1538.7,
+          1553.6
+        ],
+        [
+          "2026-11-06",
+          1539.6,
+          1579.0,
+          1530.8,
+          1579.0
+        ],
+        [
+          "2026-11-09",
+          1576.9,
+          1587.5,
+          1563.6,
+          1587.5
+        ],
+        [
+          "2026-11-11",
+          1595.5,
+          1609.0,
+          1562.1,
+          1574.4
+        ],
+        [
+          "2026-11-12",
+          1579.9,
+          1579.9,
+          1563.8,
+          1579.7
+        ],
+        [
+          "2026-11-13",
+          1571.0,
+          1571.0,
+          1525.7,
+          1525.7
+        ],
+        [
+          "2026-11-16",
+          1534.1,
+          1567.5,
+          1530.0,
+          1545.8
+        ],
+        [
+          "2026-11-17",
+          1551.5,
+          1560.8,
+          1533.0,
+          1534.6
+        ],
+        [
+          "2026-11-18",
+          1534.9,
+          1548.0,
+          1516.0,
+          1530.2
+        ],
+        [
+          "2026-11-19",
+          1540.0,
+          1583.0,
+          1538.2,
+          1580.5
+        ],
+        [
+          "2026-11-20",
+          1580.0,
+          1620.0,
+          1572.3,
+          1620.0
+        ],
+        [
+          "2026-11-23",
+          1624.0,
+          1630.0,
+          1593.0,
+          1594.2
+        ],
+        [
+          "2026-11-25",
+          1594.2,
+          1629.0,
+          1594.2,
+          1616.9
+        ],
+        [
+          "2026-11-26",
+          1616.9,
+          1621.2,
+          1595.6,
+          1604.9
+        ],
+        [
+          "2026-11-27",
+          1599.0,
+          1611.5,
+          1567.0,
+          1594.8
+        ],
+        [
+          "2026-11-30",
+          1600.1,
+          1615.7,
+          1573.0,
+          1573.0
+        ],
+        [
+          "2026-12-01",
+          1582.0,
+          1608.7,
+          1578.1,
+          1600.1
+        ],
+        [
+          "2026-12-02",
+          1598.0,
+          1598.0,
+          1576.0,
+          1591.5
+        ],
+        [
+          "2026-12-03",
+          1585.6,
+          1595.0,
+          1568.9,
+          1589.2
+        ],
+        [
+          "2026-12-04",
+          1589.2,
+          1595.9,
+          1556.4,
+          1556.4
+        ],
+        [
+          "2026-12-07",
+          1556.4,
+          1562.9,
+          1533.0,
+          1552.9
+        ],
+        [
+          "2026-12-08",
+          1557.7,
+          1602.1,
+          1557.2,
+          1571.5
+        ],
+        [
+          "2026-12-09",
+          1575.0,
+          1579.8,
+          1552.0,
+          1560.0
+        ],
+        [
+          "2026-12-10",
+          1559.9,
+          1621.1,
+          1556.3,
+          1599.8
+        ],
+        [
+          "2026-12-11",
+          1602.0,
+          1641.5,
+          1585.0,
+          1638.0
+        ]
+      ],
+      "ai_analysis": {
+        "verdict": "READY NOW",
+        "verdict_reason": "Pidilite shows a clean technical breakout and successful retest above the daily resistance line at 1,614.61 with supportive volume and aligned moving averages.",
+        "trendline_audit": "The blue daily resistance level at 1,614.61 acts as a clean structural flip, backed by rising 20 EMA and 50 SMA trend filters.",
+        "rationale": [
+          "Price trades above both the 20 EMA (1,576.16) and 50 SMA (1,528.25), confirming strong medium-term bullish momentum.",
+          "Volume expansion at 1.18x of the 20-day average validates the breakout attempt and active buyer participation."
+        ],
+        "time_stop_rule": "Maximum holding duration of 15 trading days with an early exit if price closes below the 20 EMA or breaks the daily support zone.",
+        "execution_styles": {
           "two_tranche": {
-            "win_rate_band": "50%–58%",
-            "primary_failure_mode": "Deep pullback slices through Entry 1 (8039.7) and SL 1 (7829.45) before any breakout attempt."
+            "win_rate_band": "52%–60%",
+            "primary_failure_mode": "Failure to hold the breakout level followed by a swift rotation back below the daily resistance line."
           },
           "single_shot_dip": {
-            "win_rate_band": "48%–55%",
-            "primary_failure_mode": "Price continues grinding higher without pulling back to Entry 1 (8039.7), leaving the order unfilled."
+            "win_rate_band": "48%–56%",
+            "primary_failure_mode": "A deeper retracement toward the 50 SMA breaking the immediate swing structure."
           },
           "pure_breakout": {
-            "win_rate_band": "44%–52%",
-            "primary_failure_mode": "False breakout above 8400.05 on weak volume (<1.0x) reverses sharply back below SL 2 (8057.7)."
+            "win_rate_band": "45%–53%",
+            "primary_failure_mode": "False breakout with upper-wick rejections near current highs leading to consolidation."
           }
         }
       }
     },
     {
-      "ticker": "TVSMOTOR.NS",
-      "symbol": "TVSMOTOR",
-      "name": "TVS MOTOR COMPANY  LTD",
+      "ticker": "TECHM.NS",
+      "symbol": "TECHM",
+      "name": "Tech Mahindra Ltd.",
+      "industry": "Information Technology",
+      "is_pinned": false,
+      "swing_score": 78.4,
+      "best_rr": 4.52,
+      "primary_setup": "RETEST",
+      "setup_events": [
+        {
+          "setup_type": "RETEST",
+          "timeframe": "Daily",
+          "line_key": "daily_resistance",
+          "line_level": 963.1,
+          "touches": 13,
+          "distance_pct": -0.79,
+          "note": "Retesting broken Daily trendline (₹963.10, -0.79%)."
+        }
+      ],
+      "trendlines": {
+        "monthly_resistance": {
+          "timeframe": "Monthly",
+          "kind": "resistance",
+          "color": "red",
+          "origin_date": "2022-01-31",
+          "x1_date": "2022-09-30",
+          "y1": 504.61,
+          "x2_date": "2024-12-31",
+          "y2": 849.16,
+          "slope_per_day": 0.41865251354189487,
+          "intercept": 403.2978946412346,
+          "y_today": 1146.41,
+          "touches": 4,
+          "distance_pct": -16.65
+        },
+        "monthly_support": {
+          "timeframe": "Monthly",
+          "kind": "support",
+          "color": "red",
+          "origin_date": "2022-01-31",
+          "x1_date": "2026-03-31",
+          "y1": 630.32,
+          "x2_date": "2026-10-31",
+          "y2": 715.34,
+          "slope_per_day": 0.39725612032277036,
+          "intercept": 26.4930712981203,
+          "y_today": 731.62,
+          "touches": 2,
+          "distance_pct": 30.6
+        },
+        "weekly_resistance": {
+          "timeframe": "Weekly",
+          "kind": "resistance",
+          "color": "purple",
+          "origin_date": "2024-12-20",
+          "x1_date": "2026-04-24",
+          "y1": 740.14,
+          "x2_date": "2026-07-31",
+          "y2": 836.38,
+          "slope_per_day": 0.9821145957438073,
+          "intercept": 258.90087166862554,
+          "y_today": 967.01,
+          "touches": 7,
+          "distance_pct": -1.19
+        },
+        "weekly_support": {
+          "timeframe": "Weekly",
+          "kind": "support",
+          "color": "purple",
+          "origin_date": "2024-12-20",
+          "x1_date": "2026-03-13",
+          "y1": 630.32,
+          "x2_date": "2026-10-16",
+          "y2": 715.34,
+          "slope_per_day": 0.3917641002261422,
+          "intercept": 454.8120572874195,
+          "y_today": 737.27,
+          "touches": 6,
+          "distance_pct": 29.6
+        },
+        "daily_resistance": {
+          "timeframe": "Daily",
+          "kind": "resistance",
+          "color": "blue",
+          "origin_date": "2026-06-11",
+          "x1_date": "2026-07-30",
+          "y1": 836.38,
+          "x2_date": "2026-11-06",
+          "y2": 930.0,
+          "slope_per_day": 0.9456135963031892,
+          "intercept": 790.049187747128,
+          "y_today": 963.1,
+          "touches": 13,
+          "distance_pct": -0.79
+        },
+        "daily_support": {
+          "timeframe": "Daily",
+          "kind": "support",
+          "color": "blue",
+          "origin_date": "2026-06-11",
+          "x1_date": "2026-10-12",
+          "y1": 715.34,
+          "x2_date": "2026-11-19",
+          "y2": 849.25,
+          "slope_per_day": 3.5240741068998918,
+          "intercept": 281.8740687891174,
+          "y_today": 926.78,
+          "touches": 8,
+          "distance_pct": 3.1
+        }
+      },
       "indicators": {
         "candle_date": "2026-12-11",
-        "last_close": 4480.0,
-        "prev_close": 4320.0,
-        "day_change": 160.0,
-        "day_change_pct": 3.7,
-        "high_52w": 4636.1,
-        "low_52w": 3228.0,
-        "ema_20": 4417.6,
-        "sma_50": 4267.79,
-        "sma_200": 3893.66,
-        "rsi_14": 54.73,
-        "atr_14": 123.5,
-        "atr_pct": 2.76,
-        "today_volume": 969298,
-        "avg_volume_20d": 842963,
-        "volume_vs_20d_avg": 1.15,
-        "swing_high_20d": 4635.4,
-        "swing_low_20d": 4272.6,
-        "swing_high_60d": 4636.1,
-        "swing_low_60d": 3741.9
+        "last_open": 946.95,
+        "last_close": 955.5,
+        "prev_close": 947.8,
+        "day_change": 7.7,
+        "day_change_pct": 0.81,
+        "is_green": true,
+        "high_52w": 972.8,
+        "low_52w": 630.32,
+        "ema_20": 921.16,
+        "sma_50": 870.11,
+        "sma_200": 761.8,
+        "rsi_14": 61.33,
+        "atr_14": 27.99,
+        "atr_pct": 2.93,
+        "today_volume": 4997712,
+        "avg_volume_20d": 5242046,
+        "volume_vs_20d_avg": 0.95,
+        "swing_high_20d": 972.8,
+        "swing_low_20d": 849.25,
+        "swing_high_60d": 972.8,
+        "swing_low_60d": 715.34
       },
       "levels": {
-        "sl_1": 4275.6,
-        "sl_2": 4419.55,
-        "entry_1": 4417.6,
-        "entry_2": 4635.45,
-        "target_1": 4820.7,
-        "target_2": 5110.45,
+        "sl_1": 894.6,
+        "sl_2": 926.8,
+        "entry_1": 926.8,
+        "entry_2": 972.85,
+        "target_1": 1014.85,
+        "target_2": 1074.15,
         "sr_lines": {
-          "monthly_support": 3893.65,
-          "weekly_support": 4206.05,
-          "daily_support": 4386.7,
-          "daily_resistance": 4635.4,
-          "weekly_resistance": 4697.15,
-          "monthly_resistance": 4758.9,
+          "monthly_support": 731.6,
+          "weekly_support": 737.25,
+          "daily_support": 926.8,
+          "daily_resistance": 963.1,
+          "weekly_resistance": 967.0,
+          "monthly_resistance": 1146.4,
           "has_manual_overrides": false
         }
       },
@@ -561,244 +3172,989 @@
         "two_tranche": {
           "style": "two_tranche",
           "label": "Two-Tranche",
-          "qty_1": 1,
-          "qty_2": 1,
-          "total_qty": 2,
-          "avg_entry": 4526.52,
-          "capital_deployed": 9053.05,
-          "worst_case_net_loss": 249.19,
+          "qty_1": 5,
+          "qty_2": 5,
+          "total_qty": 10,
+          "avg_entry": 949.83,
+          "capital_deployed": 9498.25,
+          "worst_case_net_loss": 266.46,
           "worst_case_branch": "Both Tranches -> SL 2",
-          "net_profit_at_t1": 552.28,
-          "net_profit_at_t2": 1131.18,
-          "net_rr_ratio": 4.54,
+          "net_profit_at_t1": 613.13,
+          "net_profit_at_t2": 1205.51,
+          "net_rr_ratio": 4.52,
           "stopped_out": {
-            "gross_pnl": -213.95,
-            "net_pnl": -249.19,
+            "gross_pnl": -230.25,
+            "net_pnl": -266.46,
             "charges": {
-              "buy_value": 9053.05,
-              "sell_value": 8839.1,
-              "turnover": 17892.15,
+              "buy_value": 9498.25,
+              "sell_value": 9268.0,
+              "turnover": 18766.25,
               "orders_count": 3,
               "brokerage": 0.0,
-              "stt": 17.89,
-              "stamp_duty": 1.36,
-              "exchange_sebi": 0.55,
+              "stt": 18.77,
+              "stamp_duty": 1.42,
+              "exchange_sebi": 0.58,
               "gst": 0.1,
               "dp_charge": 15.34,
-              "total_charges": 35.24
+              "total_charges": 36.21
             }
           },
           "target_hit": {
-            "gross_pnl": 1167.85,
-            "net_pnl": 1131.18,
+            "gross_pnl": 1243.25,
+            "net_pnl": 1205.51,
             "charges": {
-              "buy_value": 9053.05,
-              "sell_value": 10220.9,
-              "turnover": 19273.95,
+              "buy_value": 9498.25,
+              "sell_value": 10741.5,
+              "turnover": 20239.75,
               "orders_count": 3,
               "brokerage": 0.0,
-              "stt": 19.27,
-              "stamp_duty": 1.36,
-              "exchange_sebi": 0.59,
+              "stt": 20.24,
+              "stamp_duty": 1.42,
+              "exchange_sebi": 0.62,
               "gst": 0.11,
               "dp_charge": 15.34,
-              "total_charges": 36.67
+              "total_charges": 37.74
             }
           },
-          "sizing_note": "Risk ₹249.19 / ₹500 cap"
+          "sizing_note": "Risk ₹266.46 / ₹500 cap"
         },
         "single_shot_dip": {
           "style": "single_shot_dip",
           "label": "Single-Shot Dip",
-          "qty": 2,
-          "entry_price": 4417.6,
-          "sl_price": 4275.6,
-          "capital_deployed": 8835.2,
-          "worst_case_net_loss": 318.68,
-          "net_profit_at_t1": 770.39,
-          "net_profit_at_t2": 1349.29,
-          "net_rr_ratio": 4.23,
+          "qty": 10,
+          "entry_price": 926.8,
+          "sl_price": 894.6,
+          "capital_deployed": 9268.0,
+          "worst_case_net_loss": 357.6,
+          "net_profit_at_t1": 843.65,
+          "net_profit_at_t2": 1436.04,
+          "net_rr_ratio": 4.02,
           "stopped_out": {
-            "gross_pnl": -284.0,
-            "net_pnl": -318.68,
+            "gross_pnl": -322.0,
+            "net_pnl": -357.6,
             "charges": {
-              "buy_value": 8835.2,
-              "sell_value": 8551.2,
-              "turnover": 17386.4,
+              "buy_value": 9268.0,
+              "sell_value": 8946.0,
+              "turnover": 18214.0,
               "orders_count": 2,
               "brokerage": 0.0,
-              "stt": 17.39,
-              "stamp_duty": 1.33,
-              "exchange_sebi": 0.53,
-              "gst": 0.1,
-              "dp_charge": 15.34,
-              "total_charges": 34.68
-            }
-          },
-          "target_hit": {
-            "gross_pnl": 1385.7,
-            "net_pnl": 1349.29,
-            "charges": {
-              "buy_value": 8835.2,
-              "sell_value": 10220.9,
-              "turnover": 19056.1,
-              "orders_count": 2,
-              "brokerage": 0.0,
-              "stt": 19.06,
-              "stamp_duty": 1.33,
-              "exchange_sebi": 0.59,
-              "gst": 0.11,
-              "dp_charge": 15.34,
-              "total_charges": 36.41
-            }
-          },
-          "sizing_note": "Risk ₹318.68 / ₹500 cap"
-        },
-        "pure_breakout": {
-          "style": "pure_breakout",
-          "label": "Pure Breakout",
-          "qty": 2,
-          "entry_price": 4635.45,
-          "sl_price": 4419.55,
-          "capital_deployed": 9270.9,
-          "worst_case_net_loss": 467.3,
-          "net_profit_at_t1": 334.17,
-          "net_profit_at_t2": 913.07,
-          "net_rr_ratio": 1.95,
-          "stopped_out": {
-            "gross_pnl": -431.8,
-            "net_pnl": -467.3,
-            "charges": {
-              "buy_value": 9270.9,
-              "sell_value": 8839.1,
-              "turnover": 18110.0,
-              "orders_count": 2,
-              "brokerage": 0.0,
-              "stt": 18.11,
+              "stt": 18.21,
               "stamp_duty": 1.39,
               "exchange_sebi": 0.56,
               "gst": 0.1,
               "dp_charge": 15.34,
-              "total_charges": 35.5
+              "total_charges": 35.6
             }
           },
           "target_hit": {
-            "gross_pnl": 950.0,
-            "net_pnl": 913.07,
+            "gross_pnl": 1473.5,
+            "net_pnl": 1436.04,
             "charges": {
-              "buy_value": 9270.9,
-              "sell_value": 10220.9,
-              "turnover": 19491.8,
+              "buy_value": 9268.0,
+              "sell_value": 10741.5,
+              "turnover": 20009.5,
               "orders_count": 2,
               "brokerage": 0.0,
-              "stt": 19.49,
+              "stt": 20.01,
               "stamp_duty": 1.39,
-              "exchange_sebi": 0.6,
+              "exchange_sebi": 0.61,
               "gst": 0.11,
               "dp_charge": 15.34,
-              "total_charges": 36.93
+              "total_charges": 37.46
             }
           },
-          "sizing_note": "Risk ₹467.30 / ₹500 cap"
+          "sizing_note": "Risk ₹357.60 / ₹500 cap"
+        },
+        "pure_breakout": {
+          "style": "pure_breakout",
+          "label": "Pure Breakout",
+          "qty": 10,
+          "entry_price": 972.85,
+          "sl_price": 926.8,
+          "capital_deployed": 9728.5,
+          "worst_case_net_loss": 496.98,
+          "net_profit_at_t1": 382.6,
+          "net_profit_at_t2": 974.99,
+          "net_rr_ratio": 1.96,
+          "stopped_out": {
+            "gross_pnl": -460.5,
+            "net_pnl": -496.98,
+            "charges": {
+              "buy_value": 9728.5,
+              "sell_value": 9268.0,
+              "turnover": 18996.5,
+              "orders_count": 2,
+              "brokerage": 0.0,
+              "stt": 19.0,
+              "stamp_duty": 1.46,
+              "exchange_sebi": 0.58,
+              "gst": 0.1,
+              "dp_charge": 15.34,
+              "total_charges": 36.48
+            }
+          },
+          "target_hit": {
+            "gross_pnl": 1013.0,
+            "net_pnl": 974.99,
+            "charges": {
+              "buy_value": 9728.5,
+              "sell_value": 10741.5,
+              "turnover": 20470.0,
+              "orders_count": 2,
+              "brokerage": 0.0,
+              "stt": 20.47,
+              "stamp_duty": 1.46,
+              "exchange_sebi": 0.63,
+              "gst": 0.11,
+              "dp_charge": 15.34,
+              "total_charges": 38.01
+            }
+          },
+          "sizing_note": "Risk ₹496.98 / ₹500 cap"
         }
       },
       "gtt_orders": {
         "entry_1": {
           "title": "Entry 1 — Dip Buy GTT",
           "side": "BUY",
-          "qty": 1,
-          "trigger": 4417.6,
-          "limit": 4428.65
+          "qty": 5,
+          "trigger": 926.8,
+          "limit": 929.1
         },
         "sl_1": {
           "title": "SL 1 — Initial Stop GTT",
           "side": "SELL",
-          "qty": 1,
-          "trigger": 4275.6,
-          "limit": 4264.9
+          "qty": 5,
+          "trigger": 894.6,
+          "limit": 892.35
         },
         "entry_2": {
           "title": "Entry 2 — Breakout Buy GTT",
           "side": "BUY",
-          "qty": 1,
-          "trigger": 4635.45,
-          "limit": 4647.05
+          "qty": 5,
+          "trigger": 972.85,
+          "limit": 975.3
         },
         "final_oco_sell": {
           "title": "Final OCO Sell GTT",
           "side": "SELL (OCO)",
-          "qty": 2,
-          "target_price": 5110.45,
-          "target_1_reference": 4820.7,
-          "target_trigger": 5110.45,
-          "target_limit": 5097.65,
-          "sl_trigger": 4419.55,
-          "sl_limit": 4408.5
+          "qty": 10,
+          "target_price": 1074.15,
+          "target_1_reference": 1014.85,
+          "target_trigger": 1074.15,
+          "target_limit": 1071.45,
+          "sl_trigger": 926.8,
+          "sl_limit": 924.5
         }
       },
-      "ai_analysis": {
-        "readiness_verdict": "WAIT FOR PULLBACK",
-        "technical_rationale": [
-          "Price (4480.0) holds above rising 20 EMA (4417.6), 50 SMA (4267.79), and 200 SMA (3893.66) with constructive RSI (54.73).",
-          "After a 3.7% gain on 1.15x volume, price is extended above Entry 1 (4417.6) while still below daily resistance (4635.4)."
+      "chart_path": "./charts/TECHM.png",
+      "candles": [
+        [
+          "2026-08-03",
+          824.88,
+          828.15,
+          810.45,
+          817.74
         ],
-        "time_stop_and_rejection_rule": "Exit if price fails to reclaim momentum within 8-10 trading days, closes below SL 1 (4275.6), or rejects 4635.4 on heavy volume.",
-        "execution_style_outlook": {
+        [
+          "2026-08-04",
+          819.67,
+          822.7,
+          813.32,
+          817.49
+        ],
+        [
+          "2026-08-05",
+          824.68,
+          825.57,
+          812.78,
+          818.23
+        ],
+        [
+          "2026-08-06",
+          820.71,
+          828.15,
+          808.81,
+          809.41
+        ],
+        [
+          "2026-08-07",
+          813.18,
+          833.86,
+          810.45,
+          810.8
+        ],
+        [
+          "2026-08-10",
+          815.26,
+          826.12,
+          808.71,
+          813.28
+        ],
+        [
+          "2026-08-11",
+          816.2,
+          823.34,
+          813.28,
+          814.76
+        ],
+        [
+          "2026-08-12",
+          820.22,
+          821.71,
+          804.4,
+          805.84
+        ],
+        [
+          "2026-08-13",
+          810.65,
+          819.62,
+          806.48,
+          812.78
+        ],
+        [
+          "2026-08-14",
+          810.8,
+          819.23,
+          800.58,
+          809.7
+        ],
+        [
+          "2026-08-17",
+          803.85,
+          812.73,
+          795.52,
+          798.4
+        ],
+        [
+          "2026-08-18",
+          795.92,
+          797.41,
+          783.47,
+          789.47
+        ],
+        [
+          "2026-08-19",
+          794.18,
+          798.75,
+          781.44,
+          788.38
+        ],
+        [
+          "2026-08-20",
+          794.23,
+          798.4,
+          787.84,
+          789.52
+        ],
+        [
+          "2026-08-21",
+          789.52,
+          794.43,
+          781.79,
+          785.51
+        ],
+        [
+          "2026-08-24",
+          783.57,
+          792.94,
+          780.6,
+          785.51
+        ],
+        [
+          "2026-08-25",
+          787.54,
+          793.39,
+          774.6,
+          793.39
+        ],
+        [
+          "2026-08-26",
+          797.16,
+          800.83,
+          776.48,
+          779.06
+        ],
+        [
+          "2026-08-27",
+          779.36,
+          793.44,
+          779.36,
+          786.0
+        ],
+        [
+          "2026-08-28",
+          793.44,
+          814.27,
+          792.45,
+          813.72
+        ],
+        [
+          "2026-08-31",
+          813.28,
+          813.72,
+          797.95,
+          807.32
+        ],
+        [
+          "2026-09-01",
+          808.32,
+          817.74,
+          800.23,
+          812.28
+        ],
+        [
+          "2026-09-02",
+          808.32,
+          811.89,
+          795.67,
+          804.85
+        ],
+        [
+          "2026-09-03",
+          804.85,
+          806.13,
+          789.47,
+          792.45
+        ],
+        [
+          "2026-09-04",
+          795.97,
+          805.04,
+          786.94,
+          791.9
+        ],
+        [
+          "2026-09-07",
+          781.09,
+          790.27,
+          766.31,
+          775.59
+        ],
+        [
+          "2026-09-08",
+          771.67,
+          778.51,
+          764.38,
+          773.11
+        ],
+        [
+          "2026-09-09",
+          759.22,
+          759.22,
+          742.86,
+          747.82
+        ],
+        [
+          "2026-09-10",
+          749.75,
+          766.02,
+          742.91,
+          756.64
+        ],
+        [
+          "2026-09-11",
+          753.42,
+          772.26,
+          753.07,
+          764.18
+        ],
+        [
+          "2026-09-15",
+          787.49,
+          809.9,
+          781.49,
+          781.49
+        ],
+        [
+          "2026-09-16",
+          782.63,
+          788.08,
+          767.65,
+          772.61
+        ],
+        [
+          "2026-09-17",
+          766.21,
+          778.41,
+          762.69,
+          774.1
+        ],
+        [
+          "2026-09-18",
+          772.76,
+          774.2,
+          755.3,
+          762.25
+        ],
+        [
+          "2026-09-21",
+          758.23,
+          773.9,
+          756.3,
+          772.86
+        ],
+        [
+          "2026-09-22",
+          770.48,
+          772.96,
+          759.17,
+          769.44
+        ],
+        [
+          "2026-09-23",
+          763.69,
+          772.61,
+          763.34,
+          772.12
+        ],
+        [
+          "2026-09-24",
+          768.59,
+          781.64,
+          765.17,
+          765.17
+        ],
+        [
+          "2026-09-25",
+          763.69,
+          770.98,
+          757.04,
+          767.65
+        ],
+        [
+          "2026-09-28",
+          767.65,
+          772.12,
+          757.14,
+          764.78
+        ],
+        [
+          "2026-09-29",
+          764.83,
+          772.36,
+          749.06,
+          749.06
+        ],
+        [
+          "2026-09-30",
+          756.05,
+          773.36,
+          752.78,
+          755.75
+        ],
+        [
+          "2026-10-01",
+          763.69,
+          771.02,
+          749.8,
+          760.21
+        ],
+        [
+          "2026-10-05",
+          765.52,
+          774.1,
+          748.66,
+          761.65
+        ],
+        [
+          "2026-10-06",
+          761.7,
+          764.08,
+          741.37,
+          746.08
+        ],
+        [
+          "2026-10-07",
+          745.83,
+          750.3,
+          737.01,
+          739.44
+        ],
+        [
+          "2026-10-08",
+          741.37,
+          756.25,
+          738.89,
+          741.96
+        ],
+        [
+          "2026-10-09",
+          743.85,
+          762.0,
+          741.96,
+          750.84
+        ],
+        [
+          "2026-10-12",
+          742.86,
+          742.86,
+          715.34,
+          729.47
+        ],
+        [
+          "2026-10-13",
+          733.68,
+          765.42,
+          733.68,
+          765.42
+        ],
+        [
+          "2026-10-14",
+          763.69,
+          784.36,
+          762.79,
+          781.14
+        ],
+        [
+          "2026-10-15",
+          793.44,
+          818.23,
+          791.51,
+          818.23
+        ],
+        [
+          "2026-10-16",
+          848.98,
+          891.13,
+          838.12,
+          887.66
+        ],
+        [
+          "2026-10-19",
+          872.78,
+          890.64,
+          869.16,
+          882.26
+        ],
+        [
+          "2026-10-21",
+          890.24,
+          909.83,
+          887.66,
+          909.83
+        ],
+        [
+          "2026-10-22",
+          907.0,
+          914.49,
+          885.08,
+          907.05
+        ],
+        [
+          "2026-10-23",
+          918.7,
+          922.5,
+          890.1,
+          895.0
+        ],
+        [
+          "2026-10-26",
+          880.25,
+          903.5,
+          877.3,
+          897.5
+        ],
+        [
+          "2026-10-27",
+          892.0,
+          905.7,
+          880.5,
+          905.7
+        ],
+        [
+          "2026-10-28",
+          887.5,
+          897.25,
+          866.6,
+          888.3
+        ],
+        [
+          "2026-10-29",
+          890.9,
+          900.0,
+          880.25,
+          884.8
+        ],
+        [
+          "2026-10-30",
+          887.0,
+          906.7,
+          886.8,
+          895.4
+        ],
+        [
+          "2026-11-02",
+          897.5,
+          901.9,
+          885.6,
+          893.45
+        ],
+        [
+          "2026-11-03",
+          900.0,
+          904.1,
+          885.3,
+          894.55
+        ],
+        [
+          "2026-11-04",
+          896.0,
+          901.9,
+          880.65,
+          891.5
+        ],
+        [
+          "2026-11-05",
+          907.0,
+          925.5,
+          903.65,
+          911.35
+        ],
+        [
+          "2026-11-06",
+          918.85,
+          930.0,
+          908.0,
+          915.5
+        ],
+        [
+          "2026-11-09",
+          910.0,
+          914.5,
+          896.85,
+          902.5
+        ],
+        [
+          "2026-11-11",
+          908.9,
+          909.8,
+          886.7,
+          894.25
+        ],
+        [
+          "2026-11-12",
+          888.9,
+          895.0,
+          880.5,
+          887.0
+        ],
+        [
+          "2026-11-13",
+          886.0,
+          895.75,
+          881.55,
+          882.0
+        ],
+        [
+          "2026-11-16",
+          877.75,
+          896.4,
+          877.75,
+          888.2
+        ],
+        [
+          "2026-11-17",
+          885.0,
+          885.65,
+          873.2,
+          881.0
+        ],
+        [
+          "2026-11-18",
+          873.55,
+          882.6,
+          866.95,
+          875.0
+        ],
+        [
+          "2026-11-19",
+          863.1,
+          867.95,
+          849.25,
+          861.5
+        ],
+        [
+          "2026-11-20",
+          859.9,
+          888.15,
+          853.45,
+          873.1
+        ],
+        [
+          "2026-11-23",
+          878.5,
+          904.35,
+          878.5,
+          888.75
+        ],
+        [
+          "2026-11-25",
+          900.15,
+          908.7,
+          892.05,
+          900.6
+        ],
+        [
+          "2026-11-26",
+          905.1,
+          928.95,
+          902.5,
+          927.35
+        ],
+        [
+          "2026-11-27",
+          931.65,
+          934.7,
+          906.95,
+          906.95
+        ],
+        [
+          "2026-11-30",
+          911.0,
+          950.5,
+          897.9,
+          950.5
+        ],
+        [
+          "2026-12-01",
+          950.5,
+          952.45,
+          910.0,
+          924.45
+        ],
+        [
+          "2026-12-02",
+          912.0,
+          918.0,
+          900.0,
+          906.5
+        ],
+        [
+          "2026-12-03",
+          911.0,
+          914.3,
+          886.5,
+          896.0
+        ],
+        [
+          "2026-12-04",
+          907.25,
+          925.0,
+          904.0,
+          913.9
+        ],
+        [
+          "2026-12-07",
+          919.0,
+          964.0,
+          917.0,
+          963.05
+        ],
+        [
+          "2026-12-08",
+          954.0,
+          959.95,
+          923.8,
+          958.45
+        ],
+        [
+          "2026-12-09",
+          958.45,
+          972.8,
+          944.1,
+          962.25
+        ],
+        [
+          "2026-12-10",
+          957.0,
+          961.7,
+          942.3,
+          947.8
+        ],
+        [
+          "2026-12-11",
+          946.95,
+          957.5,
+          941.05,
+          955.5
+        ]
+      ],
+      "ai_analysis": {
+        "verdict": "WAIT FOR BREAKOUT",
+        "verdict_reason": "The stock is currently consolidating directly underneath multi-touch daily and weekly resistance around 963-967 with decreasing volume, requiring a confirmed breakout trigger before entry.",
+        "trendline_audit": "The upper Purple weekly and Blue daily resistance lines show clean multi-touch precision with minor upper wick rejections, while support levels slope upward steadily.",
+        "rationale": [
+          "Price is coiling tightly just 1 percent below heavy horizontal and diagonal resistance levels.",
+          "RSI at 61.33 provides room for upside expansion upon a clean volume-backed breakout above 967."
+        ],
+        "time_stop_rule": "Cap holding duration at 15 trading days; exit immediately if price closes below the 20 EMA.",
+        "execution_styles": {
           "two_tranche": {
-            "win_rate_band": "50%–58%",
-            "primary_failure_mode": "A sharp reversal from 4635.4 resistance triggers SL 1 (4275.6) before the second tranche activates."
+            "win_rate_band": "52%–60%",
+            "primary_failure_mode": "False breakout above resistance followed by a sharp mean-reversion move toward the 20 EMA."
           },
           "single_shot_dip": {
-            "win_rate_band": "46%–54%",
-            "primary_failure_mode": "Price continues higher without pulling back to Entry 1 (4417.6), leaving the dip order unfilled."
+            "win_rate_band": "48%–56%",
+            "primary_failure_mode": "Failure to hold support during a shallow pullback leading to extended consolidation."
           },
           "pure_breakout": {
-            "win_rate_band": "42%–50%",
-            "primary_failure_mode": "A false breakout above 4635.45 on weak volume reverses sharply, hitting SL 2 (4419.55)."
+            "win_rate_band": "50%–58%",
+            "primary_failure_mode": "Low volume breakout trapping momentum buyers near the absolute highs."
           }
         }
       }
     },
     {
-      "ticker": "BAJAJ-AUTO.NS",
-      "symbol": "BAJAJ-AUTO",
-      "name": "BAJAJ AUTO LIMITED",
+      "ticker": "GRASIM.NS",
+      "symbol": "GRASIM",
+      "name": "Grasim Industries Ltd.",
+      "industry": "Construction Materials",
+      "is_pinned": false,
+      "swing_score": 76.9,
+      "best_rr": 4.61,
+      "primary_setup": "RETEST",
+      "setup_events": [
+        {
+          "setup_type": "RETEST",
+          "timeframe": "Daily",
+          "line_key": "daily_resistance",
+          "line_level": 3176.23,
+          "touches": 22,
+          "distance_pct": -0.63,
+          "note": "Retesting broken Daily trendline (₹3,176.23, -0.63%)."
+        }
+      ],
+      "trendlines": {
+        "monthly_resistance": {
+          "timeframe": "Monthly",
+          "kind": "resistance",
+          "color": "red",
+          "origin_date": "2022-01-31",
+          "x1_date": "2026-02-28",
+          "y1": 2969.75,
+          "x2_date": "2026-08-31",
+          "y2": 3411.1,
+          "slope_per_day": 2.3986500983859016,
+          "intercept": -601.8415169433633,
+          "y_today": 3655.76,
+          "touches": 3,
+          "distance_pct": -13.66
+        },
+        "monthly_support": {
+          "timeframe": "Monthly",
+          "kind": "support",
+          "color": "red",
+          "origin_date": "2022-01-31",
+          "x1_date": "2024-06-30",
+          "y1": 2148.75,
+          "x2_date": "2026-03-31",
+          "y2": 2494.73,
+          "slope_per_day": 0.5414341054150823,
+          "intercept": 1671.7483846562354,
+          "y_today": 2632.79,
+          "touches": 6,
+          "distance_pct": 19.88
+        },
+        "weekly_resistance": {
+          "timeframe": "Weekly",
+          "kind": "resistance",
+          "color": "purple",
+          "origin_date": "2024-12-20",
+          "x1_date": "2025-05-16",
+          "y1": 2825.88,
+          "x2_date": "2025-06-27",
+          "y2": 2876.54,
+          "slope_per_day": 1.2061266299220257,
+          "intercept": 2648.5839428928716,
+          "y_today": 3518.2,
+          "touches": 8,
+          "distance_pct": -10.29
+        },
+        "weekly_support": {
+          "timeframe": "Weekly",
+          "kind": "support",
+          "color": "purple",
+          "origin_date": "2024-12-20",
+          "x1_date": "2026-03-27",
+          "y1": 2494.73,
+          "x2_date": "2026-10-23",
+          "y2": 2828.2,
+          "slope_per_day": 1.5879606013557825,
+          "intercept": 1761.0904270607891,
+          "y_today": 2906.01,
+          "touches": 6,
+          "distance_pct": 8.61
+        },
+        "daily_resistance": {
+          "timeframe": "Daily",
+          "kind": "resistance",
+          "color": "blue",
+          "origin_date": "2026-06-11",
+          "x1_date": "2026-08-10",
+          "y1": 3411.1,
+          "x2_date": "2026-08-31",
+          "y2": 3371.0,
+          "slope_per_day": -1.9095284598214286,
+          "intercept": 3525.671805245536,
+          "y_today": 3176.23,
+          "touches": 22,
+          "distance_pct": -0.63
+        },
+        "daily_support": {
+          "timeframe": "Daily",
+          "kind": "support",
+          "color": "blue",
+          "origin_date": "2026-06-11",
+          "x1_date": "2026-06-29",
+          "y1": 3062.76,
+          "x2_date": "2026-10-22",
+          "y2": 2828.2,
+          "slope_per_day": -2.039640989129495,
+          "intercept": 3099.4722027260977,
+          "y_today": 2726.22,
+          "touches": 16,
+          "distance_pct": 15.78
+        }
+      },
       "indicators": {
         "candle_date": "2026-12-11",
-        "last_close": 10450.0,
-        "prev_close": 10225.0,
-        "day_change": 225.0,
-        "day_change_pct": 2.2,
-        "high_52w": 12470.0,
-        "low_52w": 8504.32,
-        "ema_20": 10421.1,
-        "sma_50": 10416.82,
-        "sma_200": 10388.41,
-        "rsi_14": 49.63,
-        "atr_14": 259.39,
-        "atr_pct": 2.48,
-        "today_volume": 479618,
-        "avg_volume_20d": 406553,
-        "volume_vs_20d_avg": 1.18,
-        "swing_high_20d": 10950.0,
-        "swing_low_20d": 9967.0,
-        "swing_high_60d": 11709.0,
-        "swing_low_60d": 9637.0
+        "last_open": 3149.1,
+        "last_close": 3156.3,
+        "prev_close": 3171.1,
+        "day_change": -14.8,
+        "day_change_pct": -0.47,
+        "is_green": true,
+        "high_52w": 3411.1,
+        "low_52w": 2494.73,
+        "ema_20": 3112.0,
+        "sma_50": 3036.07,
+        "sma_200": 3018.48,
+        "rsi_14": 54.87,
+        "atr_14": 74.47,
+        "atr_pct": 2.36,
+        "today_volume": 316561,
+        "avg_volume_20d": 796880,
+        "volume_vs_20d_avg": 0.4,
+        "swing_high_20d": 3239.0,
+        "swing_low_20d": 3006.2,
+        "swing_high_60d": 3272.0,
+        "swing_low_60d": 2828.2
       },
       "levels": {
-        "sl_1": 10057.95,
-        "sl_2": 10414.8,
-        "entry_1": 10356.25,
-        "entry_2": 10950.05,
-        "target_1": 11709.0,
-        "target_2": 12470.0,
+        "sl_1": 2963.05,
+        "sl_2": 3112.0,
+        "entry_1": 3112.0,
+        "entry_2": 3239.05,
+        "target_1": 3353.4,
+        "target_2": 3655.75,
         "sr_lines": {
-          "monthly_support": 8504.3,
-          "weekly_support": 10287.1,
-          "daily_support": 10356.25,
-          "daily_resistance": 10950.0,
-          "weekly_resistance": 11709.0,
-          "monthly_resistance": 12470.0,
+          "monthly_support": 2632.8,
+          "weekly_support": 2906.0,
+          "daily_support": 2726.2,
+          "daily_resistance": 3176.25,
+          "weekly_resistance": 3518.2,
+          "monthly_resistance": 3655.75,
           "has_manual_overrides": false
         }
       },
@@ -806,200 +4162,1825 @@
         "two_tranche": {
           "style": "two_tranche",
           "label": "Two-Tranche",
-          "qty_1": 0,
-          "qty_2": 0,
-          "total_qty": 0,
-          "avg_entry": 0.0,
-          "capital_deployed": 0.0,
-          "worst_case_net_loss": 0.0,
-          "worst_case_branch": "Capital/Risk budget too small for 1 share",
-          "net_profit_at_t1": 0.0,
-          "net_profit_at_t2": 0.0,
-          "net_rr_ratio": 0.0,
+          "qty_1": 1,
+          "qty_2": 2,
+          "total_qty": 3,
+          "avg_entry": 3196.7,
+          "capital_deployed": 9590.1,
+          "worst_case_net_loss": 290.49,
+          "worst_case_branch": "Both Tranches -> SL 2",
+          "net_profit_at_t1": 432.96,
+          "net_profit_at_t2": 1339.07,
+          "net_rr_ratio": 4.61,
           "stopped_out": {
-            "gross_pnl": 0.0,
-            "net_pnl": 0.0,
+            "gross_pnl": -254.1,
+            "net_pnl": -290.49,
             "charges": {
-              "buy_value": 0.0,
-              "sell_value": 0.0,
-              "turnover": 0.0,
-              "orders_count": 0,
+              "buy_value": 9590.1,
+              "sell_value": 9336.0,
+              "turnover": 18926.1,
+              "orders_count": 3,
               "brokerage": 0.0,
-              "stt": 0.0,
-              "stamp_duty": 0.0,
-              "exchange_sebi": 0.0,
-              "gst": 0.0,
-              "dp_charge": 0.0,
-              "total_charges": 0.0
+              "stt": 18.93,
+              "stamp_duty": 1.44,
+              "exchange_sebi": 0.58,
+              "gst": 0.1,
+              "dp_charge": 15.34,
+              "total_charges": 36.39
             }
           },
           "target_hit": {
-            "gross_pnl": 0.0,
-            "net_pnl": 0.0,
+            "gross_pnl": 1377.15,
+            "net_pnl": 1339.07,
             "charges": {
-              "buy_value": 0.0,
-              "sell_value": 0.0,
-              "turnover": 0.0,
-              "orders_count": 0,
+              "buy_value": 9590.1,
+              "sell_value": 10967.25,
+              "turnover": 20557.35,
+              "orders_count": 3,
               "brokerage": 0.0,
-              "stt": 0.0,
-              "stamp_duty": 0.0,
-              "exchange_sebi": 0.0,
-              "gst": 0.0,
-              "dp_charge": 0.0,
-              "total_charges": 0.0
+              "stt": 20.56,
+              "stamp_duty": 1.44,
+              "exchange_sebi": 0.63,
+              "gst": 0.11,
+              "dp_charge": 15.34,
+              "total_charges": 38.08
             }
           },
-          "sizing_note": "1 share (₹10,356.25) exceeds ₹10,000 capital."
+          "sizing_note": "Risk ₹290.49 / ₹500 cap"
         },
         "single_shot_dip": {
           "style": "single_shot_dip",
           "label": "Single-Shot Dip",
-          "qty": 0,
-          "entry_price": 10356.25,
-          "sl_price": 10057.95,
-          "capital_deployed": 0.0,
-          "worst_case_net_loss": 0.0,
-          "net_profit_at_t1": 0.0,
-          "net_profit_at_t2": 0.0,
-          "net_rr_ratio": 0.0,
+          "qty": 3,
+          "entry_price": 3112.0,
+          "sl_price": 2963.05,
+          "capital_deployed": 9336.0,
+          "worst_case_net_loss": 482.48,
+          "net_profit_at_t1": 687.36,
+          "net_profit_at_t2": 1593.47,
+          "net_rr_ratio": 3.3,
           "stopped_out": {
-            "gross_pnl": 0.0,
-            "net_pnl": 0.0,
+            "gross_pnl": -446.85,
+            "net_pnl": -482.48,
             "charges": {
-              "buy_value": 0.0,
-              "sell_value": 0.0,
-              "turnover": 0.0,
-              "orders_count": 0,
+              "buy_value": 9336.0,
+              "sell_value": 8889.15,
+              "turnover": 18225.15,
+              "orders_count": 2,
               "brokerage": 0.0,
-              "stt": 0.0,
-              "stamp_duty": 0.0,
-              "exchange_sebi": 0.0,
-              "gst": 0.0,
-              "dp_charge": 0.0,
-              "total_charges": 0.0
+              "stt": 18.23,
+              "stamp_duty": 1.4,
+              "exchange_sebi": 0.56,
+              "gst": 0.1,
+              "dp_charge": 15.34,
+              "total_charges": 35.63
             }
           },
           "target_hit": {
-            "gross_pnl": 0.0,
-            "net_pnl": 0.0,
+            "gross_pnl": 1631.25,
+            "net_pnl": 1593.47,
             "charges": {
-              "buy_value": 0.0,
-              "sell_value": 0.0,
-              "turnover": 0.0,
-              "orders_count": 0,
+              "buy_value": 9336.0,
+              "sell_value": 10967.25,
+              "turnover": 20303.25,
+              "orders_count": 2,
               "brokerage": 0.0,
-              "stt": 0.0,
-              "stamp_duty": 0.0,
-              "exchange_sebi": 0.0,
-              "gst": 0.0,
-              "dp_charge": 0.0,
-              "total_charges": 0.0
+              "stt": 20.3,
+              "stamp_duty": 1.4,
+              "exchange_sebi": 0.62,
+              "gst": 0.11,
+              "dp_charge": 15.34,
+              "total_charges": 37.78
             }
           },
-          "sizing_note": "1 share (₹10,356.25) exceeds ₹10,000 capital."
+          "sizing_note": "Risk ₹482.48 / ₹500 cap"
         },
         "pure_breakout": {
           "style": "pure_breakout",
           "label": "Pure Breakout",
-          "qty": 0,
-          "entry_price": 10950.05,
-          "sl_price": 10414.8,
-          "capital_deployed": 0.0,
-          "worst_case_net_loss": 0.0,
-          "net_profit_at_t1": 0.0,
-          "net_profit_at_t2": 0.0,
-          "net_rr_ratio": 0.0,
+          "qty": 3,
+          "entry_price": 3239.05,
+          "sl_price": 3112.0,
+          "capital_deployed": 9717.15,
+          "worst_case_net_loss": 417.69,
+          "net_profit_at_t1": 305.76,
+          "net_profit_at_t2": 1211.87,
+          "net_rr_ratio": 2.9,
           "stopped_out": {
-            "gross_pnl": 0.0,
-            "net_pnl": 0.0,
+            "gross_pnl": -381.15,
+            "net_pnl": -417.69,
             "charges": {
-              "buy_value": 0.0,
-              "sell_value": 0.0,
-              "turnover": 0.0,
-              "orders_count": 0,
+              "buy_value": 9717.15,
+              "sell_value": 9336.0,
+              "turnover": 19053.15,
+              "orders_count": 2,
               "brokerage": 0.0,
-              "stt": 0.0,
-              "stamp_duty": 0.0,
-              "exchange_sebi": 0.0,
-              "gst": 0.0,
-              "dp_charge": 0.0,
-              "total_charges": 0.0
+              "stt": 19.05,
+              "stamp_duty": 1.46,
+              "exchange_sebi": 0.58,
+              "gst": 0.11,
+              "dp_charge": 15.34,
+              "total_charges": 36.54
             }
           },
           "target_hit": {
-            "gross_pnl": 0.0,
-            "net_pnl": 0.0,
+            "gross_pnl": 1250.1,
+            "net_pnl": 1211.87,
             "charges": {
-              "buy_value": 0.0,
-              "sell_value": 0.0,
-              "turnover": 0.0,
-              "orders_count": 0,
+              "buy_value": 9717.15,
+              "sell_value": 10967.25,
+              "turnover": 20684.4,
+              "orders_count": 2,
               "brokerage": 0.0,
-              "stt": 0.0,
-              "stamp_duty": 0.0,
-              "exchange_sebi": 0.0,
-              "gst": 0.0,
-              "dp_charge": 0.0,
-              "total_charges": 0.0
+              "stt": 20.68,
+              "stamp_duty": 1.46,
+              "exchange_sebi": 0.64,
+              "gst": 0.11,
+              "dp_charge": 15.34,
+              "total_charges": 38.23
             }
           },
-          "sizing_note": "1 share (₹10,950.05) exceeds ₹10,000 capital."
+          "sizing_note": "Risk ₹417.69 / ₹500 cap"
         }
       },
       "gtt_orders": {
         "entry_1": {
           "title": "Entry 1 — Dip Buy GTT",
           "side": "BUY",
-          "qty": 0,
-          "trigger": 10356.25,
-          "limit": 10382.15
+          "qty": 1,
+          "trigger": 3112.0,
+          "limit": 3119.8
         },
         "sl_1": {
           "title": "SL 1 — Initial Stop GTT",
           "side": "SELL",
-          "qty": 0,
-          "trigger": 10057.95,
-          "limit": 10032.8
+          "qty": 1,
+          "trigger": 2963.05,
+          "limit": 2955.65
         },
         "entry_2": {
           "title": "Entry 2 — Breakout Buy GTT",
           "side": "BUY",
-          "qty": 0,
-          "trigger": 10950.05,
-          "limit": 10977.45
+          "qty": 2,
+          "trigger": 3239.05,
+          "limit": 3247.15
         },
         "final_oco_sell": {
           "title": "Final OCO Sell GTT",
           "side": "SELL (OCO)",
-          "qty": 0,
-          "target_price": 12470.0,
-          "target_1_reference": 11709.0,
-          "target_trigger": 12470.0,
-          "target_limit": 12438.8,
-          "sl_trigger": 10414.8,
-          "sl_limit": 10388.75
+          "qty": 3,
+          "target_price": 3655.75,
+          "target_1_reference": 3353.4,
+          "target_trigger": 3655.75,
+          "target_limit": 3646.6,
+          "sl_trigger": 3112.0,
+          "sl_limit": 3104.2
         }
       },
-      "ai_analysis": {
-        "readiness_verdict": "AVOID",
-        "technical_rationale": [
-          "Price at 10450.0 sits marginally above clustered 20/50/200 SMAs with neutral RSI 49.63 and 1.18x volume.",
-          "Zero affordable shares under the 500 INR risk cap makes this setup unviable for execution despite intact support at 10356.25."
+      "chart_path": "./charts/GRASIM.png",
+      "candles": [
+        [
+          "2026-08-03",
+          3110.31,
+          3249.88,
+          3093.46,
+          3249.88
         ],
-        "time_stop_and_rejection_rule": "Exit after 5 trading days without momentum follow-through or on a daily close below 10287.10 weekly support on elevated volume.",
-        "execution_style_outlook": {
+        [
+          "2026-08-04",
+          3209.0,
+          3209.1,
+          3105.33,
+          3128.25
+        ],
+        [
+          "2026-08-05",
+          3140.22,
+          3218.67,
+          3126.06,
+          3213.99
+        ],
+        [
+          "2026-08-06",
+          3213.09,
+          3222.76,
+          3173.71,
+          3210.0
+        ],
+        [
+          "2026-08-07",
+          3220.0,
+          3349.6,
+          3183.0,
+          3323.0
+        ],
+        [
+          "2026-08-10",
+          3324.0,
+          3411.1,
+          3290.2,
+          3380.5
+        ],
+        [
+          "2026-08-11",
+          3360.0,
+          3402.8,
+          3301.9,
+          3322.2
+        ],
+        [
+          "2026-08-12",
+          3325.1,
+          3393.9,
+          3270.6,
+          3307.8
+        ],
+        [
+          "2026-08-13",
+          3299.3,
+          3299.3,
+          3201.0,
+          3257.0
+        ],
+        [
+          "2026-08-14",
+          3264.8,
+          3264.8,
+          3221.0,
+          3248.7
+        ],
+        [
+          "2026-08-17",
+          3240.0,
+          3272.2,
+          3223.5,
+          3250.5
+        ],
+        [
+          "2026-08-18",
+          3257.0,
+          3297.7,
+          3250.5,
+          3278.7
+        ],
+        [
+          "2026-08-19",
+          3278.7,
+          3278.7,
+          3223.0,
+          3270.0
+        ],
+        [
+          "2026-08-20",
+          3280.0,
+          3310.0,
+          3250.0,
+          3300.0
+        ],
+        [
+          "2026-08-21",
+          3280.0,
+          3343.1,
+          3258.0,
+          3308.0
+        ],
+        [
+          "2026-08-24",
+          3316.0,
+          3316.0,
+          3263.0,
+          3288.0
+        ],
+        [
+          "2026-08-25",
+          3287.9,
+          3300.2,
+          3222.1,
+          3289.6
+        ],
+        [
+          "2026-08-26",
+          3291.0,
+          3310.0,
+          3262.4,
+          3299.9
+        ],
+        [
+          "2026-08-27",
+          3289.0,
+          3299.8,
+          3258.0,
+          3258.0
+        ],
+        [
+          "2026-08-28",
+          3261.0,
+          3292.5,
+          3229.0,
+          3290.0
+        ],
+        [
+          "2026-08-31",
+          3290.0,
+          3371.0,
+          3250.0,
+          3371.0
+        ],
+        [
+          "2026-09-01",
+          3337.0,
+          3337.0,
+          3287.1,
+          3305.0
+        ],
+        [
+          "2026-09-02",
+          3292.0,
+          3298.3,
+          3235.5,
+          3294.9
+        ],
+        [
+          "2026-09-03",
+          3275.1,
+          3325.2,
+          3275.1,
+          3310.0
+        ],
+        [
+          "2026-09-04",
+          3318.9,
+          3332.6,
+          3268.1,
+          3322.0
+        ],
+        [
+          "2026-09-07",
+          3322.0,
+          3327.7,
+          3293.0,
+          3302.4
+        ],
+        [
+          "2026-09-08",
+          3302.4,
+          3318.2,
+          3277.0,
+          3306.8
+        ],
+        [
+          "2026-09-09",
+          3305.0,
+          3320.0,
+          3279.0,
+          3300.0
+        ],
+        [
+          "2026-09-10",
+          3290.0,
+          3324.4,
+          3279.9,
+          3319.0
+        ],
+        [
+          "2026-09-11",
+          3302.4,
+          3302.4,
+          3267.0,
+          3281.9
+        ],
+        [
+          "2026-09-15",
+          3263.3,
+          3272.0,
+          3171.0,
+          3171.0
+        ],
+        [
+          "2026-09-16",
+          3190.0,
+          3201.8,
+          3159.1,
+          3187.0
+        ],
+        [
+          "2026-09-17",
+          3190.0,
+          3205.0,
+          3159.0,
+          3173.1
+        ],
+        [
+          "2026-09-18",
+          3175.0,
+          3209.2,
+          3174.5,
+          3209.2
+        ],
+        [
+          "2026-09-21",
+          3204.9,
+          3217.3,
+          3166.0,
+          3166.0
+        ],
+        [
+          "2026-09-22",
+          3171.0,
+          3180.8,
+          3125.0,
+          3128.2
+        ],
+        [
+          "2026-09-23",
+          3138.0,
+          3190.0,
+          3127.1,
+          3188.5
+        ],
+        [
+          "2026-09-24",
+          3151.0,
+          3203.7,
+          3150.6,
+          3166.5
+        ],
+        [
+          "2026-09-25",
+          3175.0,
+          3212.5,
+          3161.0,
+          3191.0
+        ],
+        [
+          "2026-09-28",
+          3186.0,
+          3186.0,
+          3138.0,
+          3150.0
+        ],
+        [
+          "2026-09-29",
+          3149.2,
+          3151.5,
+          3089.0,
+          3100.0
+        ],
+        [
+          "2026-09-30",
+          3100.0,
+          3112.3,
+          3046.4,
+          3061.9
+        ],
+        [
+          "2026-10-01",
+          3038.0,
+          3045.0,
+          2944.4,
+          2962.0
+        ],
+        [
+          "2026-10-05",
+          2968.0,
+          3024.0,
+          2961.5,
+          2972.0
+        ],
+        [
+          "2026-10-06",
+          2988.0,
+          2988.7,
+          2935.6,
+          2969.0
+        ],
+        [
+          "2026-10-07",
+          2945.5,
+          2957.2,
+          2901.6,
+          2921.1
+        ],
+        [
+          "2026-10-08",
+          2909.0,
+          2919.9,
+          2853.5,
+          2856.8
+        ],
+        [
+          "2026-10-09",
+          2863.8,
+          2894.9,
+          2857.8,
+          2890.0
+        ],
+        [
+          "2026-10-12",
+          2899.4,
+          2919.5,
+          2854.8,
+          2858.0
+        ],
+        [
+          "2026-10-13",
+          2864.0,
+          2919.9,
+          2854.0,
+          2912.0
+        ],
+        [
+          "2026-10-14",
+          2907.0,
+          2921.6,
+          2866.1,
+          2873.0
+        ],
+        [
+          "2026-10-15",
+          2874.9,
+          2908.3,
+          2865.0,
+          2885.9
+        ],
+        [
+          "2026-10-16",
+          2899.0,
+          2924.6,
+          2843.4,
+          2920.0
+        ],
+        [
+          "2026-10-19",
+          2920.0,
+          2954.8,
+          2866.5,
+          2879.0
+        ],
+        [
+          "2026-10-21",
+          2865.0,
+          2913.9,
+          2861.1,
+          2889.1
+        ],
+        [
+          "2026-10-22",
+          2854.0,
+          2894.4,
+          2828.2,
+          2894.4
+        ],
+        [
+          "2026-10-23",
+          2875.0,
+          2901.3,
+          2857.8,
+          2894.0
+        ],
+        [
+          "2026-10-26",
+          2871.1,
+          2950.0,
+          2858.0,
+          2950.0
+        ],
+        [
+          "2026-10-27",
+          2930.1,
+          2941.4,
+          2881.0,
+          2900.8
+        ],
+        [
+          "2026-10-28",
+          2889.8,
+          2915.0,
+          2876.3,
+          2900.0
+        ],
+        [
+          "2026-10-29",
+          2883.1,
+          2943.2,
+          2883.1,
+          2932.8
+        ],
+        [
+          "2026-10-30",
+          2925.0,
+          2981.4,
+          2900.1,
+          2981.4
+        ],
+        [
+          "2026-11-02",
+          2980.5,
+          3057.1,
+          2980.0,
+          3057.1
+        ],
+        [
+          "2026-11-03",
+          3040.0,
+          3116.6,
+          3033.4,
+          3090.0
+        ],
+        [
+          "2026-11-04",
+          3080.0,
+          3141.0,
+          3074.7,
+          3138.0
+        ],
+        [
+          "2026-11-05",
+          3169.0,
+          3232.8,
+          3161.7,
+          3227.6
+        ],
+        [
+          "2026-11-06",
+          3188.5,
+          3227.0,
+          3174.6,
+          3227.0
+        ],
+        [
+          "2026-11-09",
+          3204.0,
+          3227.5,
+          3146.9,
+          3169.7
+        ],
+        [
+          "2026-11-11",
+          3186.8,
+          3239.0,
+          3131.4,
+          3156.7
+        ],
+        [
+          "2026-11-12",
+          3148.5,
+          3148.5,
+          3105.6,
+          3114.9
+        ],
+        [
+          "2026-11-13",
+          3125.0,
+          3125.0,
+          3009.0,
+          3034.0
+        ],
+        [
+          "2026-11-16",
+          3020.0,
+          3087.0,
+          3012.1,
+          3084.4
+        ],
+        [
+          "2026-11-17",
+          3095.0,
+          3105.0,
+          3054.8,
+          3054.8
+        ],
+        [
+          "2026-11-18",
+          3050.0,
+          3076.9,
+          3037.8,
+          3062.0
+        ],
+        [
+          "2026-11-19",
+          3050.0,
+          3123.3,
+          3038.5,
+          3111.1
+        ],
+        [
+          "2026-11-20",
+          3098.1,
+          3115.4,
+          3059.0,
+          3103.7
+        ],
+        [
+          "2026-11-23",
+          3118.1,
+          3118.7,
+          3060.2,
+          3075.2
+        ],
+        [
+          "2026-11-25",
+          3090.2,
+          3169.3,
+          3088.0,
+          3162.0
+        ],
+        [
+          "2026-11-26",
+          3162.0,
+          3179.9,
+          3128.6,
+          3179.0
+        ],
+        [
+          "2026-11-27",
+          3178.9,
+          3221.0,
+          3110.0,
+          3124.2
+        ],
+        [
+          "2026-11-30",
+          3120.0,
+          3239.0,
+          3118.0,
+          3239.0
+        ],
+        [
+          "2026-12-01",
+          3224.4,
+          3224.4,
+          3153.6,
+          3153.6
+        ],
+        [
+          "2026-12-02",
+          3153.6,
+          3156.2,
+          3096.9,
+          3112.0
+        ],
+        [
+          "2026-12-03",
+          3129.2,
+          3129.2,
+          3037.8,
+          3037.8
+        ],
+        [
+          "2026-12-04",
+          3049.5,
+          3058.9,
+          3010.7,
+          3026.0
+        ],
+        [
+          "2026-12-07",
+          3014.7,
+          3086.0,
+          3006.2,
+          3075.0
+        ],
+        [
+          "2026-12-08",
+          3091.1,
+          3152.0,
+          3091.1,
+          3119.1
+        ],
+        [
+          "2026-12-09",
+          3115.1,
+          3140.0,
+          3083.2,
+          3139.2
+        ],
+        [
+          "2026-12-10",
+          3116.0,
+          3230.0,
+          3116.0,
+          3171.1
+        ],
+        [
+          "2026-12-11",
+          3149.1,
+          3182.9,
+          3132.0,
+          3156.3
+        ]
+      ],
+      "ai_analysis": {
+        "verdict": "WAIT FOR BREAKOUT",
+        "verdict_reason": "Price is currently consolidating just below the daily resistance level of 3,176.23 with subdued volume, requiring a decisive breakout confirmation before entry.",
+        "trendline_audit": "The daily resistance line shows multiple historical touches but current price action is hovering right underneath with minor upper-wick hesitation.",
+        "rationale": [
+          "Price is trading near the 20 EMA and 50 SMA confluence providing underlying support.",
+          "RSI is neutral at 54.87, indicating room for expansion upon a confirmed breakout."
+        ],
+        "time_stop_rule": "Maximum 12 trading days holding cap; exit immediately if price closes below the 20 EMA at 3,112.00.",
+        "execution_styles": {
           "two_tranche": {
-            "win_rate_band": "42%–48%",
-            "primary_failure_mode": "Position sizing constraints yield zero shares, preventing any structured scaling into the 10356.25 support zone."
+            "win_rate_band": "50%–58%",
+            "primary_failure_mode": "False breakout above daily resistance leading to a swift mean reversion back to the 20 EMA."
           },
           "single_shot_dip": {
-            "win_rate_band": "40%–46%",
-            "primary_failure_mode": "High nominal share price relative to the 500 INR risk cap forces zero allocation on a 10356.25 pullback."
+            "win_rate_band": "46%–54%",
+            "primary_failure_mode": "Buying the dip too early before support confirmation near the 50 SMA."
           },
           "pure_breakout": {
-            "win_rate_band": "38%–44%",
-            "primary_failure_mode": "Breakout above 10950.05 cannot be executed under current risk parameters, leaving the trader sidelined."
+            "win_rate_band": "52%–60%",
+            "primary_failure_mode": "Lack of follow-through volume causing the breakout to fail near the upper boundary."
+          }
+        }
+      }
+    },
+    {
+      "ticker": "INFY.NS",
+      "symbol": "INFY",
+      "name": "Infosys Ltd.",
+      "industry": "Information Technology",
+      "is_pinned": false,
+      "swing_score": 81.4,
+      "best_rr": 4.77,
+      "primary_setup": "RETEST",
+      "setup_events": [
+        {
+          "setup_type": "RETEST",
+          "timeframe": "Daily",
+          "line_key": "daily_resistance",
+          "line_level": 1214.16,
+          "touches": 14,
+          "distance_pct": -0.84,
+          "note": "Retesting broken Daily trendline (₹1,214.16, -0.84%)."
+        }
+      ],
+      "trendlines": {
+        "monthly_resistance": {
+          "timeframe": "Monthly",
+          "kind": "resistance",
+          "color": "red",
+          "origin_date": "2022-01-31",
+          "x1_date": "2024-12-31",
+          "y1": 1864.78,
+          "x2_date": "2026-02-28",
+          "y2": 1653.52,
+          "slope_per_day": -0.49825816649818694,
+          "intercept": 2395.4275121576484,
+          "y_today": 1511.02,
+          "touches": 3,
+          "distance_pct": -20.32
+        },
+        "monthly_support": {
+          "timeframe": "Monthly",
+          "kind": "support",
+          "color": "red",
+          "origin_date": "2022-01-31",
+          "x1_date": "2023-04-30",
+          "y1": 1040.22,
+          "x2_date": "2026-09-30",
+          "y2": 958.44,
+          "slope_per_day": -0.06547047594171422,
+          "intercept": 1069.9406726991094,
+          "y_today": 953.73,
+          "touches": 4,
+          "distance_pct": 26.24
+        },
+        "weekly_resistance": {
+          "timeframe": "Weekly",
+          "kind": "resistance",
+          "color": "purple",
+          "origin_date": "2024-12-20",
+          "x1_date": "2026-04-10",
+          "y1": 1317.55,
+          "x2_date": "2026-11-06",
+          "y2": 1198.8,
+          "slope_per_day": -0.5654949456274694,
+          "intercept": 1586.729581528569,
+          "y_today": 1179.01,
+          "touches": 4,
+          "distance_pct": 2.12
+        },
+        "weekly_support": {
+          "timeframe": "Weekly",
+          "kind": "support",
+          "color": "purple",
+          "origin_date": "2024-12-20",
+          "x1_date": "2025-04-11",
+          "y1": 1214.72,
+          "x2_date": "2026-10-02",
+          "y2": 958.44,
+          "slope_per_day": -0.47546089690725746,
+          "intercept": 1267.9694960569946,
+          "y_today": 925.16,
+          "touches": 7,
+          "distance_pct": 30.14
+        },
+        "daily_resistance": {
+          "timeframe": "Daily",
+          "kind": "resistance",
+          "color": "blue",
+          "origin_date": "2026-06-11",
+          "x1_date": "2026-06-17",
+          "y1": 1136.47,
+          "x2_date": "2026-11-06",
+          "y2": 1198.8,
+          "slope_per_day": 0.43896965585500464,
+          "intercept": 1133.8325397615843,
+          "y_today": 1214.16,
+          "touches": 14,
+          "distance_pct": -0.84
+        },
+        "daily_support": {
+          "timeframe": "Daily",
+          "kind": "support",
+          "color": "blue",
+          "origin_date": "2026-06-11",
+          "x1_date": "2026-07-01",
+          "y1": 960.4,
+          "x2_date": "2026-09-29",
+          "y2": 958.44,
+          "slope_per_day": -0.021724531967954083,
+          "intercept": 960.834150686845,
+          "y_today": 956.86,
+          "touches": 5,
+          "distance_pct": 25.83
+        }
+      },
+      "indicators": {
+        "candle_date": "2026-12-11",
+        "last_open": 1215.0,
+        "last_close": 1204.0,
+        "prev_close": 1228.0,
+        "day_change": -24.0,
+        "day_change_pct": -1.95,
+        "is_green": false,
+        "high_52w": 1653.52,
+        "low_52w": 958.44,
+        "ema_20": 1176.29,
+        "sma_50": 1117.31,
+        "sma_200": 1125.2,
+        "rsi_14": 57.31,
+        "atr_14": 36.01,
+        "atr_pct": 2.99,
+        "today_volume": 17554732,
+        "avg_volume_20d": 11055438,
+        "volume_vs_20d_avg": 1.59,
+        "swing_high_20d": 1261.5,
+        "swing_low_20d": 1072.6,
+        "swing_high_60d": 1261.5,
+        "swing_low_60d": 958.44
+      },
+      "levels": {
+        "sl_1": 1104.3,
+        "sl_2": 1176.3,
+        "entry_1": 1176.3,
+        "entry_2": 1261.55,
+        "target_1": 1338.25,
+        "target_2": 1449.1,
+        "sr_lines": {
+          "monthly_support": 953.75,
+          "weekly_support": 925.15,
+          "daily_support": 956.85,
+          "daily_resistance": 1214.15,
+          "weekly_resistance": 1261.5,
+          "monthly_resistance": 1511.0,
+          "has_manual_overrides": false
+        }
+      },
+      "sizing": {
+        "two_tranche": {
+          "style": "two_tranche",
+          "label": "Two-Tranche",
+          "qty_1": 4,
+          "qty_2": 4,
+          "total_qty": 8,
+          "avg_entry": 1218.92,
+          "capital_deployed": 9751.4,
+          "worst_case_net_loss": 377.66,
+          "worst_case_branch": "Both Tranches -> SL 2",
+          "net_profit_at_t1": 916.6,
+          "net_profit_at_t2": 1802.48,
+          "net_rr_ratio": 4.77,
+          "stopped_out": {
+            "gross_pnl": -341.0,
+            "net_pnl": -377.66,
+            "charges": {
+              "buy_value": 9751.4,
+              "sell_value": 9410.4,
+              "turnover": 19161.8,
+              "orders_count": 3,
+              "brokerage": 0.0,
+              "stt": 19.16,
+              "stamp_duty": 1.46,
+              "exchange_sebi": 0.59,
+              "gst": 0.11,
+              "dp_charge": 15.34,
+              "total_charges": 36.66
+            }
+          },
+          "target_hit": {
+            "gross_pnl": 1841.4,
+            "net_pnl": 1802.48,
+            "charges": {
+              "buy_value": 9751.4,
+              "sell_value": 11592.8,
+              "turnover": 21344.2,
+              "orders_count": 3,
+              "brokerage": 0.0,
+              "stt": 21.34,
+              "stamp_duty": 1.46,
+              "exchange_sebi": 0.66,
+              "gst": 0.12,
+              "dp_charge": 15.34,
+              "total_charges": 38.92
+            }
+          },
+          "sizing_note": "Risk ₹377.66 / ₹500 cap"
+        },
+        "single_shot_dip": {
+          "style": "single_shot_dip",
+          "label": "Single-Shot Dip",
+          "qty": 6,
+          "entry_price": 1176.3,
+          "sl_price": 1104.3,
+          "capital_deployed": 7057.8,
+          "worst_case_net_loss": 462.58,
+          "net_profit_at_t1": 939.67,
+          "net_profit_at_t2": 1604.08,
+          "net_rr_ratio": 3.47,
+          "stopped_out": {
+            "gross_pnl": -432.0,
+            "net_pnl": -462.58,
+            "charges": {
+              "buy_value": 7057.8,
+              "sell_value": 6625.8,
+              "turnover": 13683.6,
+              "orders_count": 2,
+              "brokerage": 0.0,
+              "stt": 13.68,
+              "stamp_duty": 1.06,
+              "exchange_sebi": 0.42,
+              "gst": 0.08,
+              "dp_charge": 15.34,
+              "total_charges": 30.58
+            }
+          },
+          "target_hit": {
+            "gross_pnl": 1636.8,
+            "net_pnl": 1604.08,
+            "charges": {
+              "buy_value": 7057.8,
+              "sell_value": 8694.6,
+              "turnover": 15752.4,
+              "orders_count": 2,
+              "brokerage": 0.0,
+              "stt": 15.75,
+              "stamp_duty": 1.06,
+              "exchange_sebi": 0.48,
+              "gst": 0.09,
+              "dp_charge": 15.34,
+              "total_charges": 32.72
+            }
+          },
+          "sizing_note": "Risk ₹462.58 / ₹500 cap"
+        },
+        "pure_breakout": {
+          "style": "pure_breakout",
+          "label": "Pure Breakout",
+          "qty": 5,
+          "entry_price": 1261.55,
+          "sl_price": 1176.3,
+          "capital_deployed": 6307.75,
+          "worst_case_net_loss": 455.17,
+          "net_profit_at_t1": 353.74,
+          "net_profit_at_t2": 907.42,
+          "net_rr_ratio": 1.99,
+          "stopped_out": {
+            "gross_pnl": -426.25,
+            "net_pnl": -455.17,
+            "charges": {
+              "buy_value": 6307.75,
+              "sell_value": 5881.5,
+              "turnover": 12189.25,
+              "orders_count": 2,
+              "brokerage": 0.0,
+              "stt": 12.19,
+              "stamp_duty": 0.95,
+              "exchange_sebi": 0.37,
+              "gst": 0.07,
+              "dp_charge": 15.34,
+              "total_charges": 28.92
+            }
+          },
+          "target_hit": {
+            "gross_pnl": 937.75,
+            "net_pnl": 907.42,
+            "charges": {
+              "buy_value": 6307.75,
+              "sell_value": 7245.5,
+              "turnover": 13553.25,
+              "orders_count": 2,
+              "brokerage": 0.0,
+              "stt": 13.55,
+              "stamp_duty": 0.95,
+              "exchange_sebi": 0.42,
+              "gst": 0.07,
+              "dp_charge": 15.34,
+              "total_charges": 30.33
+            }
+          },
+          "sizing_note": "Risk ₹455.17 / ₹500 cap"
+        }
+      },
+      "gtt_orders": {
+        "entry_1": {
+          "title": "Entry 1 — Dip Buy GTT",
+          "side": "BUY",
+          "qty": 4,
+          "trigger": 1176.3,
+          "limit": 1179.25
+        },
+        "sl_1": {
+          "title": "SL 1 — Initial Stop GTT",
+          "side": "SELL",
+          "qty": 4,
+          "trigger": 1104.3,
+          "limit": 1101.55
+        },
+        "entry_2": {
+          "title": "Entry 2 — Breakout Buy GTT",
+          "side": "BUY",
+          "qty": 4,
+          "trigger": 1261.55,
+          "limit": 1264.7
+        },
+        "final_oco_sell": {
+          "title": "Final OCO Sell GTT",
+          "side": "SELL (OCO)",
+          "qty": 8,
+          "target_price": 1449.1,
+          "target_1_reference": 1338.25,
+          "target_trigger": 1449.1,
+          "target_limit": 1445.5,
+          "sl_trigger": 1176.3,
+          "sl_limit": 1173.35
+        }
+      },
+      "chart_path": "./charts/INFY.png",
+      "candles": [
+        [
+          "2026-08-03",
+          1119.46,
+          1153.57,
+          1112.61,
+          1153.57
+        ],
+        [
+          "2026-08-04",
+          1141.84,
+          1149.37,
+          1127.47,
+          1141.35
+        ],
+        [
+          "2026-08-05",
+          1148.39,
+          1151.13,
+          1136.27,
+          1147.71
+        ],
+        [
+          "2026-08-06",
+          1147.81,
+          1159.24,
+          1136.96,
+          1138.91
+        ],
+        [
+          "2026-08-07",
+          1134.02,
+          1156.51,
+          1129.72,
+          1148.78
+        ],
+        [
+          "2026-08-10",
+          1151.72,
+          1168.24,
+          1148.88,
+          1156.51
+        ],
+        [
+          "2026-08-11",
+          1161.4,
+          1166.77,
+          1155.53,
+          1164.03
+        ],
+        [
+          "2026-08-12",
+          1159.05,
+          1163.74,
+          1137.25,
+          1149.76
+        ],
+        [
+          "2026-08-13",
+          1143.8,
+          1148.69,
+          1131.09,
+          1148.69
+        ],
+        [
+          "2026-08-14",
+          1144.19,
+          1147.81,
+          1132.95,
+          1143.02
+        ],
+        [
+          "2026-08-17",
+          1137.84,
+          1140.38,
+          1104.4,
+          1114.37
+        ],
+        [
+          "2026-08-18",
+          1099.32,
+          1106.55,
+          1087.59,
+          1090.03
+        ],
+        [
+          "2026-08-19",
+          1100.39,
+          1109.29,
+          1088.86,
+          1094.72
+        ],
+        [
+          "2026-08-20",
+          1117.4,
+          1119.06,
+          1100.49,
+          1104.69
+        ],
+        [
+          "2026-08-21",
+          1107.63,
+          1108.12,
+          1092.96,
+          1095.9
+        ],
+        [
+          "2026-08-24",
+          1101.27,
+          1118.87,
+          1096.87,
+          1104.69
+        ],
+        [
+          "2026-08-25",
+          1106.65,
+          1118.38,
+          1094.82,
+          1118.38
+        ],
+        [
+          "2026-08-26",
+          1116.43,
+          1116.43,
+          1093.26,
+          1094.92
+        ],
+        [
+          "2026-08-27",
+          1094.92,
+          1105.38,
+          1082.4,
+          1085.92
+        ],
+        [
+          "2026-08-28",
+          1098.44,
+          1119.36,
+          1098.14,
+          1118.38
+        ],
+        [
+          "2026-08-31",
+          1113.1,
+          1118.28,
+          1086.22,
+          1108.41
+        ],
+        [
+          "2026-09-01",
+          1102.74,
+          1130.11,
+          1100.39,
+          1130.11
+        ],
+        [
+          "2026-09-02",
+          1112.22,
+          1122.1,
+          1093.55,
+          1114.47
+        ],
+        [
+          "2026-09-03",
+          1118.38,
+          1118.38,
+          1097.36,
+          1104.99
+        ],
+        [
+          "2026-09-04",
+          1107.63,
+          1121.02,
+          1100.2,
+          1104.69
+        ],
+        [
+          "2026-09-07",
+          1084.65,
+          1085.04,
+          1060.7,
+          1063.15
+        ],
+        [
+          "2026-09-08",
+          1070.48,
+          1070.48,
+          1054.74,
+          1057.77
+        ],
+        [
+          "2026-09-09",
+          1035.28,
+          1035.28,
+          1003.51,
+          1011.82
+        ],
+        [
+          "2026-09-10",
+          1016.32,
+          1023.16,
+          1004.29,
+          1013.29
+        ],
+        [
+          "2026-09-11",
+          1008.89,
+          1023.85,
+          1006.64,
+          1014.46
+        ],
+        [
+          "2026-09-15",
+          1060.7,
+          1073.12,
+          1047.7,
+          1052.88
+        ],
+        [
+          "2026-09-16",
+          1058.26,
+          1060.8,
+          1029.91,
+          1036.26
+        ],
+        [
+          "2026-09-17",
+          1031.28,
+          1039.78,
+          1025.12,
+          1034.89
+        ],
+        [
+          "2026-09-18",
+          1038.12,
+          1038.12,
+          1014.75,
+          1027.85
+        ],
+        [
+          "2026-09-21",
+          1018.18,
+          1021.11,
+          1007.23,
+          1015.24
+        ],
+        [
+          "2026-09-22",
+          1014.46,
+          1017.69,
+          996.38,
+          1006.35
+        ],
+        [
+          "2026-09-23",
+          998.92,
+          1006.35,
+          992.37,
+          997.65
+        ],
+        [
+          "2026-09-24",
+          992.27,
+          999.89,
+          982.69,
+          991.78
+        ],
+        [
+          "2026-09-25",
+          977.12,
+          981.71,
+          969.39,
+          977.8
+        ],
+        [
+          "2026-09-28",
+          979.56,
+          986.89,
+          964.51,
+          980.73
+        ],
+        [
+          "2026-09-29",
+          980.15,
+          992.66,
+          958.44,
+          992.66
+        ],
+        [
+          "2026-09-30",
+          981.52,
+          1001.07,
+          969.98,
+          971.84
+        ],
+        [
+          "2026-10-01",
+          987.38,
+          1011.82,
+          976.77,
+          1011.82
+        ],
+        [
+          "2026-10-05",
+          1026.49,
+          1028.73,
+          987.38,
+          997.65
+        ],
+        [
+          "2026-10-06",
+          995.2,
+          997.65,
+          980.68,
+          991.15
+        ],
+        [
+          "2026-10-07",
+          983.47,
+          986.4,
+          967.93,
+          969.78
+        ],
+        [
+          "2026-10-08",
+          979.56,
+          989.97,
+          970.66,
+          974.67
+        ],
+        [
+          "2026-10-09",
+          984.74,
+          1007.81,
+          984.74,
+          1000.48
+        ],
+        [
+          "2026-10-12",
+          1006.25,
+          1010.65,
+          988.02,
+          997.16
+        ],
+        [
+          "2026-10-13",
+          1006.15,
+          1041.15,
+          1004.0,
+          1038.31
+        ],
+        [
+          "2026-10-14",
+          1049.65,
+          1071.85,
+          1045.5,
+          1063.63
+        ],
+        [
+          "2026-10-15",
+          1074.39,
+          1101.47,
+          1071.26,
+          1085.14
+        ],
+        [
+          "2026-10-16",
+          1102.25,
+          1141.7,
+          1096.87,
+          1135.2
+        ],
+        [
+          "2026-10-19",
+          1131.04,
+          1131.04,
+          1099.9,
+          1105.38
+        ],
+        [
+          "2026-10-21",
+          1128.99,
+          1144.68,
+          1122.24,
+          1141.84
+        ],
+        [
+          "2026-10-22",
+          1140.87,
+          1148.2,
+          1118.43,
+          1127.52
+        ],
+        [
+          "2026-10-23",
+          1160.42,
+          1170.98,
+          1014.8,
+          1127.96
+        ],
+        [
+          "2026-10-26",
+          1090.03,
+          1139.89,
+          1082.21,
+          1139.89
+        ],
+        [
+          "2026-10-27",
+          1126.15,
+          1139.69,
+          1104.01,
+          1136.96
+        ],
+        [
+          "2026-10-28",
+          1104.69,
+          1108.41,
+          1078.69,
+          1098.0
+        ],
+        [
+          "2026-10-29",
+          1104.69,
+          1120.82,
+          1100.0,
+          1120.82
+        ],
+        [
+          "2026-10-30",
+          1123.37,
+          1158.46,
+          1122.19,
+          1158.46
+        ],
+        [
+          "2026-11-02",
+          1165.21,
+          1167.75,
+          1125.22,
+          1135.0
+        ],
+        [
+          "2026-11-03",
+          1155.7,
+          1162.0,
+          1133.5,
+          1148.1
+        ],
+        [
+          "2026-11-04",
+          1140.1,
+          1145.9,
+          1113.1,
+          1128.2
+        ],
+        [
+          "2026-11-05",
+          1150.0,
+          1172.5,
+          1144.4,
+          1167.4
+        ],
+        [
+          "2026-11-06",
+          1182.8,
+          1198.8,
+          1163.0,
+          1181.4
+        ],
+        [
+          "2026-11-09",
+          1167.9,
+          1168.0,
+          1139.0,
+          1154.1
+        ],
+        [
+          "2026-11-11",
+          1160.0,
+          1170.6,
+          1143.9,
+          1155.0
+        ],
+        [
+          "2026-11-12",
+          1145.0,
+          1154.8,
+          1134.8,
+          1151.2
+        ],
+        [
+          "2026-11-13",
+          1147.5,
+          1155.0,
+          1135.5,
+          1141.5
+        ],
+        [
+          "2026-11-16",
+          1150.0,
+          1159.9,
+          1138.2,
+          1145.1
+        ],
+        [
+          "2026-11-17",
+          1141.0,
+          1145.0,
+          1125.3,
+          1130.0
+        ],
+        [
+          "2026-11-18",
+          1120.0,
+          1127.8,
+          1106.6,
+          1108.8
+        ],
+        [
+          "2026-11-19",
+          1096.3,
+          1097.0,
+          1072.6,
+          1091.9
+        ],
+        [
+          "2026-11-20",
+          1087.0,
+          1118.8,
+          1081.7,
+          1098.0
+        ],
+        [
+          "2026-11-23",
+          1114.1,
+          1132.4,
+          1100.0,
+          1103.4
+        ],
+        [
+          "2026-11-25",
+          1141.8,
+          1151.9,
+          1122.4,
+          1130.0
+        ],
+        [
+          "2026-11-26",
+          1151.0,
+          1185.0,
+          1148.3,
+          1183.0
+        ],
+        [
+          "2026-11-27",
+          1179.0,
+          1179.0,
+          1151.3,
+          1151.3
+        ],
+        [
+          "2026-11-30",
+          1161.0,
+          1194.7,
+          1153.5,
+          1184.4
+        ],
+        [
+          "2026-12-01",
+          1166.9,
+          1185.0,
+          1157.4,
+          1176.7
+        ],
+        [
+          "2026-12-02",
+          1167.0,
+          1170.8,
+          1144.5,
+          1156.0
+        ],
+        [
+          "2026-12-03",
+          1164.0,
+          1173.0,
+          1146.8,
+          1151.8
+        ],
+        [
+          "2026-12-04",
+          1160.0,
+          1180.9,
+          1158.1,
+          1171.3
+        ],
+        [
+          "2026-12-07",
+          1183.0,
+          1223.0,
+          1182.1,
+          1221.9
+        ],
+        [
+          "2026-12-08",
+          1218.0,
+          1261.5,
+          1200.4,
+          1228.9
+        ],
+        [
+          "2026-12-09",
+          1238.0,
+          1258.6,
+          1226.3,
+          1252.8
+        ],
+        [
+          "2026-12-10",
+          1238.9,
+          1238.9,
+          1222.2,
+          1228.0
+        ],
+        [
+          "2026-12-11",
+          1215.0,
+          1220.0,
+          1201.8,
+          1204.0
+        ]
+      ],
+      "ai_analysis": {
+        "verdict": "WAIT FOR PULLBACK",
+        "verdict_reason": "INFY slipped back below the rising blue Daily trendline (₹1,214.16) on 1.59x average volume, so waiting for price to stabilize at the ₹1,176–₹1,179 confluence of the 20 EMA and broken purple Weekly trendline offers a cleaner entry.",
+        "trendline_audit": "The falling purple Weekly resistance (~₹1,179) and rising blue Daily resistance (~₹1,214) form a clean intersecting structure, though the recent push to ₹1,261.50 is showing a sharp two-day pullback back under the Daily line, raising minor false-breakout risk.",
+        "rationale": [
+          "Price is above the 20 EMA (₹1,176.29) and 50 SMA (₹1,117.31) with RSI at 57.31, keeping the medium-term uptrend intact despite the -1.95% pullback.",
+          "Confluence support at ₹1,176–₹1,179 (20 EMA + broken Weekly trendline) aligns with the planned Tranche 1 dip entry (₹1,176.30) and offers a 4.77 R:R."
+        ],
+        "time_stop_rule": "Exit if the position fails to reclaim ₹1,215 within 10 trading days or closes decisively below the 50 SMA (₹1,117.31) and SL1 (₹1,104.30).",
+        "execution_styles": {
+          "two_tranche": {
+            "win_rate_band": "52%–60%",
+            "primary_failure_mode": "The pullback accelerates through the ₹1,176–₹1,179 confluence on heavy volume, turning the recent breakout into a bull trap."
+          },
+          "single_shot_dip": {
+            "win_rate_band": "48%–56%",
+            "primary_failure_mode": "Price bounces just above ₹1,176.30 and leaves the limit order unfilled, or slices straight through the 20 EMA toward the 50 SMA."
+          },
+          "pure_breakout": {
+            "win_rate_band": "44%–52%",
+            "primary_failure_mode": "Buying a breakout above ₹1,261.55 gets faded by overhead supply before reaching Target 1 (₹1,338.25)."
           }
         }
       }

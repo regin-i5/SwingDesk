@@ -8,7 +8,7 @@
   <!-- PWA Metadata -->
   <meta name="theme-color" content="#0F172A" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="NSE Swing" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
@@ -45,6 +45,9 @@
       color: #F8FAFC;
       -webkit-tap-highlight-color: transparent;
     }
+    button, a, select, input, label {
+      touch-action: manipulation;
+    }
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
@@ -59,9 +62,9 @@
 </head>
 <body class="min-h-screen bg-[#0F172A] text-slate-100 font-sans antialiased pb-16">
 
-  <!-- Sticky Top Bar -->
-  <header class="sticky top-0 z-40 bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-800/90">
-    <div class="max-w-3xl mx-auto px-3.5 pt-3 pb-2.5">
+  <!-- Top Bar (non-sticky for reliable iOS Safari hit-testing & pull-down behavior) -->
+  <header class="relative z-20 bg-[#0F172A] border-b border-slate-800/90" style="padding-top: max(0.75rem, env(safe-area-inset-top));">
+    <div class="max-w-3xl mx-auto px-3.5 pb-2.5">
       <!-- Row 1: Title, Timestamp & Editable Capital/Broker Badge -->
       <div class="flex items-center justify-between gap-2 mb-2.5">
         <div class="min-w-0">
@@ -78,7 +81,7 @@
         <button
           id="open-settings-btn"
           type="button"
-          class="shrink-0 flex items-center gap-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700/80 active:scale-[0.98] border border-slate-700 px-2.5 py-1.5 text-left transition"
+          class="shrink-0 flex items-center gap-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.98] border border-slate-600/80 px-3 py-2 text-left transition cursor-pointer"
           title="Edit Capital, Max Risk, or Broker"
         >
           <div>
@@ -89,13 +92,64 @@
               Risk Cap: ₹500
             </div>
           </div>
-          <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg class="w-3.5 h-3.5 text-slate-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
           </svg>
         </button>
       </div>
 
-      <!-- Row 2: Stock Switcher Tabs -->
+      <!-- Row 2: Nifty 100 Scan Summary Strip, Paper-Trade Date Picker & Quick Filter Pills -->
+      <div id="scan-summary-strip" class="hidden rounded-xl bg-slate-900/85 border border-slate-800 px-3 py-2 mb-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 text-[11px] font-mono flex-wrap">
+          <div>
+            <span class="text-slate-400">Scanned:</span>
+            <span id="scan-total-val" class="font-bold text-white tabular-nums">100</span>
+          </div>
+          <div>
+            <span class="text-slate-400">Ready:</span>
+            <span id="scan-ready-val" class="font-bold text-emerald-400 tabular-nums">0</span>
+          </div>
+          <label class="inline-flex items-center gap-1 text-[10px] text-slate-400">
+            <span>Date:</span>
+            <select
+              id="history-date-select"
+              aria-label="Paper-Trade History Date"
+              class="rounded-lg bg-slate-800 border border-slate-700 px-2 py-1 text-[11px] font-mono text-slate-100 focus:outline-none focus:border-blue-500"
+            >
+              <option value="">Latest</option>
+            </select>
+          </label>
+        </div>
+        <div class="inline-flex items-center rounded-lg bg-slate-800/90 p-0.5 border border-slate-700/80">
+          <button
+            id="filter-all-btn"
+            type="button"
+            class="filter-pill rounded-md px-2.5 py-1 text-[10px] font-semibold transition bg-blue-500 text-white"
+          >
+            All Shortlisted
+          </button>
+          <button
+            id="filter-ready-btn"
+            type="button"
+            class="filter-pill rounded-md px-2.5 py-1 text-[10px] font-semibold transition text-slate-400 hover:text-slate-200"
+          >
+            Ready Now Only
+          </button>
+        </div>
+      </div>
+
+      <!-- Archive Banner (visible only when viewing a past date) -->
+      <div id="archive-banner" class="hidden rounded-xl bg-amber-500/10 border border-amber-500/35 px-3 py-2 mb-2.5 flex items-center justify-between gap-2">
+        <div class="text-[11px] text-amber-200">
+          <span class="font-bold text-amber-300">Paper-Trade Archive:</span>
+          <span id="archive-banner-date" class="font-mono"></span>
+        </div>
+        <button id="back-to-latest-btn" type="button" class="shrink-0 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 px-2.5 py-1 text-[10px] font-semibold text-amber-200">
+          Back to Latest
+        </button>
+      </div>
+
+      <!-- Row 3: Stock Switcher Tabs -->
       <nav id="stock-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" aria-label="Watchlist Tabs">
       </nav>
     </div>
@@ -122,15 +176,31 @@
     </div>
   </div>
 
-  <!-- Editable Capital / Risk / Broker Modal -->
-  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/80 backdrop-blur-sm p-0 sm:p-4">
-    <div class="w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl bg-slate-900 border border-slate-700 p-5 shadow-2xl">
+  <!-- Full-Screen Chart Zoom Lightbox -->
+  <div id="chart-lightbox" class="fixed inset-0 z-50 hidden flex-col bg-slate-950/95 backdrop-blur-md">
+    <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800">
+      <div>
+        <div id="lightbox-title" class="text-sm font-bold text-white">Chart Preview</div>
+        <div class="text-[10px] font-mono text-slate-400">Red: Monthly • Purple: Weekly • Blue: Daily • Amber: 20 EMA</div>
+      </div>
+      <button id="close-lightbox-btn" type="button" class="rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-200">
+        Close ✕
+      </button>
+    </div>
+    <div class="flex-1 overflow-auto flex items-center justify-center p-2 sm:p-4">
+      <img id="lightbox-img" src="" alt="Full-screen trendline chart" class="max-w-full max-h-full object-contain rounded-xl border border-slate-800" />
+    </div>
+  </div>
+
+  <!-- Editable Capital / Risk / Broker Modal (centered + overflow-y-auto + 16px inputs for iOS Safari) -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-4 overflow-y-auto">
+    <div class="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl bg-slate-900 border border-slate-700 p-5 shadow-2xl" style="padding-bottom: max(1.25rem, env(safe-area-inset-bottom));">
       <div class="flex items-center justify-between mb-4">
         <div>
           <h2 class="text-base font-bold text-white">Position Sizing &amp; Broker</h2>
           <p class="text-xs text-slate-400">Live local simulation (recalculates Qty &amp; NSE charges)</p>
         </div>
-        <button id="close-settings-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+        <button id="close-settings-btn" type="button" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -143,10 +213,11 @@
           <input
             id="input-capital"
             type="number"
+            inputmode="numeric"
             min="500"
             step="500"
             required
-            class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-blue-500"
+            class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2.5 text-base font-mono text-white focus:outline-none focus:border-blue-500"
           />
         </div>
 
@@ -155,10 +226,11 @@
           <input
             id="input-risk"
             type="number"
+            inputmode="numeric"
             min="50"
             step="50"
             required
-            class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-blue-500"
+            class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2.5 text-base font-mono text-white focus:outline-none focus:border-blue-500"
           />
         </div>
 
@@ -230,8 +302,12 @@
       };
 
       let rawPayload = null;
+      let latestPayload = null;
+      let historyIndex = [];
+      let activeHistoryDate = ''; // '' = Latest
       let activeSymbol = null;
       let activeStyle = 'two_tranche';
+      let activeFilter = 'ALL'; // 'ALL' | 'READY_NOW'
       let userOverride = loadOverride();
       let toastTimer = null;
 
@@ -573,6 +649,16 @@
         showToast(`Copied ₹${text}`);
       }
 
+      function getFilteredStocks() {
+        if (!rawPayload || !Array.isArray(rawPayload.stocks)) return [];
+        if (activeFilter === 'READY_NOW') {
+          return rawPayload.stocks.filter(
+            (s) => (s.ai_analysis?.verdict || s.ai_analysis?.readiness_verdict) === 'READY NOW'
+          );
+        }
+        return rawPayload.stocks;
+      }
+
       function renderHeader() {
         const meta = rawPayload.meta;
         const params = getActiveParams();
@@ -583,18 +669,54 @@
         document.getElementById('badge-sub-line').textContent =
           `Risk Cap: ${fmtINR(params.maxRisk, 0)}`;
 
+        const scan = meta.scan_summary;
+        const strip = document.getElementById('scan-summary-strip');
+        if (scan) {
+          strip.classList.remove('hidden');
+          document.getElementById('scan-total-val').textContent = String(scan.total_scanned ?? 100);
+          document.getElementById('scan-ready-val').textContent = String(scan.ready_now_count ?? 0);
+        }
+
+        const archiveBanner = document.getElementById('archive-banner');
+        if (activeHistoryDate) {
+          archiveBanner.classList.remove('hidden');
+          document.getElementById('archive-banner-date').textContent = `${activeHistoryDate} (${meta.generated_at_ist})`;
+        } else {
+          archiveBanner.classList.add('hidden');
+        }
+
+        const allBtn = document.getElementById('filter-all-btn');
+        const readyBtn = document.getElementById('filter-ready-btn');
+        if (activeFilter === 'ALL') {
+          allBtn.className = 'filter-pill rounded-md px-2.5 py-1 text-[10px] font-semibold transition bg-blue-500 text-white';
+          readyBtn.className = 'filter-pill rounded-md px-2.5 py-1 text-[10px] font-semibold transition text-slate-400 hover:text-slate-200';
+        } else {
+          readyBtn.className = 'filter-pill rounded-md px-2.5 py-1 text-[10px] font-semibold transition bg-emerald-500 text-slate-950';
+          allBtn.className = 'filter-pill rounded-md px-2.5 py-1 text-[10px] font-semibold transition text-slate-400 hover:text-slate-200';
+        }
+
+        const visibleStocks = getFilteredStocks();
+        if (visibleStocks.length && !visibleStocks.some((s) => s.symbol === activeSymbol)) {
+          activeSymbol = visibleStocks[0].symbol;
+        }
+
         const tabsEl = document.getElementById('stock-tabs');
-        tabsEl.innerHTML = rawPayload.stocks
+        if (!visibleStocks.length) {
+          tabsEl.innerHTML = '';
+          return;
+        }
+        tabsEl.innerHTML = visibleStocks
           .map((s) => {
             const selected = s.symbol === activeSymbol;
-            const verdict = s.ai_analysis?.readiness_verdict || 'AVOID';
+            const verdict = s.ai_analysis?.verdict || s.ai_analysis?.readiness_verdict || 'AVOID';
             const dotCls = (VERDICT_STYLES[verdict] || VERDICT_STYLES.AVOID).dot;
             const chg = s.indicators.day_change_pct;
             const chgColor = chg >= 0 ? 'text-emerald-400' : 'text-rose-400';
+            const setupBadge = s.primary_setup ? ` • ${s.primary_setup.replace('SUPPORT_BOUNCE', 'BOUNCE')}` : '';
             return `
               <button
                 type="button"
-                data-symbol="${s.symbol}"
+                data-symbol="${escapeHTML(s.symbol)}"
                 class="stock-tab shrink-0 flex items-center gap-2 rounded-xl px-3 py-2 border text-left transition ${
                   selected
                     ? 'bg-slate-800 border-blue-500/70 shadow-sm shadow-blue-950/50'
@@ -603,7 +725,7 @@
               >
                 <span class="h-2 w-2 rounded-full ${dotCls}"></span>
                 <div>
-                  <div class="text-xs font-bold tracking-tight ${selected ? 'text-white' : 'text-slate-300'}">${s.symbol}</div>
+                  <div class="text-xs font-bold tracking-tight ${selected ? 'text-white' : 'text-slate-300'}">${escapeHTML(s.symbol)}<span class="text-[9px] font-mono text-blue-400">${escapeHTML(setupBadge)}</span></div>
                   <div class="text-[10px] font-mono tabular-nums text-slate-400">
                     ${fmtINR(s.indicators.last_close)} <span class="${chgColor}">${chg >= 0 ? '+' : ''}${chg.toFixed(1)}%</span>
                   </div>
@@ -935,10 +1057,11 @@
           { key: 'pure_breakout', title: 'Pure Breakout' },
         ];
         const st = sizing[activeStyle];
-        const aiOutlook = stock.ai_analysis?.execution_style_outlook?.[activeStyle] || {
-          win_rate_band: 'N/A',
-          primary_failure_mode: 'N/A',
-        };
+        const aiOutlook =
+          (stock.ai_analysis?.execution_styles || stock.ai_analysis?.execution_style_outlook)?.[activeStyle] || {
+            win_rate_band: 'N/A',
+            primary_failure_mode: 'N/A',
+          };
         const qtyDisplay =
           activeStyle === 'two_tranche'
             ? `${st.qty_1} + ${st.qty_2} (${st.total_qty})`
@@ -957,11 +1080,19 @@
 
         return `
           <section class="rounded-2xl bg-[#1E293B] border border-slate-700/80 p-4 space-y-4">
-            <div>
-              <h2 class="text-sm font-bold text-white">Execution Style &amp; Charges</h2>
-              <p class="text-[11px] text-slate-400">
-                Strictly capped: Capital ≤ ${fmtINR(params.capital, 0)} &amp; Net Loss ≤ ${fmtINR(params.maxRisk, 0)} (${params.broker})
-              </p>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-bold text-white">Execution Style &amp; Charges</h2>
+                <p class="text-[11px] text-slate-400">
+                  Strictly capped: Capital ≤ ${fmtINR(params.capital, 0)} &amp; Net Loss ≤ ${fmtINR(params.maxRisk, 0)} (${params.broker})
+                </p>
+              </div>
+              <button
+                type="button"
+                class="inline-open-settings-btn shrink-0 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600/80 px-2.5 py-1 text-[11px] font-medium text-emerald-300 transition"
+              >
+                ⚙ Edit
+              </button>
             </div>
 
             <!-- Style Tabs -->
@@ -1074,13 +1205,113 @@
         `;
       }
 
+      function buildArchivedChartSVG(stock) {
+        const candles = stock.candles || [];
+        if (candles.length < 5) return '';
+        const W = 680, H = 260, padL = 10, padR = 54, padT = 14, padB = 22;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        let minP = Infinity, maxP = -Infinity;
+        for (const [, , h, l] of candles) {
+          if (h > maxP) maxP = h;
+          if (l < minP) minP = l;
+        }
+        const trendlines = Object.values(stock.trendlines || {}).filter(Boolean);
+        const firstDate = candles[0][0];
+        const lastDate = candles[candles.length - 1][0];
+        const projectAt = (tl, dateStr) => {
+          const ms = Date.parse(dateStr) - Date.parse(tl.origin_date);
+          const days = ms / 86400000;
+          return tl.slope_per_day * days + tl.intercept;
+        };
+        const lineSegments = trendlines.map((tl) => {
+          const y1 = projectAt(tl, firstDate);
+          const y2 = projectAt(tl, lastDate);
+          minP = Math.min(minP, y1, y2);
+          maxP = Math.max(maxP, y1, y2);
+          return { tl, y1, y2 };
+        }).filter((s) => Number.isFinite(s.y1) && Number.isFinite(s.y2));
+
+        const span = Math.max(0.01, maxP - minP);
+        minP -= span * 0.05;
+        maxP += span * 0.05;
+        const yOf = (p) => padT + ((maxP - p) / (maxP - minP)) * plotH;
+        const stepX = plotW / candles.length;
+        const cw = Math.max(2, stepX * 0.62);
+
+        const tlColors = { red: '#EF4444', purple: '#A855F7', blue: '#38BDF8' };
+        const gridTicks = [0, 0.25, 0.5, 0.75, 1].map((t) => {
+          const p = maxP - t * (maxP - minP);
+          const y = padT + t * plotH;
+          return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#1E293B" stroke-width="1" />
+                  <text x="${W - padR + 5}" y="${(y + 3).toFixed(1)}" fill="#94A3B8" font-size="9" font-family="JetBrains Mono, monospace">${p.toFixed(0)}</text>`;
+        }).join('');
+
+        const candleSvg = candles.map(([, o, h, l, c], idx) => {
+          const cx = padL + (idx + 0.5) * stepX;
+          const up = c >= o;
+          const col = up ? '#10B981' : '#F43F5E';
+          const yH = yOf(h), yL = yOf(l), yO = yOf(o), yC = yOf(c);
+          const bodyY = Math.min(yO, yC);
+          const bodyH = Math.max(1.2, Math.abs(yO - yC));
+          return `<line x1="${cx.toFixed(1)}" y1="${yH.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${yL.toFixed(1)}" stroke="${col}" stroke-width="1" />
+                  <rect x="${(cx - cw / 2).toFixed(1)}" y="${bodyY.toFixed(1)}" width="${cw.toFixed(1)}" height="${bodyH.toFixed(1)}" fill="${col}" />`;
+        }).join('');
+
+        const linesSvg = lineSegments.map(({ tl, y1, y2 }) => {
+          const col = tlColors[tl.color] || '#38BDF8';
+          return `<line x1="${padL}" y1="${yOf(y1).toFixed(1)}" x2="${W - padR}" y2="${yOf(y2).toFixed(1)}" stroke="${col}" stroke-width="1.6" opacity="0.9" />`;
+        }).join('');
+
+        return `
+          <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto rounded-xl bg-[#0F172A] border border-slate-800 block">
+            ${gridTicks}
+            ${candleSvg}
+            ${linesSvg}
+            <text x="${padL}" y="${H - 6}" fill="#64748B" font-size="9" font-family="JetBrains Mono, monospace">${escapeHTML(firstDate)}</text>
+            <text x="${W - padR}" y="${H - 6}" text-anchor="end" fill="#64748B" font-size="9" font-family="JetBrains Mono, monospace">${escapeHTML(lastDate)}</text>
+          </svg>
+        `;
+      }
+
       function renderActiveStock() {
-        const stock = rawPayload.stocks.find((s) => s.symbol === activeSymbol) || rawPayload.stocks[0];
+        const root = document.getElementById('app-root');
+        const visibleStocks = getFilteredStocks();
+        if (!visibleStocks.length) {
+          const isReadyFilter = activeFilter === 'READY_NOW' && (rawPayload.stocks?.length || 0) > 0;
+          const scanText = rawPayload.meta?.scan_summary?.summary_text || 'No setups matched today.';
+          root.innerHTML = `
+            <div class="rounded-2xl bg-[#1E293B] border border-slate-700/80 p-6 text-center space-y-3">
+              <div class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 px-3 py-1 text-xs font-bold text-amber-300">
+                ${isReadyFilter ? '0 READY NOW Setups' : '0 Qualifying Setups Today'}
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">${escapeHTML(scanText)}</p>
+              ${
+                isReadyFilter
+                  ? '<button id="show-all-fallback-btn" type="button" class="rounded-xl bg-blue-500 hover:bg-blue-400 px-4 py-2 text-xs font-semibold text-white transition">Show All Shortlisted</button>'
+                  : ''
+              }
+            </div>
+          `;
+          document.getElementById('show-all-fallback-btn')?.addEventListener('click', () => {
+            activeFilter = 'ALL';
+            renderHeader();
+            renderActiveStock();
+          });
+          return;
+        }
+        const stock = visibleStocks.find((s) => s.symbol === activeSymbol) || visibleStocks[0];
         if (!stock) return;
         const { sizing, gtt, params } = getEffectiveStockData(stock);
         const ind = stock.indicators;
         const ai = stock.ai_analysis || {};
-        const verdict = ai.readiness_verdict || 'AVOID';
+        const verdict = ai.verdict || ai.readiness_verdict || 'AVOID';
+        const verdictReason = ai.verdict_reason || '';
+        const primarySetupNote = stock.setup_events?.[0]?.note || '';
+        const rationaleList = ai.rationale || ai.technical_rationale || [];
+        const timeStopRule = ai.time_stop_rule || ai.time_stop_and_rejection_rule || '';
+        const trendlineAudit = ai.trendline_audit || '';
         const vStyle = VERDICT_STYLES[verdict] || VERDICT_STYLES.AVOID;
         const chgPositive = ind.day_change >= 0;
 
@@ -1090,21 +1321,24 @@
         const rsiColor =
           ind.rsi_14 >= 70 ? 'text-amber-400' : ind.rsi_14 <= 35 ? 'text-rose-400' : 'text-emerald-400';
         const volColor = ind.volume_vs_20d_avg >= 1.2 ? 'text-emerald-400' : 'text-slate-200';
+        const usePngChart = !activeHistoryDate && stock.chart_path;
+        const chartSrc = usePngChart ? `${stock.chart_path}?t=${encodeURIComponent(rawPayload.meta.generated_at_iso || '')}` : '';
+        const archivedSvg = (!usePngChart && stock.candles?.length) ? buildArchivedChartSVG(stock) : '';
 
-        const root = document.getElementById('app-root');
         root.innerHTML = `
-          <!-- Section 1: Verdict Pill, Key Indicators Strip & AI Rationale -->
+          <!-- Section 1: Verdict Pill, Key Indicators Strip & AI Visual Audit -->
           <section class="rounded-2xl bg-[#1E293B] border border-slate-700/80 p-4 space-y-3.5">
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <h2 class="text-lg font-bold text-white tracking-tight">${stock.symbol}</h2>
+                  <h2 class="text-lg font-bold text-white tracking-tight">${escapeHTML(stock.symbol)}</h2>
                   <span class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-bold tracking-wide ${vStyle.pill}">
                     <span class="h-1.5 w-1.5 rounded-full ${vStyle.dot}"></span>
                     ${verdict}
                   </span>
+                  ${stock.primary_setup ? `<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30">${escapeHTML(stock.primary_setup)} • ${Math.round(stock.swing_score || 0)}/100</span>` : ''}
                 </div>
-                <p class="text-xs text-slate-400 truncate mt-0.5">${escapeHTML(stock.name)} • ${escapeHTML(ind.candle_date)}</p>
+                <p class="text-xs text-slate-400 truncate mt-0.5">${escapeHTML(stock.name)}${stock.industry ? ` • ${escapeHTML(stock.industry)}` : ''} • ${escapeHTML(ind.candle_date)}</p>
               </div>
               <div class="text-right shrink-0">
                 <div class="text-xl font-mono font-bold text-white tabular-nums">${fmtINR(ind.last_close)}</div>
@@ -1113,6 +1347,21 @@
                 </div>
               </div>
             </div>
+
+            ${(verdictReason || primarySetupNote) ? `
+              <div class="rounded-xl bg-emerald-500/5 border border-slate-700/80 px-3 py-2.5 space-y-1">
+                ${verdictReason ? `
+                  <div class="text-xs text-slate-100 leading-relaxed">
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-400 mr-1.5">Why ${escapeHTML(verdict)}:</span>${escapeHTML(verdictReason)}
+                  </div>
+                ` : ''}
+                ${primarySetupNote ? `
+                  <div class="text-[11px] font-mono text-blue-300/90">
+                    Trigger: ${escapeHTML(primarySetupNote)}
+                  </div>
+                ` : ''}
+              </div>
+            ` : ''}
 
             <!-- Key Indicators Strip (Close, RSI, ATR, Vol vs 20D Avg) -->
             <div class="grid grid-cols-4 gap-2">
@@ -1165,13 +1414,18 @@
               </div>
             </div>
 
-            <!-- AI Technical Rationale & Time-Stop -->
+            <!-- AI Trendline Visual Audit, Rationale & Time-Stop -->
             <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-3 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-[10px] font-semibold uppercase tracking-wider text-blue-400">${escapeHTML(rawPayload.meta?.model || 'AI')} Rationale</span>
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-blue-400">${escapeHTML(rawPayload.meta?.model || 'AI')} Visual Audit</span>
               </div>
+              ${trendlineAudit ? `
+                <div class="rounded-lg bg-slate-800/60 border border-slate-700/60 px-2.5 py-2 text-xs text-slate-200 leading-relaxed">
+                  <span class="text-[10px] font-mono uppercase text-purple-300 mr-1.5">Trendline Check:</span>${escapeHTML(trendlineAudit)}
+                </div>
+              ` : ''}
               <ul class="space-y-1.5 text-xs text-slate-200 leading-relaxed">
-                ${(ai.technical_rationale || [])
+                ${rationaleList
                   .map(
                     (b) => `
                     <li class="flex items-start gap-2">
@@ -1183,11 +1437,37 @@
                   .join('')}
               </ul>
               <div class="pt-2 border-t border-slate-800 text-[11px] text-amber-300/90 leading-relaxed">
-                <span class="font-semibold text-amber-300">Time-Stop &amp; Rejection:</span>
-                ${escapeHTML(ai.time_stop_and_rejection_rule || '')}
+                <span class="font-semibold text-amber-300">Time-Stop &amp; Exit Rule:</span>
+                ${escapeHTML(timeStopRule)}
               </div>
             </div>
           </section>
+
+          ${(chartSrc || archivedSvg) ? `
+            <!-- Section 1.5: Multi-Timeframe Trendline Chart (Tap to Zoom) -->
+            <section class="rounded-2xl bg-[#1E293B] border border-slate-700/80 p-3.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-sm font-bold text-white">Trendline Chart (${chartSrc ? '180D' : '90D Archive'})</h2>
+                  <p class="text-[10px] font-mono text-slate-400">Red: Monthly • Purple: Weekly • Blue: Daily</p>
+                </div>
+                ${chartSrc ? `
+                  <button
+                    type="button"
+                    id="zoom-chart-btn"
+                    class="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600/80 px-2.5 py-1 text-[11px] font-medium text-slate-200 transition"
+                  >
+                    Tap to Zoom ⤢
+                  </button>
+                ` : ''}
+              </div>
+              ${chartSrc ? `
+                <button type="button" id="chart-img-trigger" class="block w-full rounded-xl overflow-hidden border border-slate-800 bg-[#0F172A] focus:outline-none">
+                  <img src="${chartSrc}" alt="${escapeHTML(stock.symbol)} trendline chart" class="w-full h-auto block" loading="lazy" />
+                </button>
+              ` : archivedSvg}
+            </section>
+          ` : ''}
 
           <!-- Section 2: Visual Vertical Price Ladder -->
           ${buildPriceLadderHTML(stock, sizing)}
@@ -1198,6 +1478,18 @@
           <!-- Section 4: Execution Style Comparison & Charges Breakdown -->
           ${buildExecutionAndChargesHTML(stock, sizing, params)}
         `;
+
+        // Bind Chart Zoom Lightbox
+        const openZoom = () => {
+          if (!chartSrc) return;
+          document.getElementById('lightbox-title').textContent = `${stock.symbol} — 180D Trendline Chart`;
+          document.getElementById('lightbox-img').src = chartSrc;
+          const lb = document.getElementById('chart-lightbox');
+          lb.classList.remove('hidden');
+          lb.classList.add('flex');
+        };
+        document.getElementById('zoom-chart-btn')?.addEventListener('click', openZoom);
+        document.getElementById('chart-img-trigger')?.addEventListener('click', openZoom);
 
         // Bind Copy Price buttons
         root.querySelectorAll('.copy-price-btn').forEach((btn) => {
@@ -1211,11 +1503,39 @@
             renderActiveStock();
           });
         });
+
+        // Bind inline Configure button
+        root.querySelectorAll('.inline-open-settings-btn').forEach((btn) => {
+          btn.addEventListener('click', openSettingsModal);
+        });
       }
+
+      // Filter Pill & Lightbox Handlers
+      document.getElementById('filter-all-btn').addEventListener('click', () => {
+        activeFilter = 'ALL';
+        renderHeader();
+        renderActiveStock();
+      });
+      document.getElementById('filter-ready-btn').addEventListener('click', () => {
+        activeFilter = 'READY_NOW';
+        renderHeader();
+        renderActiveStock();
+      });
+      const chartLightbox = document.getElementById('chart-lightbox');
+      document.getElementById('close-lightbox-btn').addEventListener('click', () => {
+        chartLightbox.classList.add('hidden');
+        chartLightbox.classList.remove('flex');
+      });
+      chartLightbox.addEventListener('click', (e) => {
+        if (e.target === chartLightbox) {
+          chartLightbox.classList.add('hidden');
+          chartLightbox.classList.remove('flex');
+        }
+      });
 
       // Settings Modal Handlers
       const modal = document.getElementById('settings-modal');
-      document.getElementById('open-settings-btn').addEventListener('click', () => {
+      function openSettingsModal() {
         if (!rawPayload) return;
         const p = getActiveParams();
         document.getElementById('input-capital').value = p.capital;
@@ -1225,7 +1545,8 @@
         });
         modal.classList.remove('hidden');
         modal.classList.add('flex');
-      });
+      }
+      document.getElementById('open-settings-btn').addEventListener('click', openSettingsModal);
 
       function closeModal() {
         modal.classList.add('hidden');
@@ -1261,15 +1582,72 @@
         showToast('Reset to config.json');
       });
 
+      function populateHistorySelect() {
+        const sel = document.getElementById('history-date-select');
+        if (!sel) return;
+        const opts = ['<option value="">Latest</option>'];
+        for (const item of historyIndex) {
+          opts.push(
+            `<option value="${escapeHTML(item.date)}">${escapeHTML(item.date)} (${item.ready_now_count}/${item.shortlisted_count} Ready)</option>`
+          );
+        }
+        sel.innerHTML = opts.join('');
+        sel.value = activeHistoryDate;
+      }
+
+      async function loadSnapshotForDate(dateStr) {
+        if (!dateStr) {
+          activeHistoryDate = '';
+          rawPayload = latestPayload;
+          activeSymbol = rawPayload.stocks.length ? rawPayload.stocks[0].symbol : null;
+          renderHeader();
+          renderActiveStock();
+          return;
+        }
+        try {
+          const resp = await fetch(`./data/history/${encodeURIComponent(dateStr)}.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const snap = await resp.json();
+          activeHistoryDate = dateStr;
+          rawPayload = snap;
+          activeSymbol = rawPayload.stocks.length ? rawPayload.stocks[0].symbol : null;
+          renderHeader();
+          renderActiveStock();
+        } catch (err) {
+          showToast(`Archive ${dateStr} unavailable`);
+          document.getElementById('history-date-select').value = activeHistoryDate;
+        }
+      }
+
+      document.getElementById('history-date-select').addEventListener('change', (e) => {
+        loadSnapshotForDate(e.target.value);
+      });
+      document.getElementById('back-to-latest-btn').addEventListener('click', () => {
+        loadSnapshotForDate('');
+        populateHistorySelect();
+      });
+
       async function init() {
         try {
           const resp = await fetch(`./data/swing_plan.json?t=${Date.now()}`, { cache: 'no-store' });
           if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-          rawPayload = await resp.json();
-          if (!rawPayload.stocks || !rawPayload.stocks.length) {
-            throw new Error('swing_plan.json contains no stocks.');
+          latestPayload = await resp.json();
+          rawPayload = latestPayload;
+          if (!rawPayload || !Array.isArray(rawPayload.stocks)) {
+            throw new Error('Invalid swing_plan.json format.');
           }
-          activeSymbol = rawPayload.stocks[0].symbol;
+          // Load optional history index without blocking main dashboard
+          try {
+            const hResp = await fetch(`./data/history/index.json?t=${Date.now()}`, { cache: 'no-store' });
+            if (hResp.ok) {
+              const hData = await hResp.json();
+              historyIndex = Array.isArray(hData.dates) ? hData.dates : [];
+            }
+          } catch {
+            historyIndex = [];
+          }
+          populateHistorySelect();
+          activeSymbol = rawPayload.stocks.length ? rawPayload.stocks[0].symbol : null;
           renderHeader();
           renderActiveStock();
         } catch (err) {

@@ -1,0 +1,24 @@
+{
+  "dates": [
+    {
+      "date": "2026-12-11",
+      "generated_at_ist": "12 Dec 2026, 11:25 PM IST",
+      "summary_text": "Scanned 100 stocks → 6 Shortlisted → 3 READY NOW",
+      "ready_now_count": 3,
+      "shortlisted_count": 6,
+      "ready_symbols": [
+        "INDIGO",
+        "MOTHERSON",
+        "PIDILITIND"
+      ],
+      "all_symbols": [
+        "INDIGO",
+        "MOTHERSON",
+        "PIDILITIND",
+        "TECHM",
+        "GRASIM",
+        "INFY"
+      ]
+    }
+  ]
+}

@@ -28,20 +28,20 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Generate swing trade signals
+      - name: Run 2-stage Nifty 100 trendline scanner & visual audit
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python scripts/update_signals.py
 
-      - name: Commit and push updated swing_plan.json
+      - name: Commit and push updated swing_plan.json, history, and charts
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet docs/data/swing_plan.json && [ -z "$(git ls-files --others --exclude-standard docs/data/swing_plan.json)" ]; then
-            echo "No changes to docs/data/swing_plan.json; skipping commit."
+          git add -A docs/data/ docs/charts/
+          if git diff --cached --quiet; then
+            echo "No changes to docs/data/ or docs/charts/; skipping commit."
             exit 0
           fi
-          git add docs/data/swing_plan.json
-          git commit -m "chore: update NSE swing signals [skip ci]"
+          git commit -m "chore: update Nifty 100 trendline signals & charts [skip ci]"
           git push

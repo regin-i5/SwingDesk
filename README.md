@@ -1,32 +1,26 @@
-# NSE Swing Trade Dashboard
+# NSE Swing Desk — 2-Stage Nifty 100 Automated Trendline Scanner
 
-Zero-cost, automated NSE Swing Trade Dashboard designed for mobile viewing, powered by deterministic Python quant calculations, `yfinance`, `gemini-4-hydrogen` (`google-genai` structured JSON output), GitHub Actions, and static hosting on GitHub Pages or Cloudflare Pages.
+Zero-cost, automated 2-stage NIFTY 100 swing-trade scanner & mobile-first dark-mode PWA hosted on GitHub Pages / Cloudflare Pages with daily weekday updates at **4:15 PM IST** via GitHub Actions.
 
-## Project Structure
+## Architecture
 
-- `config.json` — Watchlist, capital (INR), max net risk per trade (INR), broker (`Zerodha` or `Upstox`), and optional manual Monthly/Weekly/Daily S/R and level overrides.
-- `scripts/update_signals.py` — Fetches 1-year daily OHLCV via `yfinance`, computes technical indicators, trade levels, risk-capped sizing across 3 execution styles, exact NSE equity delivery charges, GTT Trigger/Limit prices, and calls `gemini-4-hydrogen` for qualitative verdicts and rationale. Saves consolidated output to `docs/data/swing_plan.json` (never overwrites if Yahoo Finance errors).
-- `scripts/test_quant.py` — Deterministic unit tests for charges, risk caps, GTT tick alignment, manual overrides, and Yahoo Finance failure safety.
-- `docs/` — Zero-build static mobile-first dark-mode PWA (`index.html`, `manifest.json`, `icons/`, `data/swing_plan.json`).
-- `.github/workflows/daily_update.yml` — Runs every weekday at 4:15 PM IST (`45 10 * * 1-5` UTC) plus manual `workflow_dispatch`, auto-committing updated `docs/data/swing_plan.json` to `main`.
+1. **Universe (`data/nifty100.json` & `config.json`)**
+   - Static NSE NIFTY 100 constituent list with `.NS` suffixes (immune to NSE website bot-blocking in CI).
+   - `config.json` controls `capital_inr` (₹10,000), `max_net_risk_inr` (₹500), `broker` (`Zerodha` / `Upstox`), `max_ai_candidates` (`6`), optional `pinned_watchlist`, and optional manual `optional_levels`.
 
-## Setup & Deployment (Zero-Cost)
+2. **Stage 1: Quant & Multi-Timeframe Trendline Engine (`scripts/trendline_scanner.py`)**
+   - Batch-downloads 5 years of daily OHLCV via `yfinance`.
+   - Computes `20 EMA`, `50 SMA`, `200 SMA`, Wilder `RSI(14)`, Wilder `ATR(14)`, and `Volume / 20D Avg Volume`, plus resamples into Weekly (`W-FRI`) and Monthly (`ME`) bars.
+   - Uses `scipy.signal.argrelextrema` to fit non-body-cutting **Monthly (Red)**, **Weekly (Purple)**, and **Daily (Blue)** trendlines, projects each line to today, and flags `BREAKOUT`, `RETEST`, and `SUPPORT_BOUNCE` setups.
+   - Scores (`0–100`) and shortlists only the top `max_ai_candidates` (default `6`) + `pinned_watchlist`.
 
-### 1. Configure Secrets & GitHub Pages
-1. Push this repository to GitHub (default branch `main`).
-2. Go to **Settings → Secrets and variables → Actions → New repository secret**:
-   - Name: `GEMINI_API_KEY`
-   - Value: Your Google AI Studio Gemini API key.
-3. Go to **Settings → Actions → General → Workflow permissions**:
-   - Select **Read and write permissions** so the workflow can commit `docs/data/swing_plan.json`.
-4. Go to **Settings → Pages**:
-   - Source: **Deploy from a branch**
-   - Branch: `main`, Folder: `/docs`
-   - *(Alternative)* Connect the repo to **Cloudflare Pages** with build output directory `docs` and no build command.
+3. **Stage 2: Chart Generation + Gemini 4 Hydrogen Visual Audit (`scripts/update_signals.py`)**
+   - Renders `#0F172A` dark-mode 180-bar candlestick charts with volume, 20 EMA, 50 SMA, and Red/Purple/Blue trendlines to `docs/charts/{SYMBOL}.png` via `mplfinance`.
+   - Computes deterministic Two-Tranche, Single-Shot Dip, and Pure Breakout sizing, exact Zerodha/Upstox charges, and GTT Trigger/Limit prices strictly capped to `max_net_risk_inr`.
+   - Sends each chart PNG + JSON metrics to `gemini-4-hydrogen` (with `8s` Free Tier pacing + exponential backoff) for visual trendline audit, sorting `READY NOW` setups first into `docs/data/swing_plan.json`.
 
-### 2. Trigger First Run & Add to Home Screen
-1. Open **Actions → Daily NSE Swing Signal Update → Run workflow** to generate live signals immediately.
-2. Open your GitHub Pages / Cloudflare Pages URL on your phone and tap **Share → Add to Home Screen** (iOS) or **Install App** (Android).
+4. **Mobile PWA Frontend (`docs/index.html`)**
+   - Displays the **Nifty 100 Scan Summary** strip (`Scanned`, `Ready Now`, `Last Updated`), quick filter pills (`All Shortlisted` | `Ready Now Only`), tap-to-zoom 180D trendline chart viewer, vertical Price Ladder, GTT Quick-Punch copy cards, and live editable Capital/Risk/Broker simulation.
 
 ## Local Development
 
@@ -38,22 +32,12 @@ pip install -r requirements.txt
 # Run unit tests
 python scripts/test_quant.py -v
 
-# Run full signal update (requires GEMINI_API_KEY)
-export GEMINI_API_KEY="your-api-key"
+# Run full 2-stage pipeline (requires GEMINI_API_KEY in env or .env)
 python scripts/update_signals.py
 
-# Or preview deterministic quant without calling Gemini
+# Or test offline without calling Gemini
 python scripts/update_signals.py --skip-ai
 
-# Serve the static PWA locally
-python3 -m http.server -d docs 8000
+# Serve locally
+python3 -m http.server -d docs 8080
 ```
-
-## Editing Watchlist & Manual S/R Overrides
-
-Edit `config.json` anytime:
-- `watchlist`: Array of Yahoo Finance NSE symbols (e.g. `"MOTHERSON.NS"`).
-- `capital_inr`: Account capital allocated per setup.
-- `max_net_risk_inr`: Hard ceiling on worst-case loss **including all brokerage, STT, stamp duty, exchange/SEBI fees, GST, and DP charges**.
-- `broker`: `"Zerodha"` or `"Upstox"`.
-- `optional_levels`: Set any non-null override (`monthly_support`, `weekly_support`, `daily_support`, `daily_resistance`, `weekly_resistance`, `monthly_resistance`, `entry_1`, `entry_2`, `sl_1`, `sl_2`, `target_1`, `target_2`) per ticker. Leave `null` for automated deterministic calculation.

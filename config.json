@@ -1,69 +1,8 @@
 {
-  "watchlist": [
-    "MOTHERSON.NS",
-    "EICHERMOT.NS",
-    "TVSMOTOR.NS",
-    "BAJAJ-AUTO.NS"
-  ],
   "capital_inr": 10000,
   "max_net_risk_inr": 500,
   "broker": "Zerodha",
-  "optional_levels": {
-    "MOTHERSON.NS": {
-      "monthly_support": null,
-      "monthly_resistance": null,
-      "weekly_support": null,
-      "weekly_resistance": null,
-      "daily_support": null,
-      "daily_resistance": null,
-      "entry_1": null,
-      "entry_2": null,
-      "sl_1": null,
-      "sl_2": null,
-      "target_1": null,
-      "target_2": null
-    },
-    "EICHERMOT.NS": {
-      "monthly_support": null,
-      "monthly_resistance": null,
-      "weekly_support": null,
-      "weekly_resistance": null,
-      "daily_support": null,
-      "daily_resistance": null,
-      "entry_1": null,
-      "entry_2": null,
-      "sl_1": null,
-      "sl_2": null,
-      "target_1": null,
-      "target_2": null
-    },
-    "TVSMOTOR.NS": {
-      "monthly_support": null,
-      "monthly_resistance": null,
-      "weekly_support": null,
-      "weekly_resistance": null,
-      "daily_support": null,
-      "daily_resistance": null,
-      "entry_1": null,
-      "entry_2": null,
-      "sl_1": null,
-      "sl_2": null,
-      "target_1": null,
-      "target_2": null
-    },
-    "BAJAJ-AUTO.NS": {
-      "monthly_support": null,
-      "monthly_resistance": null,
-      "weekly_support": null,
-      "weekly_resistance": null,
-      "daily_support": null,
-      "daily_resistance": null,
-      "entry_1": null,
-      "entry_2": null,
-      "sl_1": null,
-      "sl_2": null,
-      "target_1": null,
-      "target_2": null
-    }
-  }
+  "max_ai_candidates": 6,
+  "pinned_watchlist": [],
+  "optional_levels": {}
 }
