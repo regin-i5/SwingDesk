@@ -1,9 +1,9 @@
 {
   "meta": {
     "signal_date": "2026-12-11",
-    "generated_at_ist": "13 Dec 2026, 12:16 AM IST",
-    "generated_at_iso": "2026-12-13T00:16:19+05:30",
-    "model": "gemini-3.5-flash-lite, gemini-4-hydrogen",
+    "generated_at_ist": "13 Dec 2026, 12:27 AM IST",
+    "generated_at_iso": "2026-12-13T00:27:58+05:30",
+    "model": "gemini-3.5-flash-lite",
     "capital_inr": 10000.0,
     "max_net_risk_inr": 500.0,
     "broker": "Zerodha",
@@ -1012,25 +1012,25 @@
       ],
       "ai_analysis": {
         "verdict": "READY NOW",
-        "verdict_reason": "The stock has achieved a valid breakout above major weekly and daily resistance levels at 5,820.00 backed by strong expanding volume (1.62x average), confirming clean upside continuation.",
-        "trendline_audit": "The chart displays well-respected multi-touch resistance lines in blue and purple with a clean breakout candle closing near its absolute high, showing minimal upper-wick rejection.",
+        "verdict_reason": "The stock has successfully cleared multi-touch weekly and daily resistance levels at ₹5,820.00 accompanied by a strong volume surge of 1.62x the 20-day average.",
+        "trendline_audit": "Clean multi-touch daily and weekly resistance lines have been decisively broken to the upside with strong closing momentum and minimal upper wick rejection.",
         "rationale": [
-          "Price closed at a new 52-week high of 5,820.00, successfully clearing the multi-touch daily and weekly resistance bands.",
-          "Breakout volume surged to 1.62 times the 20-day average volume, verifying institutional sponsorship."
+          "Price closed at a new 52-week high of ₹5,820.00, confirming strong buyer commitment above established supply zones.",
+          "Momentum is supported by a robust RSI of 67.51 and strong alignment above both the 20 EMA and 50 SMA."
         ],
-        "time_stop_rule": "Exit if price fails to hold above the breakout level or enters a consolidation drift for more than 8 trading sessions.",
+        "time_stop_rule": "Maximum holding period of 15 trading days with an early invalidation rule if price closes below the 20 EMA.",
         "execution_styles": {
           "two_tranche": {
-            "win_rate_band": "52%-60%",
-            "primary_failure_mode": "Immediate reversal back inside the prior consolidation range causing a false breakout trap."
+            "win_rate_band": "52%–60%",
+            "primary_failure_mode": "Immediate reversal back below the breakout level due to exhaustion."
           },
           "single_shot_dip": {
-            "win_rate_band": "48%-56%",
-            "primary_failure_mode": "Missing the continuation move as the stock rockets higher without offering a meaningful retest dip."
+            "win_rate_band": "50%–58%",
+            "primary_failure_mode": "Failure to retest the exact entry level before rallying further."
           },
           "pure_breakout": {
-            "win_rate_band": "55%-63%",
-            "primary_failure_mode": "Intraday whipsaw shaking out positions right after opening above resistance."
+            "win_rate_band": "54%–62%",
+            "primary_failure_mode": "False breakout trap if subsequent sessions exhibit low volume and selling pressure."
           }
         }
       }
@@ -2002,25 +2002,25 @@
       ],
       "ai_analysis": {
         "verdict": "READY NOW",
-        "verdict_reason": "The stock is currently testing the broken daily resistance line at 168.94 with positive momentum and clean alignment above the 20 EMA and 50 SMA.",
-        "trendline_audit": "The blue daily resistance shows multiple clean touches before breaking upward, while the red monthly and purple weekly levels establish a well-defined broader channel.",
+        "verdict_reason": "Price is retesting the broken daily resistance at 168.94 with strong bullish momentum and good alignment above the 20 EMA and 50 SMA.",
+        "trendline_audit": "The blue daily resistance line shows multi-touch confluence and a clean breakout-retest structure, supported by ascending red and purple trendlines.",
         "rationale": [
-          "Price is sitting directly on the retested daily resistance level with strong confirmation from the 20 EMA at 165.63.",
-          "RSI at 54.62 displays balanced momentum with ample room to run toward upper targets before reaching overbought zones."
+          "Price trades above both the 20 EMA (165.63) and 50 SMA (161.67), reflecting positive medium-term momentum.",
+          "The setup successfully retests the key daily resistance level of 168.94 with an RSI of 54.62 indicating room for further upside."
         ],
-        "time_stop_rule": "Maximum 12 trading days duration; exit immediately if price closes below the 50 SMA support.",
+        "time_stop_rule": "Maximum 10 trading days holding period, exit immediately if price closes below the daily support level of 164.48.",
         "execution_styles": {
           "two_tranche": {
-            "win_rate_band": "52%–60%",
-            "primary_failure_mode": "Failure to hold the retest level leading to a quick slide back below the daily trendline."
+            "win_rate_band": "52%–58%",
+            "primary_failure_mode": "Failure to hold the retest level leading to a sharp mean reversion towards the 20 EMA."
           },
           "single_shot_dip": {
-            "win_rate_band": "50%–58%",
-            "primary_failure_mode": "Entering prematurely before a complete retest bounce confirmation."
+            "win_rate_band": "48%–55%",
+            "primary_failure_mode": "Entering prematurely before confirmation of support holds, resulting in stop-loss hits."
           },
           "pure_breakout": {
-            "win_rate_band": "48%–56%",
-            "primary_failure_mode": "Buying into a temporary fakeout near the 52-week high resistance band."
+            "win_rate_band": "50%–57%",
+            "primary_failure_mode": "False breakout with insufficient follow-through volume trapping breakout buyers near highs."
           }
         }
       }
@@ -2055,8 +2055,8 @@
           "y1": 1344.76,
           "x2_date": "2024-09-30",
           "y2": 1683.74,
-          "slope_per_day": 0.34838414900935605,
-          "intercept": 1344.7601044627404,
+          "slope_per_day": 0.3483844036409567,
+          "intercept": 1344.759856706193,
           "y_today": 1963.14,
           "touches": 4,
           "distance_pct": -16.56
@@ -2070,8 +2070,8 @@
           "y1": 1099.14,
           "x2_date": "2026-04-30",
           "y2": 1250.0,
-          "slope_per_day": 0.13038563142451792,
-          "intercept": 1047.901515915732,
+          "slope_per_day": 0.1303855271078095,
+          "intercept": 1047.90167760663,
           "y_today": 1279.34,
           "touches": 4,
           "distance_pct": 28.04
@@ -2992,25 +2992,25 @@
       ],
       "ai_analysis": {
         "verdict": "READY NOW",
-        "verdict_reason": "Pidilite Industries demonstrates a textbook retest setup trading at 1,638.00 just 1.45% above the broken daily resistance of 1,614.61, backed by strong volume expansion (1.18x 20d average) and clear alignment above both the 20 EMA and 50 SMA.",
-        "trendline_audit": "The blue daily resistance line shows a clean multi-touch breakout followed by a successful retest structure, while the purple weekly and red monthly levels provide structured higher timeframe bounds.",
+        "verdict_reason": "Pidilite Industries Ltd. demonstrates a clean multi-touch daily resistance breakout retest with strong above-average volume confirmation and positive price momentum above the 20 EMA.",
+        "trendline_audit": "The daily blue resistance line shows clean horizontal multi-touch respect followed by a decisive breakout and successful retest, supported by orderly moving average alignment.",
         "rationale": [
-          "Price is holding above the broken daily resistance level of 1,614.61 with confirming volume (1.18x 20d avg) and a healthy RSI of 62.35.",
-          "Moving averages are bullishly aligned with the 20 EMA (1,576.16) trending firmly above the 50 SMA (1,528.25), providing solid dynamic support."
+          "Price is holding above the broken daily resistance level of Rs 1,614.61 with supportive volume expansion.",
+          "Indicators such as RSI at 62.35 and alignment above the 20 EMA and 50 SMA provide strong intermediate trend backing."
         ],
-        "time_stop_rule": "Maximum 15 trading days holding period; exit immediately if price closes below the 20 EMA or drops under the 1,534.60 support level.",
+        "time_stop_rule": "Cap holding duration at 15 trading days; exit immediately if price closes below the daily support level of Rs 1,552.55.",
         "execution_styles": {
           "two_tranche": {
             "win_rate_band": "52%–60%",
-            "primary_failure_mode": "Market-wide correction drags price back below the broken daily resistance level, triggering stop-losses."
+            "primary_failure_mode": "Failure to hold the retest level leading to a sharp re-entry below the daily resistance line."
           },
           "single_shot_dip": {
             "win_rate_band": "48%–56%",
-            "primary_failure_mode": "Premature entry during a minor intraday pullback before confirmation leads to unnecessary drawdown."
+            "primary_failure_mode": "Entering prematurely before a complete pullback test of the immediate moving average support."
           },
           "pure_breakout": {
             "win_rate_band": "45%–53%",
-            "primary_failure_mode": "Momentum fade near the swing high resistance of 1,641.50 resulting in a false breakout trap."
+            "primary_failure_mode": "Bull trap scenario where momentum fades immediately following the initial breakout high."
           }
         }
       }
@@ -3045,8 +3045,8 @@
           "y1": 504.61,
           "x2_date": "2024-12-31",
           "y2": 849.16,
-          "slope_per_day": 0.41865243863003043,
-          "intercept": 403.2979127699058,
+          "slope_per_day": 0.4186524010687351,
+          "intercept": 403.29795277268533,
           "y_today": 1146.41,
           "touches": 4,
           "distance_pct": -16.65
@@ -3982,25 +3982,25 @@
       ],
       "ai_analysis": {
         "verdict": "WAIT FOR BREAKOUT",
-        "verdict_reason": "Price is currently coiled just below the major weekly/daily resistance band near 963-967 with decreasing volume, requiring a confirmed daily close above resistance before initiating new longs.",
-        "trendline_audit": "The upper Purple/Blue resistance lines show multiple clean touches with minor upper wicks, indicating active supply that needs a decisive volume breakout to clear.",
+        "verdict_reason": "The stock is currently consolidating tightly just below the major weekly/daily resistance band at Rs 963-967 with decreasing volume, requiring a confirmed breakout before entry.",
+        "trendline_audit": "The upper Purple/Blue resistance lines show 13 touches with clean multi-month alignment, while current price action coils tightly underneath without severe upper-wick rejection.",
         "rationale": [
-          "The stock is trading tightly below the 963-967 resistance cluster backed by a strong uptrend along the 20 EMA.",
-          "RSI at 61.33 provides adequate room for expansion upon a confirmed breakout above the 52-week high."
+          "Price is compressed right beneath the key daily and weekly resistance level of Rs 963-967, showing strong bullish continuation potential.",
+          "RSI at 61.33 and rising 20 EMA confirm healthy upward momentum without overextended conditions."
         ],
-        "time_stop_rule": "Maximum holding period of 15 trading days; exit immediately if price closes below the 20 EMA.",
+        "time_stop_rule": "Maximum holding duration of 15 trading days; exit immediately if price closes below the 20 EMA or support at Rs 926.80.",
         "execution_styles": {
           "two_tranche": {
-            "win_rate_band": "50%–58%",
-            "primary_failure_mode": "Failing to hold the first tranche entry near support and stopping out before the breakout occurs."
+            "win_rate_band": "52%–60%",
+            "primary_failure_mode": "Failure to breach resistance leading to a range-bound pullback toward the 20 EMA."
           },
           "single_shot_dip": {
-            "win_rate_band": "45%–52%",
-            "primary_failure_mode": "Entering prematurely on a shallow dip only to see deeper mean reversion toward the 50 SMA."
+            "win_rate_band": "48%–56%",
+            "primary_failure_mode": "Entering too early before resistance clearance, getting caught in a false breakout."
           },
           "pure_breakout": {
-            "win_rate_band": "52%–60%",
-            "primary_failure_mode": "Buying a false breakout above 967 resistance followed by an immediate sharp rejection wick."
+            "win_rate_band": "54%–62%",
+            "primary_failure_mode": "Low volume breakout trap resulting in an immediate reversal back inside the consolidation channel."
           }
         }
       }
@@ -4972,25 +4972,25 @@
       ],
       "ai_analysis": {
         "verdict": "WAIT FOR BREAKOUT",
-        "verdict_reason": "Price is currently coiled just below the daily resistance level of 3,176.23 with low relative volume, requiring a confirmed breakout before entry.",
-        "trendline_audit": "The daily resistance trendline (blue) shows clear multi-touch convergence around 3,176 with minor upper-wick rejections, while the 20 EMA provides immediate dynamic support below.",
+        "verdict_reason": "Price is currently coiled just below the daily resistance level of Rs 3,176.23 with subdued volume, requiring a confirmed breakout before entry.",
+        "trendline_audit": "The daily resistance line shows multiple clean touches acting as a clear overhead barrier, while the 20 EMA and 50 SMA provide supportive backing below.",
         "rationale": [
-          "Price is trading tightly underneath the 3,176 daily resistance level, displaying a constructive consolidation pattern.",
-          "Volume is currently below the 20-day average, signaling that buyers are waiting for a momentum trigger above resistance."
+          "Price is consolidating tightly below the daily resistance level with low relative volume of 0.4x the 20-day average.",
+          "The 20 EMA at Rs 3,112.00 is rising and offers strong dynamic support for an eventual upside continuation."
         ],
-        "time_stop_rule": "Exit if price fails to break above resistance within 10 trading days or closes decisively below the 20 EMA.",
+        "time_stop_rule": "Exit if price fails to break above Rs 3,176.23 within 10 trading days or drops below the 20 EMA support.",
         "execution_styles": {
           "two_tranche": {
             "win_rate_band": "52%–58%",
-            "primary_failure_mode": "False breakout above daily resistance leading to an immediate reversal back into the range."
+            "primary_failure_mode": "False breakout above daily resistance leading to an immediate reversal."
           },
           "single_shot_dip": {
-            "win_rate_band": "48%–54%",
-            "primary_failure_mode": "Entering too early on low volume before the actual breakout confirmation occurs."
+            "win_rate_band": "48%–55%",
+            "primary_failure_mode": "Extended consolidation leading to drift below the 20 EMA."
           },
           "pure_breakout": {
-            "win_rate_band": "54%–60%",
-            "primary_failure_mode": "Buying a late extension without sufficient volume backing the move."
+            "win_rate_band": "55%–62%",
+            "primary_failure_mode": "Low volume breakout trapping buyers near the upper trendline limit."
           }
         }
       }
@@ -5025,8 +5025,8 @@
           "y1": 1864.78,
           "x2_date": "2026-02-28",
           "y2": 1653.52,
-          "slope_per_day": -0.49825786607904243,
-          "intercept": 2395.4271922112594,
+          "slope_per_day": -0.4982584553716812,
+          "intercept": 2395.4279422902814,
           "y_today": 1511.02,
           "touches": 3,
           "distance_pct": -20.32
@@ -5070,8 +5070,8 @@
           "y1": 1214.72,
           "x2_date": "2026-10-02",
           "y2": 958.44,
-          "slope_per_day": -0.47546089690725746,
-          "intercept": 1267.9694960569946,
+          "slope_per_day": -0.4754611088303087,
+          "intercept": 1267.969634018901,
           "y_today": 925.16,
           "touches": 7,
           "distance_pct": 30.14
@@ -5962,25 +5962,25 @@
       ],
       "ai_analysis": {
         "verdict": "WAIT FOR PULLBACK",
-        "verdict_reason": "INFY closed back below the broken Daily trendline (₹1,214.16) at ₹1,204.00 (-1.95%) on 1.59x average volume, warranting patience for a clean stabilization near the ₹1,176–₹1,179 (20 EMA and Weekly trendline) confluence.",
-        "trendline_audit": "The upward-sloping Daily resistance (Blue, 14 touches) and downward-sloping Weekly resistance (Purple, 4 touches) form a clean converging structure, though today's high-volume red candle slipping back under the Blue line signals short-term supply.",
+        "verdict_reason": "The stock is currently consolidating right below the significant daily resistance line at 1214.16 after a rejection wick, requiring a deeper pullback to moving average support before a reliable entry.",
+        "trendline_audit": "The blue daily resistance line shows extensive multi-touch validation around 1214, but recent candles display upper-wick rejections and selling pressure near this barrier.",
         "rationale": [
-          "Price is in a constructive medium-term uptrend above both the 20 EMA (₹1,176.29) and 50 SMA (₹1,117.31) with healthy RSI (57.31), but the failed hold above ₹1,214.16 on 1.59x volume warns against chasing.",
-          "The ₹1,176–₹1,179 zone offers high-probability structural support where the 20 EMA converges with the broken Weekly trendline, providing a much cleaner risk-reward entry."
+          "Price is trading near daily resistance of 1214.16 with negative daily momentum (-1.95%), signaling short-term exhaustion.",
+          "RSI stands at 57.31 with volume tapering off relative to the recent breakout attempts, suggesting buyers are hesitant at current levels."
         ],
-        "time_stop_rule": "Exit if price fails to reclaim ₹1,214.16 within 8 trading days of entry, or invalidate immediately on a daily close below ₹1,176.30.",
+        "time_stop_rule": "Cap holding duration at 15 trading days; exit immediately if price closes below the 20 EMA at 1176.29.",
         "execution_styles": {
           "two_tranche": {
-            "win_rate_band": "50%–58%",
-            "primary_failure_mode": "A deeper pullback slicing through the ₹1,176.30 20 EMA confluence on continued above-average selling volume."
+            "win_rate_band": "52%–58%",
+            "primary_failure_mode": "Failure to hold the initial retest zone leading to a slide back toward the 50 SMA."
           },
           "single_shot_dip": {
-            "win_rate_band": "46%–54%",
-            "primary_failure_mode": "Entering too early before selling pressure exhausts, leading to a stop-out if the ₹1,176 support fails."
+            "win_rate_band": "48%–54%",
+            "primary_failure_mode": "Entering too early before a completed flush to the 20 EMA support."
           },
           "pure_breakout": {
-            "win_rate_band": "44%–52%",
-            "primary_failure_mode": "False breakout above the ₹1,261.55 swing high if overhead supply near ₹1,300+ caps momentum."
+            "win_rate_band": "45%–52%",
+            "primary_failure_mode": "Bull trap above 1214 resistance followed by immediate mean reversion."
           }
         }
       }
