@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="NSE Swing" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
 
   <!-- Fonts -->
@@ -54,12 +54,12 @@
   <header class="relative z-20 bg-[#0F172A] border-b border-slate-800/90" style="padding-top: max(0.75rem, env(safe-area-inset-top));">
     <div class="max-w-3xl mx-auto px-3.5 pb-3 space-y-3">
       <div class="flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span class="inline-flex h-2 w-2 rounded-full bg-blue-400 shadow-[0_0_8px_#3B82F6]"></span>
+        <div class="min-w-0 flex items-center gap-2.5">
+          <img src="./icons/icon-192.png" alt="NSE Swing Desk Logo" class="w-8 h-8 rounded-lg border border-slate-700/80 shrink-0 object-cover" />
+          <div class="min-w-0">
             <h1 class="text-sm font-bold tracking-tight text-white truncate">PAPER TRADE DESK</h1>
+            <p id="paper-refreshed" class="text-[11px] text-slate-400 truncate mt-0.5">Loading paper portfolio…</p>
           </div>
-          <p id="paper-refreshed" class="text-[11px] text-slate-400 truncate mt-0.5">Loading paper portfolio…</p>
         </div>
         <span id="provider-pill" class="shrink-0 rounded-xl bg-slate-800 border border-slate-700 px-2.5 py-1 text-[10px] font-mono text-slate-300">
           yfinance 5m

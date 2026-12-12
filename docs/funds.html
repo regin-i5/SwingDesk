@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="NSE Swing" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
 
   <!-- Fonts -->
@@ -52,12 +52,12 @@
 
   <header class="relative z-20 bg-[#0F172A] border-b border-slate-800/90" style="padding-top: max(0.75rem, env(safe-area-inset-top));">
     <div class="max-w-3xl mx-auto px-3.5 pb-3 flex items-center justify-between gap-2">
-      <div>
-        <div class="flex items-center gap-2">
-          <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10B981]"></span>
-          <h1 class="text-sm font-bold tracking-tight text-white">FUNDS &amp; MARGIN</h1>
+      <div class="min-w-0 flex items-center gap-2.5">
+        <img src="./icons/icon-192.png" alt="NSE Swing Desk Logo" class="w-8 h-8 rounded-lg border border-slate-700/80 shrink-0 object-cover" />
+        <div class="min-w-0">
+          <h1 class="text-sm font-bold tracking-tight text-white truncate">FUNDS &amp; MARGIN</h1>
+          <p id="funds-refreshed" class="text-[11px] text-slate-400 mt-0.5 truncate">Loading paper funds…</p>
         </div>
-        <p id="funds-refreshed" class="text-[11px] text-slate-400 mt-0.5">Loading paper funds…</p>
       </div>
       <span id="funds-provider-badge" class="rounded-xl bg-slate-800 border border-slate-700 px-2.5 py-1 text-[10px] font-mono text-slate-300">
         yfinance
