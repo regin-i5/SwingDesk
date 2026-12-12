@@ -2,5 +2,5 @@
   "initial_funds_inr": 40000,
   "max_parallel_trades": 4,
   "data_provider": "yfinance",
-  "reinvest_realized_pnl": true
+  "reinvest_realized_pnl": false
 }

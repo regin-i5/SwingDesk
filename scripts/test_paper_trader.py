@@ -191,6 +191,39 @@ class TestPaperTrader(unittest.TestCase):
             self.assertFalse(paths[4].exists())
             self.assertEqual(port_dry["closed_trades"][0]["exit_reason"], "SELL_TIMESTOP")
 
+    def test_profit_vault_separation_vs_reinvest_toggle(self) -> None:
+        # Target 2 profit ~ +₹680 net on 50 shares * (114.60 - 100.00) - charges (~₹50) = +₹680
+        with tempfile.TemporaryDirectory() as tmp:
+            stocks = [_sample_stock("VAULT", e1=100.0, e2=106.0, sl1=95.0, sl2=101.0, t2=114.60, q1=50, q2=0, setup="RETEST")]
+            df = _make_5m_df([
+                ("2026-12-14 09:35:00", 101.0, 102.0, 99.5, 101.0),
+                ("2026-12-14 11:15:00", 112.0, 115.0, 111.5, 114.6),
+            ])
+            provider = MockMarketDataProvider({"VAULT.NS": df})
+            now = datetime(2026, 12, 14, 11, 35, tzinfo=IST)
+
+            # 1) Reinvest OFF (default): profit stays parked in Vault, available_to_trade stays 40000
+            paths_off = self._setup_workspace(tmp, stocks, initial_funds=40000, max_parallel=4, broker="Zerodha")
+            funds_off = json.loads(paths_off[2].read_text(encoding="utf-8"))
+            funds_off["reinvest_realized_pnl"] = False
+            paths_off[2].write_text(json.dumps(funds_off), encoding="utf-8")
+
+            port_off = pt.run_paper_trader(*paths_off, provider=provider, now_ist=now, dry_run=True)
+            net_win = port_off["profits_summary"]["net_realized_pnl_inr"]
+            self.assertGreater(net_win, 650.0)
+            self.assertEqual(port_off["funds_summary"]["available_to_trade_inr"], 40000.0)
+            self.assertEqual(port_off["profits_summary"]["parked_profits_inr"], net_win)
+            self.assertEqual(port_off["profits_summary"]["reinvested_profits_inr"], 0.0)
+
+            # 2) Reinvest ON: profit compounds into available_to_trade, parked_profits stays 0
+            funds_on = dict(funds_off, reinvest_realized_pnl=True)
+            paths_off[2].write_text(json.dumps(funds_on), encoding="utf-8")
+
+            port_on = pt.run_paper_trader(*paths_off, provider=provider, now_ist=now, dry_run=True)
+            self.assertEqual(port_on["funds_summary"]["available_to_trade_inr"], round(40000.0 + net_win, 2))
+            self.assertEqual(port_on["profits_summary"]["parked_profits_inr"], 0.0)
+            self.assertEqual(port_on["profits_summary"]["reinvested_profits_inr"], net_win)
+
 
 if __name__ == "__main__":
     unittest.main()

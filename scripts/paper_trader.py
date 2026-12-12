@@ -129,6 +129,7 @@ def _init_empty_portfolio() -> dict[str, Any]:
             "next_order_seq": 1,
         },
         "funds_summary": {},
+        "profits_summary": {},
         "scanner_rules": {},
         "monitoring_bucket": [],
         "closed_trades": [],
@@ -169,23 +170,51 @@ def _log_order(
     )
 
 
-def _compute_available_funds(portfolio: dict[str, Any], funds_cfg: dict[str, Any]) -> dict[str, float]:
+def _compute_profits_summary(portfolio: dict[str, Any], funds_cfg: dict[str, Any]) -> dict[str, Any]:
+    reinvest = bool(funds_cfg.get("reinvest_realized_pnl", False))
+    closed = portfolio["closed_trades"]
+    gross_profits = round(sum(float(t["net_pnl_inr"]) for t in closed if float(t.get("net_pnl_inr", 0.0)) > 0), 2)
+    gross_losses = round(abs(sum(float(t["net_pnl_inr"]) for t in closed if float(t.get("net_pnl_inr", 0.0)) < 0)), 2)
+    net_realized = round(gross_profits - gross_losses, 2)
+
+    if reinvest:
+        parked_profits = 0.0
+        reinvested_profits = round(max(0.0, net_realized), 2)
+    else:
+        parked_profits = round(max(0.0, net_realized), 2)
+        reinvested_profits = 0.0
+
+    return {
+        "gross_profits_inr": gross_profits,
+        "gross_losses_inr": gross_losses,
+        "net_realized_pnl_inr": net_realized,
+        "parked_profits_inr": parked_profits,
+        "reinvested_profits_inr": reinvested_profits,
+        "reinvest_realized_pnl": reinvest,
+    }
+
+
+def _compute_available_funds(portfolio: dict[str, Any], funds_cfg: dict[str, Any]) -> dict[str, Any]:
     initial = float(funds_cfg.get("initial_funds_inr", 40000.0))
-    reinvest = bool(funds_cfg.get("reinvest_realized_pnl", True))
-    realized_net = sum(float(t.get("net_pnl_inr", 0.0)) for t in portfolio["closed_trades"])
+    profits = _compute_profits_summary(portfolio, funds_cfg)
+    reinvest = profits["reinvest_realized_pnl"]
+    realized_net = profits["net_realized_pnl_inr"]
+
     open_positions = [
         item for item in portfolio["monitoring_bucket"] if item["status"] in ("OPEN_T1", "OPEN_T1_T2")
     ]
     blocked_margin = sum(float(p.get("blocked_capital_inr", 0.0)) for p in open_positions)
     unrealized_pnl = sum(float(p.get("unrealized_pnl_inr", 0.0)) for p in open_positions)
 
-    effective_total = initial + (realized_net if reinvest else 0.0)
+    # When reinvest is OFF, profits stay isolated in Parked Profits Vault; losses still reduce available margin.
+    effective_total = initial + (realized_net if reinvest else min(0.0, realized_net))
     available = round(effective_total - blocked_margin, 2)
 
     return {
         "initial_funds_inr": round(initial, 2),
         "total_capital_inr": round(effective_total, 2),
         "available_funds_inr": available,
+        "available_to_trade_inr": available,
         "blocked_margin_inr": round(blocked_margin, 2),
         "realized_pnl_net_inr": round(realized_net, 2),
         "unrealized_pnl_inr": round(unrealized_pnl, 2),
@@ -724,7 +753,7 @@ def run_paper_trader(
             "initial_funds_inr": 40000,
             "max_parallel_trades": 4,
             "data_provider": "yfinance",
-            "reinvest_realized_pnl": True,
+            "reinvest_realized_pnl": False,
         },
     )
     broker = normalize_broker(cfg.get("broker", "Zerodha"))
@@ -754,11 +783,13 @@ def run_paper_trader(
     ]
 
     funds_summary = _compute_available_funds(portfolio, funds_cfg)
+    profits_summary = _compute_profits_summary(portfolio, funds_cfg)
     strategy_stats = _compute_strategy_stats(portfolio, funds_summary)
 
     portfolio["meta"]["last_refreshed_ist"] = now.strftime("%d %b %Y, %I:%M %p IST")
     portfolio["meta"]["last_refreshed_iso"] = now.isoformat(timespec="seconds")
     portfolio["funds_summary"] = funds_summary
+    portfolio["profits_summary"] = profits_summary
     portfolio["scanner_rules"] = {
         "capital_inr": float(cfg.get("capital_inr", 10000)),
         "max_net_risk_inr": float(cfg.get("max_net_risk_inr", 500)),

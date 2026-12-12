@@ -1,19 +1,20 @@
 {
   "meta": {
-    "last_refreshed_ist": "13 Dec 2026, 12:16 AM IST",
-    "last_refreshed_iso": "2026-12-13T00:16:20+05:30",
+    "last_refreshed_ist": "13 Dec 2026, 12:28 AM IST",
+    "last_refreshed_iso": "2026-12-13T00:28:19+05:30",
     "next_order_seq": 4
   },
   "funds_summary": {
     "initial_funds_inr": 40000.0,
     "total_capital_inr": 40000.0,
     "available_funds_inr": 40000.0,
+    "available_to_trade_inr": 40000.0,
     "blocked_margin_inr": 0,
     "realized_pnl_net_inr": 0,
     "unrealized_pnl_inr": 0,
     "open_positions_count": 0,
     "max_parallel_trades": 4,
-    "reinvest_realized_pnl": true
+    "reinvest_realized_pnl": false
   },
   "scanner_rules": {
     "capital_inr": 10000.0,
@@ -177,5 +178,13 @@
     "total_charges_paid_inr": 0,
     "executed_orders_count": 0,
     "rejected_orders_count": 0
+  },
+  "profits_summary": {
+    "gross_profits_inr": 0,
+    "gross_losses_inr": 0,
+    "net_realized_pnl_inr": 0,
+    "parked_profits_inr": 0.0,
+    "reinvested_profits_inr": 0.0,
+    "reinvest_realized_pnl": false
   }
 }
