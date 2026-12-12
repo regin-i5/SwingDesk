@@ -1,0 +1,47 @@
+name: Daily NSE Swing Signal Update
+
+on:
+  schedule:
+    # 4:15 PM IST (10:45 UTC), Monday to Friday (after NSE market close & EOD settlement)
+    - cron: '45 10 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-signals:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generate swing trade signals
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python scripts/update_signals.py
+
+      - name: Commit and push updated swing_plan.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet docs/data/swing_plan.json && [ -z "$(git ls-files --others --exclude-standard docs/data/swing_plan.json)" ]; then
+            echo "No changes to docs/data/swing_plan.json; skipping commit."
+            exit 0
+          fi
+          git add docs/data/swing_plan.json
+          git commit -m "chore: update NSE swing signals [skip ci]"
+          git push

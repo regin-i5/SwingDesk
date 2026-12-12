@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NSE Swing Trade Dashboard</title>
+
+  <!-- PWA Metadata -->
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NSE Swing" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            slatebg: '#0F172A',
+            cardbg: '#1E293B',
+            cardelevated: '#263348',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      background-color: #0F172A;
+      color: #F8FAFC;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0F172A] text-slate-100 font-sans antialiased pb-16">
+
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-40 bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-800/90">
+    <div class="max-w-3xl mx-auto px-3.5 pt-3 pb-2.5">
+      <!-- Row 1: Title, Timestamp & Editable Capital/Broker Badge -->
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10B981]"></span>
+            <h1 class="text-sm font-bold tracking-tight text-white truncate">NSE SWING DESK</h1>
+          </div>
+          <p id="last-updated-text" class="text-[11px] text-slate-400 truncate mt-0.5">
+            Loading market snapshot…
+          </p>
+        </div>
+
+        <!-- Editable Capital/Broker Summary Badge -->
+        <button
+          id="open-settings-btn"
+          type="button"
+          class="shrink-0 flex items-center gap-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700/80 active:scale-[0.98] border border-slate-700 px-2.5 py-1.5 text-left transition"
+          title="Edit Capital, Max Risk, or Broker"
+        >
+          <div>
+            <div id="badge-top-line" class="text-[11px] font-mono font-semibold text-emerald-400 tabular-nums leading-tight">
+              ₹10,000 • Zerodha
+            </div>
+            <div id="badge-sub-line" class="text-[10px] font-mono text-slate-400 tabular-nums leading-tight">
+              Risk Cap: ₹500
+            </div>
+          </div>
+          <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Row 2: Stock Switcher Tabs -->
+      <nav id="stock-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" aria-label="Watchlist Tabs">
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app-root" class="max-w-3xl mx-auto px-3.5 pt-4 space-y-4">
+    <div id="loading-state" class="rounded-2xl bg-slate-800/60 border border-slate-700/60 p-6 text-center">
+      <div class="inline-block h-6 w-6 animate-spin rounded-full border-2 border-emerald-400 border-t-transparent mb-2"></div>
+      <p class="text-sm text-slate-300">Loading NSE swing setups…</p>
+    </div>
+  </main>
+
+  <!-- Copy Toast -->
+  <div
+    id="copy-toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200"
+  >
+    <div class="rounded-full bg-emerald-500 text-slate-950 font-mono font-semibold text-xs px-4 py-2 shadow-lg shadow-emerald-950/50 flex items-center gap-1.5">
+      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="copy-toast-text">Copied</span>
+    </div>
+  </div>
+
+  <!-- Editable Capital / Risk / Broker Modal -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/80 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl bg-slate-900 border border-slate-700 p-5 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-base font-bold text-white">Position Sizing &amp; Broker</h2>
+          <p class="text-xs text-slate-400">Live local simulation (recalculates Qty &amp; NSE charges)</p>
+        </div>
+        <button id="close-settings-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="settings-form" class="space-y-4">
+        <div>
+          <label for="input-capital" class="block text-xs font-medium text-slate-300 mb-1">Capital (INR)</label>
+          <input
+            id="input-capital"
+            type="number"
+            min="500"
+            step="500"
+            required
+            class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-blue-500"
+          />
+        </div>
+
+        <div>
+          <label for="input-risk" class="block text-xs font-medium text-slate-300 mb-1">Max Net Risk per Trade (INR, incl. charges)</label>
+          <input
+            id="input-risk"
+            type="number"
+            min="50"
+            step="50"
+            required
+            class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-blue-500"
+          />
+        </div>
+
+        <div>
+          <span class="block text-xs font-medium text-slate-300 mb-1.5">Broker Fee Structure</span>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="cursor-pointer">
+              <input type="radio" name="broker" value="Zerodha" class="peer sr-only" />
+              <div class="rounded-xl border border-slate-700 bg-slate-800/70 p-3 peer-checked:border-emerald-500 peer-checked:bg-emerald-500/10 transition">
+                <div class="text-sm font-semibold text-white">Zerodha</div>
+                <div class="text-[11px] text-slate-400 font-mono mt-0.5">₹0 Brok • ₹15.34 DP</div>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="broker" value="Upstox" class="peer sr-only" />
+              <div class="rounded-xl border border-slate-700 bg-slate-800/70 p-3 peer-checked:border-blue-500 peer-checked:bg-blue-500/10 transition">
+                <div class="text-sm font-semibold text-white">Upstox</div>
+                <div class="text-[11px] text-slate-400 font-mono mt-0.5">₹20/ord • ₹23.60 DP</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 pt-2">
+          <button
+            id="reset-settings-btn"
+            type="button"
+            class="flex-1 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 py-2.5 text-xs font-semibold text-slate-300 transition"
+          >
+            Reset to Config
+          </button>
+          <button
+            type="submit"
+            class="flex-[1.5] rounded-xl bg-emerald-500 hover:bg-emerald-400 py-2.5 text-xs font-bold text-slate-950 transition"
+          >
+            Apply &amp; Recalculate
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'nse_swing_user_overrides_v1';
+      const NSE_TICK = 0.05;
+      const BROKER_FEES = {
+        Zerodha: { brokeragePerOrder: 0.0, dpPerSellDay: 15.34 },
+        Upstox: { brokeragePerOrder: 20.0, dpPerSellDay: 23.60 },
+      };
+
+      const VERDICT_STYLES = {
+        'READY NOW': {
+          pill: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
+          dot: 'bg-emerald-400',
+        },
+        'WAIT FOR PULLBACK': {
+          pill: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
+          dot: 'bg-amber-400',
+        },
+        'WAIT FOR BREAKOUT': {
+          pill: 'bg-blue-500/15 text-blue-300 border-blue-500/40',
+          dot: 'bg-blue-400',
+        },
+        'AVOID': {
+          pill: 'bg-rose-500/15 text-rose-300 border-rose-500/40',
+          dot: 'bg-rose-400',
+        },
+      };
+
+      let rawPayload = null;
+      let activeSymbol = null;
+      let activeStyle = 'two_tranche';
+      let userOverride = loadOverride();
+      let toastTimer = null;
+
+      function loadOverride() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          return saved ? JSON.parse(saved) : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function saveOverride(ovr) {
+        try {
+          if (ovr) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(ovr));
+          } else {
+            localStorage.removeItem(STORAGE_KEY);
+          }
+        } catch {
+          // ignore storage failure
+        }
+      }
+
+      function round2(n) {
+        return Math.round((n + Number.EPSILON) * 100) / 100;
+      }
+
+      function roundTick(price) {
+        return round2(Math.round(price / NSE_TICK) * NSE_TICK);
+      }
+
+      function fmtINR(val, decimals = 2) {
+        const num = Number(val || 0);
+        const abs = Math.abs(num).toLocaleString('en-IN', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals,
+        });
+        return (num < 0 ? '-₹' : '₹') + abs;
+      }
+
+      function fmtSignedINR(val, decimals = 2) {
+        const num = Number(val || 0);
+        const abs = Math.abs(num).toLocaleString('en-IN', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals,
+        });
+        if (num > 0) return '+₹' + abs;
+        if (num < 0) return '-₹' + abs;
+        return '₹' + abs;
+      }
+
+      function fmtVol(v) {
+        if (v >= 1e7) return (v / 1e7).toFixed(2) + ' Cr';
+        if (v >= 1e5) return (v / 1e5).toFixed(2) + ' L';
+        if (v >= 1e3) return (v / 1e3).toFixed(1) + ' K';
+        return String(v);
+      }
+
+      function escapeHTML(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Exact mirror of Python calculate_delivery_charges
+      function calculateDeliveryCharges(buyOrders, sellOrders, broker, sellDays = 1) {
+        const cfg = BROKER_FEES[broker] || BROKER_FEES.Zerodha;
+        const activeBuys = buyOrders.filter(([q, p]) => q > 0 && p > 0);
+        const activeSells = sellOrders.filter(([q, p]) => q > 0 && p > 0);
+        const buyVal = activeBuys.reduce((s, [q, p]) => s + q * p, 0);
+        const sellVal = activeSells.reduce((s, [q, p]) => s + q * p, 0);
+        const turnover = buyVal + sellVal;
+        if (turnover <= 0) {
+          return {
+            buy_value: 0, sell_value: 0, turnover: 0, orders_count: 0,
+            brokerage: 0, stt: 0, stamp_duty: 0, exchange_sebi: 0, gst: 0, dp_charge: 0, total_charges: 0,
+          };
+        }
+        const ordersCount = activeBuys.length + activeSells.length;
+        const brokerage = cfg.brokeragePerOrder * ordersCount;
+        const stt = 0.001 * buyVal + 0.001 * sellVal;
+        const stampDuty = 0.00015 * buyVal;
+        const exchangeSebi = 0.0000297 * turnover + 0.000001 * turnover;
+        const gst = 0.18 * (brokerage + exchangeSebi);
+        const dpCharge = sellVal > 0 ? cfg.dpPerSellDay * Math.max(1, sellDays) : 0;
+        const totalCharges = brokerage + stt + stampDuty + exchangeSebi + gst + dpCharge;
+        return {
+          buy_value: round2(buyVal),
+          sell_value: round2(sellVal),
+          turnover: round2(turnover),
+          orders_count: ordersCount,
+          brokerage: round2(brokerage),
+          stt: round2(stt),
+          stamp_duty: round2(stampDuty),
+          exchange_sebi: round2(exchangeSebi),
+          gst: round2(gst),
+          dp_charge: round2(dpCharge),
+          total_charges: round2(totalCharges),
+        };
+      }
+
+      function evaluateTwoTranche(q1, q2, levels, broker) {
+        const { entry_1: e1, entry_2: e2, sl_1: sl1, sl_2: sl2, target_1: t1, target_2: t2 } = levels;
+        const totalQty = q1 + q2;
+
+        const chA = calculateDeliveryCharges([[q1, e1]], [[q1, sl1]], broker, 1);
+        const grossA = q1 * (sl1 - e1);
+        const netA = grossA - chA.total_charges;
+
+        let chB = chA, grossB = grossA, netB = netA;
+        if (q2 > 0) {
+          chB = calculateDeliveryCharges([[q1, e1], [q2, e2]], [[totalQty, sl2]], broker, 1);
+          grossB = q1 * (sl2 - e1) + q2 * (sl2 - e2);
+          netB = grossB - chB.total_charges;
+        }
+
+        let worstLoss, stoppedCh, stoppedGross, stoppedNet, worstBranch;
+        if (netA <= netB) {
+          worstLoss = round2(Math.max(0, -netA));
+          stoppedCh = chA; stoppedGross = round2(grossA); stoppedNet = round2(netA);
+          worstBranch = 'Tranche 1 -> SL 1';
+        } else {
+          worstLoss = round2(Math.max(0, -netB));
+          stoppedCh = chB; stoppedGross = round2(grossB); stoppedNet = round2(netB);
+          worstBranch = 'Both Tranches -> SL 2';
+        }
+
+        const buysFull = q2 > 0 ? [[q1, e1], [q2, e2]] : [[q1, e1]];
+        const targetCh = calculateDeliveryCharges(buysFull, [[totalQty, t2]], broker, 1);
+        const targetGross = q1 * (t2 - e1) + q2 * (t2 - e2);
+        const targetNet = targetGross - targetCh.total_charges;
+
+        const t1Ch = calculateDeliveryCharges(buysFull, [[totalQty, t1]], broker, 1);
+        const t1Net = (q1 * (t1 - e1) + q2 * (t1 - e2)) - t1Ch.total_charges;
+
+        const capDep = round2(q1 * e1 + q2 * e2);
+        const avgEntry = totalQty > 0 ? round2(capDep / totalQty) : 0;
+        const rr = worstLoss > 0 ? round2(targetNet / worstLoss) : 0;
+
+        return {
+          style: 'two_tranche',
+          label: 'Two-Tranche',
+          qty_1: q1,
+          qty_2: q2,
+          total_qty: totalQty,
+          avg_entry: avgEntry,
+          capital_deployed: capDep,
+          worst_case_net_loss: worstLoss,
+          worst_case_branch: worstBranch,
+          net_profit_at_t1: round2(t1Net),
+          net_profit_at_t2: round2(targetNet),
+          net_rr_ratio: rr,
+          stopped_out: { gross_pnl: stoppedGross, net_pnl: stoppedNet, charges: stoppedCh },
+          target_hit: { gross_pnl: round2(targetGross), net_pnl: round2(targetNet), charges: targetCh },
+        };
+      }
+
+      function evaluateSingleShot(styleKey, label, qty, entryPrice, slPrice, t1, t2, broker) {
+        if (qty <= 0) {
+          const z = calculateDeliveryCharges([], [], broker);
+          return {
+            style: styleKey, label, qty: 0, entry_price: entryPrice, sl_price: slPrice,
+            capital_deployed: 0, worst_case_net_loss: 0, net_profit_at_t1: 0, net_profit_at_t2: 0,
+            net_rr_ratio: 0,
+            stopped_out: { gross_pnl: 0, net_pnl: 0, charges: z },
+            target_hit: { gross_pnl: 0, net_pnl: 0, charges: z },
+          };
+        }
+        const stopCh = calculateDeliveryCharges([[qty, entryPrice]], [[qty, slPrice]], broker, 1);
+        const stopGross = qty * (slPrice - entryPrice);
+        const stopNet = stopGross - stopCh.total_charges;
+        const worstLoss = round2(Math.max(0, -stopNet));
+
+        const t1Ch = calculateDeliveryCharges([[qty, entryPrice]], [[qty, t1]], broker, 1);
+        const t1Net = qty * (t1 - entryPrice) - t1Ch.total_charges;
+
+        const t2Ch = calculateDeliveryCharges([[qty, entryPrice]], [[qty, t2]], broker, 1);
+        const t2Gross = qty * (t2 - entryPrice);
+        const t2Net = t2Gross - t2Ch.total_charges;
+
+        return {
+          style: styleKey,
+          label,
+          qty,
+          entry_price: entryPrice,
+          sl_price: slPrice,
+          capital_deployed: round2(qty * entryPrice),
+          worst_case_net_loss: worstLoss,
+          net_profit_at_t1: round2(t1Net),
+          net_profit_at_t2: round2(t2Net),
+          net_rr_ratio: worstLoss > 0 ? round2(t2Net / worstLoss) : 0,
+          stopped_out: { gross_pnl: round2(stopGross), net_pnl: round2(stopNet), charges: stopCh },
+          target_hit: { gross_pnl: round2(t2Gross), net_pnl: round2(t2Net), charges: t2Ch },
+        };
+      }
+
+      function buildSizingNote(qty, entryPrice, cap, risk, worstLoss) {
+        if (qty === 0) {
+          if (entryPrice > cap) return `1 share (${fmtINR(entryPrice)}) exceeds ${fmtINR(cap, 0)} capital.`;
+          return `1 share risk + charges exceeds ${fmtINR(risk, 0)} max risk cap.`;
+        }
+        return `Risk ${fmtINR(worstLoss)} / ${fmtINR(risk, 0)} cap`;
+      }
+
+      function computeClientSizing(levels, capitalInr, maxRiskInr, broker) {
+        const { entry_1: e1, entry_2: e2, sl_1: sl1, sl_2: sl2, target_1: t1, target_2: t2 } = levels;
+
+        const maxQ1 = e1 > 0 ? Math.floor(capitalInr / e1) : 0;
+        let bestPair = [0, 0];
+        let bestEval = null;
+        let bestScore = [-1, -1, -1, -1e9];
+
+        for (let q1 = 1; q1 <= maxQ1; q1++) {
+          const rem = capitalInr - q1 * e1;
+          const maxQ2 = e2 > 0 ? Math.floor(rem / e2) : 0;
+          for (let q2 = 0; q2 <= maxQ2; q2++) {
+            const ev = evaluateTwoTranche(q1, q2, levels, broker);
+            if (ev.capital_deployed <= capitalInr && ev.worst_case_net_loss <= maxRiskInr) {
+              const hasBoth = q2 >= 1 ? 1 : 0;
+              const tot = q1 + q2;
+              const isBalanced = hasBoth && Math.min(q1, q2) >= Math.max(1, Math.floor(0.35 * tot)) ? 1 : 0;
+              const bal = -Math.abs(q1 - q2);
+              const sc = [isBalanced, hasBoth, tot, bal];
+              if (
+                sc[0] > bestScore[0] ||
+                (sc[0] === bestScore[0] && sc[1] > bestScore[1]) ||
+                (sc[0] === bestScore[0] && sc[1] === bestScore[1] && sc[2] > bestScore[2]) ||
+                (sc[0] === bestScore[0] && sc[1] === bestScore[1] && sc[2] === bestScore[2] && sc[3] > bestScore[3])
+              ) {
+                bestScore = sc;
+                bestPair = [q1, q2];
+                bestEval = ev;
+              }
+            }
+          }
+        }
+
+        if (!bestEval) {
+          const z = calculateDeliveryCharges([], [], broker);
+          bestEval = {
+            style: 'two_tranche', label: 'Two-Tranche', qty_1: 0, qty_2: 0, total_qty: 0,
+            avg_entry: 0, capital_deployed: 0, worst_case_net_loss: 0,
+            worst_case_branch: 'Capital/Risk budget too small for 1 share',
+            net_profit_at_t1: 0, net_profit_at_t2: 0, net_rr_ratio: 0,
+            stopped_out: { gross_pnl: 0, net_pnl: 0, charges: z },
+            target_hit: { gross_pnl: 0, net_pnl: 0, charges: z },
+          };
+        }
+        bestEval.sizing_note = buildSizingNote(bestPair[0] + bestPair[1], e1, capitalInr, maxRiskInr, bestEval.worst_case_net_loss);
+
+        let dipQty = 0;
+        const maxDip = e1 > 0 ? Math.floor(capitalInr / e1) : 0;
+        for (let q = 1; q <= maxDip; q++) {
+          const ev = evaluateSingleShot('single_shot_dip', 'Single-Shot Dip', q, e1, sl1, t1, t2, broker);
+          if (ev.capital_deployed <= capitalInr && ev.worst_case_net_loss <= maxRiskInr) dipQty = q;
+          else break;
+        }
+        const dipEval = evaluateSingleShot('single_shot_dip', 'Single-Shot Dip', dipQty, e1, sl1, t1, t2, broker);
+        dipEval.sizing_note = buildSizingNote(dipQty, e1, capitalInr, maxRiskInr, dipEval.worst_case_net_loss);
+
+        let boQty = 0;
+        const maxBo = e2 > 0 ? Math.floor(capitalInr / e2) : 0;
+        for (let q = 1; q <= maxBo; q++) {
+          const ev = evaluateSingleShot('pure_breakout', 'Pure Breakout', q, e2, sl2, t1, t2, broker);
+          if (ev.capital_deployed <= capitalInr && ev.worst_case_net_loss <= maxRiskInr) boQty = q;
+          else break;
+        }
+        const boEval = evaluateSingleShot('pure_breakout', 'Pure Breakout', boQty, e2, sl2, t1, t2, broker);
+        boEval.sizing_note = buildSizingNote(boQty, e2, capitalInr, maxRiskInr, boEval.worst_case_net_loss);
+
+        return { two_tranche: bestEval, single_shot_dip: dipEval, pure_breakout: boEval };
+      }
+
+      function getActiveParams() {
+        const meta = rawPayload.meta;
+        if (userOverride) {
+          return {
+            capital: Number(userOverride.capital_inr),
+            maxRisk: Number(userOverride.max_net_risk_inr),
+            broker: userOverride.broker,
+            isCustom: true,
+          };
+        }
+        return {
+          capital: Number(meta.capital_inr),
+          maxRisk: Number(meta.max_net_risk_inr),
+          broker: meta.broker,
+          isCustom: false,
+        };
+      }
+
+      function getEffectiveStockData(stock) {
+        const params = getActiveParams();
+        if (!params.isCustom) {
+          return { sizing: stock.sizing, gtt: stock.gtt_orders, params };
+        }
+        const sizing = computeClientSizing(stock.levels, params.capital, params.maxRisk, params.broker);
+        const tt = sizing.two_tranche;
+        const gtt = {
+          ...stock.gtt_orders,
+          entry_1: { ...stock.gtt_orders.entry_1, qty: tt.qty_1 },
+          sl_1: { ...stock.gtt_orders.sl_1, qty: tt.qty_1 },
+          entry_2: { ...stock.gtt_orders.entry_2, qty: tt.qty_2 },
+          final_oco_sell: { ...stock.gtt_orders.final_oco_sell, qty: tt.total_qty },
+        };
+        return { sizing, gtt, params };
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('copy-toast');
+        document.getElementById('copy-toast-text').textContent = msg;
+        el.classList.remove('opacity-0', 'translate-y-2');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-2');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 1600);
+      }
+
+      async function copyPrice(value) {
+        const text = Number(value).toFixed(2);
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        showToast(`Copied ₹${text}`);
+      }
+
+      function renderHeader() {
+        const meta = rawPayload.meta;
+        const params = getActiveParams();
+        document.getElementById('last-updated-text').textContent =
+          `Updated ${meta.generated_at_ist}`;
+        document.getElementById('badge-top-line').textContent =
+          `${fmtINR(params.capital, 0)} • ${params.broker}${params.isCustom ? ' *' : ''}`;
+        document.getElementById('badge-sub-line').textContent =
+          `Risk Cap: ${fmtINR(params.maxRisk, 0)}`;
+
+        const tabsEl = document.getElementById('stock-tabs');
+        tabsEl.innerHTML = rawPayload.stocks
+          .map((s) => {
+            const selected = s.symbol === activeSymbol;
+            const verdict = s.ai_analysis?.readiness_verdict || 'AVOID';
+            const dotCls = (VERDICT_STYLES[verdict] || VERDICT_STYLES.AVOID).dot;
+            const chg = s.indicators.day_change_pct;
+            const chgColor = chg >= 0 ? 'text-emerald-400' : 'text-rose-400';
+            return `
+              <button
+                type="button"
+                data-symbol="${s.symbol}"
+                class="stock-tab shrink-0 flex items-center gap-2 rounded-xl px-3 py-2 border text-left transition ${
+                  selected
+                    ? 'bg-slate-800 border-blue-500/70 shadow-sm shadow-blue-950/50'
+                    : 'bg-slate-900/70 border-slate-800 hover:border-slate-700'
+                }"
+              >
+                <span class="h-2 w-2 rounded-full ${dotCls}"></span>
+                <div>
+                  <div class="text-xs font-bold tracking-tight ${selected ? 'text-white' : 'text-slate-300'}">${s.symbol}</div>
+                  <div class="text-[10px] font-mono tabular-nums text-slate-400">
+                    ${fmtINR(s.indicators.last_close)} <span class="${chgColor}">${chg >= 0 ? '+' : ''}${chg.toFixed(1)}%</span>
+                  </div>
+                </div>
+              </button>
+            `;
+          })
+          .join('');
+
+        tabsEl.querySelectorAll('.stock-tab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeSymbol = btn.dataset.symbol;
+            renderHeader();
+            renderActiveStock();
+          });
+        });
+      }
+
+      function buildPriceLadderHTML(stock, sizing) {
+        const ind = stock.indicators;
+        const lvl = stock.levels;
+        const close = ind.last_close;
+        const tt = sizing.two_tranche;
+
+        const rungs = [
+          {
+            key: 't2',
+            label: 'Target 2',
+            sub: 'Final OCO Exit',
+            price: lvl.target_2,
+            color: '#10B981',
+            textCls: 'text-emerald-400',
+            bgCls: 'bg-emerald-500/10 border-emerald-500/30',
+            badge: tt.total_qty > 0 ? `SELL ${tt.total_qty}` : '0 Qty',
+          },
+          {
+            key: 't1',
+            label: 'Target 1',
+            sub: 'Swing Milestone',
+            price: lvl.target_1,
+            color: '#34D399',
+            textCls: 'text-emerald-300',
+            bgCls: 'bg-emerald-500/5 border-slate-700/80',
+            badge: 'T1 Ref',
+          },
+          {
+            key: 'e2',
+            label: 'Entry 2',
+            sub: 'Breakout Trigger',
+            price: lvl.entry_2,
+            color: '#3B82F6',
+            textCls: 'text-blue-400',
+            bgCls: 'bg-blue-500/10 border-blue-500/30',
+            badge: `Qty 2: ${tt.qty_2}`,
+          },
+          {
+            key: 'e1',
+            label: 'Entry 1',
+            sub: 'Dip / Support',
+            price: lvl.entry_1,
+            color: '#F59E0B',
+            textCls: 'text-amber-400',
+            bgCls: 'bg-amber-500/10 border-amber-500/30',
+            badge: `Qty 1: ${tt.qty_1}`,
+          },
+          {
+            key: 'sl2',
+            label: 'SL 2',
+            sub: 'Trailing (Post-E2)',
+            price: lvl.sl_2,
+            color: '#FB923C',
+            textCls: 'text-orange-400',
+            bgCls: 'bg-orange-500/10 border-orange-500/30',
+            badge: 'Trail SL',
+          },
+          {
+            key: 'sl1',
+            label: 'SL 1',
+            sub: 'Initial Hard Stop',
+            price: lvl.sl_1,
+            color: '#F43F5E',
+            textCls: 'text-rose-400',
+            bgCls: 'bg-rose-500/10 border-rose-500/30',
+            badge: 'Max Stop',
+          },
+        ];
+
+        // Insert Last Close marker in sorted descending price position
+        const cmpNode = {
+          key: 'cmp',
+          label: 'Last Close',
+          sub: ind.candle_date,
+          price: close,
+          color: '#F8FAFC',
+          textCls: 'text-white',
+          bgCls: 'bg-slate-700/80 border-slate-400/60 shadow-sm',
+          badge: 'CMP',
+          isCmp: true,
+        };
+
+        const allNodes = [...rungs, cmpNode].sort((a, b) => {
+          if (b.price !== a.price) return b.price - a.price;
+          return a.isCmp ? -1 : 1;
+        });
+
+        const rowHeight = 52;
+        const svgHeight = allNodes.length * rowHeight;
+
+        const svgLines = `
+          <svg width="28" height="${svgHeight}" viewBox="0 0 28 ${svgHeight}" class="shrink-0" aria-hidden="true">
+            <defs>
+              <linearGradient id="ladderGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#10B981" />
+                <stop offset="45%" stop-color="#3B82F6" />
+                <stop offset="70%" stop-color="#F59E0B" />
+                <stop offset="100%" stop-color="#F43F5E" />
+              </linearGradient>
+            </defs>
+            <line x1="14" y1="${rowHeight / 2}" x2="14" y2="${svgHeight - rowHeight / 2}" stroke="url(#ladderGrad)" stroke-width="3" stroke-linecap="round" opacity="0.65" />
+            ${allNodes
+              .map((n, idx) => {
+                const cy = idx * rowHeight + rowHeight / 2;
+                const r = n.isCmp ? 6.5 : 5;
+                return `
+                  <line x1="14" y1="${cy}" x2="28" y2="${cy}" stroke="${n.color}" stroke-width="1.5" opacity="0.7" />
+                  <circle cx="14" cy="${cy}" r="${r}" fill="${n.isCmp ? '#0F172A' : n.color}" stroke="${n.color}" stroke-width="${n.isCmp ? 2.5 : 2}" />
+                `;
+              })
+              .join('')}
+          </svg>
+        `;
+
+        const rowsHtml = allNodes
+          .map((n) => {
+            const pct = ((n.price - close) / close) * 100;
+            const pctText = n.isCmp ? 'Spot' : `${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%`;
+            return `
+              <div style="height: ${rowHeight}px" class="flex items-center">
+                <div class="w-full flex items-center justify-between gap-2 rounded-xl border px-3 py-1.5 ${n.bgCls}">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-xs font-bold ${n.textCls}">${n.label}</span>
+                      <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900/80 text-slate-300 border border-slate-700/70">${n.badge}</span>
+                    </div>
+                    <div class="text-[10px] text-slate-400 truncate">${n.sub}</div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="text-sm font-mono font-bold tabular-nums ${n.isCmp ? 'text-white' : n.textCls}">${fmtINR(n.price)}</div>
+                    <div class="text-[10px] font-mono tabular-nums text-slate-400">${pctText}</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        const sr = lvl.sr_lines || {};
+        return `
+          <section class="rounded-2xl bg-[#1E293B] border border-slate-700/80 p-4">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-sm font-bold text-white">Price Ladder</h2>
+                <p class="text-[11px] text-slate-400">Target 2 down to Initial SL 1 (Two-Tranche Qtys)</p>
+              </div>
+              ${sr.has_manual_overrides ? '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">Manual S/R</span>' : ''}
+            </div>
+
+            <div class="flex items-stretch">
+              ${svgLines}
+              <div class="flex-1 min-w-0">
+                ${rowsHtml}
+              </div>
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-slate-700/70 grid grid-cols-3 gap-2 text-[10px] font-mono">
+              <div class="rounded-lg bg-slate-900/60 px-2 py-1.5">
+                <div class="text-slate-400">D-Sup / Res</div>
+                <div class="text-slate-200 tabular-nums">${fmtINR(sr.daily_support, 0)} / ${fmtINR(sr.daily_resistance, 0)}</div>
+              </div>
+              <div class="rounded-lg bg-slate-900/60 px-2 py-1.5">
+                <div class="text-slate-400">W-Sup / Res</div>
+                <div class="text-slate-200 tabular-nums">${fmtINR(sr.weekly_support, 0)} / ${fmtINR(sr.weekly_resistance, 0)}</div>
+              </div>
+              <div class="rounded-lg bg-slate-900/60 px-2 py-1.5">
+                <div class="text-slate-400">M-Sup / Res</div>
+                <div class="text-slate-200 tabular-nums">${fmtINR(sr.monthly_support, 0)} / ${fmtINR(sr.monthly_resistance, 0)}</div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function copyBtnHTML(price, label = 'Copy') {
+        return `
+          <button
+            type="button"
+            data-copy-price="${Number(price).toFixed(2)}"
+            class="copy-price-btn inline-flex items-center gap-1 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-600/80 px-2 py-1 text-[11px] font-medium text-slate-200 transition"
+          >
+            <svg class="w-3 h-3 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>${label}</span>
+          </button>
+        `;
+      }
+
+      function buildGttCardsHTML(gtt) {
+        const simpleCards = [
+          {
+            data: gtt.entry_1,
+            accent: 'border-amber-500/30',
+            badgeCls: 'bg-amber-500/15 text-amber-300',
+            sideCls: 'text-emerald-400',
+            hint: 'Buy Limit > Trigger',
+          },
+          {
+            data: gtt.sl_1,
+            accent: 'border-rose-500/30',
+            badgeCls: 'bg-rose-500/15 text-rose-300',
+            sideCls: 'text-rose-400',
+            hint: 'Sell Limit < Trigger',
+          },
+          {
+            data: gtt.entry_2,
+            accent: 'border-blue-500/30',
+            badgeCls: 'bg-blue-500/15 text-blue-300',
+            sideCls: 'text-emerald-400',
+            hint: 'Buy Limit > Trigger',
+          },
+        ];
+
+        const oco = gtt.final_oco_sell;
+        return `
+          <section class="rounded-2xl bg-[#1E293B] border border-slate-700/80 p-4">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-sm font-bold text-white">GTT Quick-Punch Cards</h2>
+                <p class="text-[11px] text-slate-400">One-tap copy exact NSE tick-aligned Trigger &amp; Limit prices</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${simpleCards
+                .map(
+                  (c) => `
+                  <div class="rounded-xl bg-slate-900/75 border ${c.accent} p-3 flex flex-col justify-between gap-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <div>
+                        <div class="text-xs font-bold text-white">${c.data.title}</div>
+                        <div class="text-[10px] font-mono ${c.sideCls}">${c.data.side} • ${c.hint}</div>
+                      </div>
+                      <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-lg ${c.badgeCls}">
+                        Qty ${c.data.qty}
+                      </span>
+                    </div>
+                    <div class="space-y-1.5">
+                      <div class="flex items-center justify-between rounded-lg bg-slate-800/70 px-2.5 py-1.5">
+                        <span class="text-[11px] text-slate-400">Trigger</span>
+                        <div class="flex items-center gap-2">
+                          <span class="text-xs font-mono font-bold text-white tabular-nums">${fmtINR(c.data.trigger)}</span>
+                          ${copyBtnHTML(c.data.trigger, 'Copy Price')}
+                        </div>
+                      </div>
+                      <div class="flex items-center justify-between rounded-lg bg-slate-800/70 px-2.5 py-1.5">
+                        <span class="text-[11px] text-slate-400">Limit</span>
+                        <div class="flex items-center gap-2">
+                          <span class="text-xs font-mono font-bold text-white tabular-nums">${fmtINR(c.data.limit)}</span>
+                          ${copyBtnHTML(c.data.limit, 'Copy Price')}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                `
+                )
+                .join('')}
+
+              <!-- Card 4: Final OCO Sell -->
+              <div class="rounded-xl bg-slate-900/75 border border-emerald-500/35 p-3 flex flex-col justify-between gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-bold text-white">${oco.title}</div>
+                    <div class="text-[10px] font-mono text-emerald-400">${oco.side} • T1 Ref ${fmtINR(oco.target_1_reference)}</div>
+                  </div>
+                  <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-300">
+                    Qty ${oco.qty}
+                  </span>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between rounded-lg bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1.5">
+                    <span class="text-[11px] text-emerald-300">Target Trig</span>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-mono font-bold text-white tabular-nums">${fmtINR(oco.target_trigger)}</span>
+                      ${copyBtnHTML(oco.target_trigger, 'Copy Price')}
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between rounded-lg bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1.5">
+                    <span class="text-[11px] text-emerald-300">Target Lim</span>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-mono font-bold text-white tabular-nums">${fmtINR(oco.target_limit)}</span>
+                      ${copyBtnHTML(oco.target_limit, 'Copy Price')}
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between rounded-lg bg-rose-500/10 border border-rose-500/20 px-2.5 py-1.5">
+                    <span class="text-[11px] text-rose-300">SL 2 Trig</span>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-mono font-bold text-white tabular-nums">${fmtINR(oco.sl_trigger)}</span>
+                      ${copyBtnHTML(oco.sl_trigger, 'Copy Price')}
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between rounded-lg bg-rose-500/10 border border-rose-500/20 px-2.5 py-1.5">
+                    <span class="text-[11px] text-rose-300">SL 2 Lim</span>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-mono font-bold text-white tabular-nums">${fmtINR(oco.sl_limit)}</span>
+                      ${copyBtnHTML(oco.sl_limit, 'Copy Price')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function buildExecutionAndChargesHTML(stock, sizing, params) {
+        const stylesMeta = [
+          { key: 'two_tranche', title: 'Two-Tranche' },
+          { key: 'single_shot_dip', title: 'Single-Shot Dip' },
+          { key: 'pure_breakout', title: 'Pure Breakout' },
+        ];
+        const st = sizing[activeStyle];
+        const aiOutlook = stock.ai_analysis?.execution_style_outlook?.[activeStyle] || {
+          win_rate_band: 'N/A',
+          primary_failure_mode: 'N/A',
+        };
+        const qtyDisplay =
+          activeStyle === 'two_tranche'
+            ? `${st.qty_1} + ${st.qty_2} (${st.total_qty})`
+            : `${st.qty}`;
+        const stopCh = st.stopped_out.charges;
+        const tgtCh = st.target_hit.charges;
+
+        const chargeRows = [
+          ['Brokerage', stopCh.brokerage, tgtCh.brokerage],
+          ['STT (0.1% B+S)', stopCh.stt, tgtCh.stt],
+          ['Stamp Duty (0.015% B)', stopCh.stamp_duty, tgtCh.stamp_duty],
+          ['NSE + SEBI', stopCh.exchange_sebi, tgtCh.exchange_sebi],
+          ['GST (18%)', stopCh.gst, tgtCh.gst],
+          ['DP Charge', stopCh.dp_charge, tgtCh.dp_charge],
+        ];
+
+        return `
+          <section class="rounded-2xl bg-[#1E293B] border border-slate-700/80 p-4 space-y-4">
+            <div>
+              <h2 class="text-sm font-bold text-white">Execution Style &amp; Charges</h2>
+              <p class="text-[11px] text-slate-400">
+                Strictly capped: Capital ≤ ${fmtINR(params.capital, 0)} &amp; Net Loss ≤ ${fmtINR(params.maxRisk, 0)} (${params.broker})
+              </p>
+            </div>
+
+            <!-- Style Tabs -->
+            <div class="grid grid-cols-3 gap-1.5 rounded-xl bg-slate-900/90 p-1 border border-slate-800">
+              ${stylesMeta
+                .map((m) => {
+                  const isSel = m.key === activeStyle;
+                  return `
+                    <button
+                      type="button"
+                      data-style="${m.key}"
+                      class="style-tab rounded-lg py-2 px-1.5 text-[11px] font-semibold transition ${
+                        isSel
+                          ? 'bg-blue-500 text-white shadow'
+                          : 'text-slate-400 hover:text-slate-200'
+                      }"
+                    >
+                      ${m.title}
+                    </button>
+                  `;
+                })
+                .join('')}
+            </div>
+
+            <!-- Sizing Metrics Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5">
+                <div class="text-[10px] text-slate-400">Position Qty</div>
+                <div class="text-sm font-mono font-bold text-white tabular-nums mt-0.5">${qtyDisplay}</div>
+                <div class="text-[10px] text-slate-400 font-mono truncate">${st.sizing_note || ''}</div>
+              </div>
+              <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5">
+                <div class="text-[10px] text-slate-400">Capital Used</div>
+                <div class="text-sm font-mono font-bold text-white tabular-nums mt-0.5">${fmtINR(st.capital_deployed)}</div>
+                <div class="text-[10px] text-slate-400 font-mono">
+                  ${st.avg_entry ? `Avg ${fmtINR(st.avg_entry)}` : `Entry ${fmtINR(st.entry_price || 0)}`}
+                </div>
+              </div>
+              <div class="rounded-xl bg-slate-900/70 border border-rose-500/25 p-2.5">
+                <div class="text-[10px] text-slate-400">Worst Net Loss</div>
+                <div class="text-sm font-mono font-bold text-rose-400 tabular-nums mt-0.5">${fmtINR(st.worst_case_net_loss)}</div>
+                <div class="text-[10px] text-slate-400 font-mono truncate">${st.worst_case_branch || 'Incl. all charges'}</div>
+              </div>
+              <div class="rounded-xl bg-slate-900/70 border border-emerald-500/25 p-2.5">
+                <div class="text-[10px] text-slate-400">T2 Net Profit</div>
+                <div class="text-sm font-mono font-bold text-emerald-400 tabular-nums mt-0.5">${fmtSignedINR(st.net_profit_at_t2)}</div>
+                <div class="text-[10px] text-emerald-300/80 font-mono">Net R:R ${st.net_rr_ratio}x</div>
+              </div>
+            </div>
+
+            <!-- AI Style Outlook -->
+            <div class="rounded-xl bg-slate-900/60 border border-slate-800 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="space-y-0.5">
+                <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Primary Failure Mode</div>
+                <p class="text-xs text-slate-300 leading-relaxed">${escapeHTML(aiOutlook.primary_failure_mode)}</p>
+              </div>
+              <div class="shrink-0 rounded-lg bg-blue-500/10 border border-blue-500/30 px-3 py-1.5 text-center">
+                <div class="text-[10px] text-blue-300">Est. Win Rate</div>
+                <div class="text-xs font-mono font-bold text-white">${escapeHTML(aiOutlook.win_rate_band)}</div>
+              </div>
+            </div>
+
+            <!-- Transaction Charges Breakdown: Stopped-Out vs Target-Hit -->
+            <div class="rounded-xl bg-slate-900/80 border border-slate-800 overflow-hidden">
+              <div class="px-3.5 py-2.5 border-b border-slate-800 flex items-center justify-between">
+                <span class="text-xs font-bold text-white">Transaction Charges (${params.broker})</span>
+                <span class="text-[10px] font-mono text-slate-400">Stopped-Out vs Target-Hit (T2)</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs">
+                  <thead>
+                    <tr class="text-[10px] uppercase tracking-wider text-slate-400 border-b border-slate-800/80">
+                      <th class="text-left font-medium py-2 px-3.5">Component</th>
+                      <th class="text-right font-medium py-2 px-3">Stopped-Out</th>
+                      <th class="text-right font-medium py-2 px-3.5">Target-Hit</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800/60 font-mono tabular-nums">
+                    ${chargeRows
+                      .map(
+                        ([label, sVal, tVal]) => `
+                        <tr>
+                          <td class="py-1.5 px-3.5 font-sans text-slate-300">${label}</td>
+                          <td class="py-1.5 px-3 text-right text-slate-300">${fmtINR(sVal)}</td>
+                          <td class="py-1.5 px-3.5 text-right text-slate-300">${fmtINR(tVal)}</td>
+                        </tr>
+                      `
+                      )
+                      .join('')}
+                    <tr class="bg-slate-800/40 font-semibold">
+                      <td class="py-2 px-3.5 font-sans text-amber-300">Total Charges</td>
+                      <td class="py-2 px-3 text-right text-amber-300">${fmtINR(stopCh.total_charges)}</td>
+                      <td class="py-2 px-3.5 text-right text-amber-300">${fmtINR(tgtCh.total_charges)}</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1.5 px-3.5 font-sans text-slate-400">Gross P&amp;L</td>
+                      <td class="py-1.5 px-3 text-right ${st.stopped_out.gross_pnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtSignedINR(st.stopped_out.gross_pnl)}</td>
+                      <td class="py-1.5 px-3.5 text-right ${st.target_hit.gross_pnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtSignedINR(st.target_hit.gross_pnl)}</td>
+                    </tr>
+                    <tr class="bg-slate-950/60 font-bold">
+                      <td class="py-2 px-3.5 font-sans text-white">Net P&amp;L</td>
+                      <td class="py-2 px-3 text-right ${st.stopped_out.net_pnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtSignedINR(st.stopped_out.net_pnl)}</td>
+                      <td class="py-2 px-3.5 text-right ${st.target_hit.net_pnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtSignedINR(st.target_hit.net_pnl)}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderActiveStock() {
+        const stock = rawPayload.stocks.find((s) => s.symbol === activeSymbol) || rawPayload.stocks[0];
+        if (!stock) return;
+        const { sizing, gtt, params } = getEffectiveStockData(stock);
+        const ind = stock.indicators;
+        const ai = stock.ai_analysis || {};
+        const verdict = ai.readiness_verdict || 'AVOID';
+        const vStyle = VERDICT_STYLES[verdict] || VERDICT_STYLES.AVOID;
+        const chgPositive = ind.day_change >= 0;
+
+        const range52wSpan = Math.max(0.01, ind.high_52w - ind.low_52w);
+        const rangePct = Math.min(100, Math.max(0, ((ind.last_close - ind.low_52w) / range52wSpan) * 100));
+
+        const rsiColor =
+          ind.rsi_14 >= 70 ? 'text-amber-400' : ind.rsi_14 <= 35 ? 'text-rose-400' : 'text-emerald-400';
+        const volColor = ind.volume_vs_20d_avg >= 1.2 ? 'text-emerald-400' : 'text-slate-200';
+
+        const root = document.getElementById('app-root');
+        root.innerHTML = `
+          <!-- Section 1: Verdict Pill, Key Indicators Strip & AI Rationale -->
+          <section class="rounded-2xl bg-[#1E293B] border border-slate-700/80 p-4 space-y-3.5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 class="text-lg font-bold text-white tracking-tight">${stock.symbol}</h2>
+                  <span class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-bold tracking-wide ${vStyle.pill}">
+                    <span class="h-1.5 w-1.5 rounded-full ${vStyle.dot}"></span>
+                    ${verdict}
+                  </span>
+                </div>
+                <p class="text-xs text-slate-400 truncate mt-0.5">${escapeHTML(stock.name)} • ${escapeHTML(ind.candle_date)}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-xl font-mono font-bold text-white tabular-nums">${fmtINR(ind.last_close)}</div>
+                <div class="text-xs font-mono font-semibold tabular-nums ${chgPositive ? 'text-emerald-400' : 'text-rose-400'}">
+                  ${fmtSignedINR(ind.day_change)} (${chgPositive ? '+' : ''}${ind.day_change_pct.toFixed(2)}%)
+                </div>
+              </div>
+            </div>
+
+            <!-- Key Indicators Strip (Close, RSI, ATR, Vol vs 20D Avg) -->
+            <div class="grid grid-cols-4 gap-2">
+              <div class="rounded-xl bg-slate-900/75 border border-slate-800 px-2.5 py-2">
+                <div class="text-[10px] text-slate-400">Close</div>
+                <div class="text-xs font-mono font-bold text-white tabular-nums mt-0.5">${fmtINR(ind.last_close)}</div>
+              </div>
+              <div class="rounded-xl bg-slate-900/75 border border-slate-800 px-2.5 py-2">
+                <div class="text-[10px] text-slate-400">RSI (14)</div>
+                <div class="text-xs font-mono font-bold ${rsiColor} tabular-nums mt-0.5">${ind.rsi_14.toFixed(1)}</div>
+              </div>
+              <div class="rounded-xl bg-slate-900/75 border border-slate-800 px-2.5 py-2">
+                <div class="text-[10px] text-slate-400">ATR (14)</div>
+                <div class="text-xs font-mono font-bold text-blue-300 tabular-nums mt-0.5">${fmtINR(ind.atr_14)}</div>
+                <div class="text-[9px] font-mono text-slate-400">${ind.atr_pct.toFixed(1)}%</div>
+              </div>
+              <div class="rounded-xl bg-slate-900/75 border border-slate-800 px-2.5 py-2">
+                <div class="text-[10px] text-slate-400">Vol / 20D</div>
+                <div class="text-xs font-mono font-bold ${volColor} tabular-nums mt-0.5">${ind.volume_vs_20d_avg.toFixed(2)}x</div>
+                <div class="text-[9px] font-mono text-slate-400">${fmtVol(ind.today_volume)}</div>
+              </div>
+            </div>
+
+            <!-- Moving Averages & 52W Range -->
+            <div class="space-y-2 pt-0.5">
+              <div class="grid grid-cols-3 gap-2 text-[11px] font-mono">
+                <div class="rounded-lg bg-slate-900/50 px-2.5 py-1.5 flex items-center justify-between">
+                  <span class="text-slate-400">20E</span>
+                  <span class="${ind.last_close >= ind.ema_20 ? 'text-emerald-300' : 'text-amber-300'} tabular-nums">${fmtINR(ind.ema_20)}</span>
+                </div>
+                <div class="rounded-lg bg-slate-900/50 px-2.5 py-1.5 flex items-center justify-between">
+                  <span class="text-slate-400">50S</span>
+                  <span class="${ind.last_close >= ind.sma_50 ? 'text-emerald-300' : 'text-rose-300'} tabular-nums">${fmtINR(ind.sma_50)}</span>
+                </div>
+                <div class="rounded-lg bg-slate-900/50 px-2.5 py-1.5 flex items-center justify-between">
+                  <span class="text-slate-400">200S</span>
+                  <span class="${ind.sma_200 && ind.last_close >= ind.sma_200 ? 'text-emerald-300' : 'text-slate-300'} tabular-nums">${ind.sma_200 ? fmtINR(ind.sma_200) : 'N/A'}</span>
+                </div>
+              </div>
+
+              <div class="rounded-lg bg-slate-900/50 px-3 py-2">
+                <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1">
+                  <span>52W Low ${fmtINR(ind.low_52w)}</span>
+                  <span class="text-slate-300">${rangePct.toFixed(0)}% of 52W range</span>
+                  <span>52W High ${fmtINR(ind.high_52w)}</span>
+                </div>
+                <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden relative">
+                  <div class="h-full rounded-full bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-400" style="width: ${rangePct.toFixed(1)}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI Technical Rationale & Time-Stop -->
+            <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-blue-400">${escapeHTML(rawPayload.meta?.model || 'AI')} Rationale</span>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-200 leading-relaxed">
+                ${(ai.technical_rationale || [])
+                  .map(
+                    (b) => `
+                    <li class="flex items-start gap-2">
+                      <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-blue-400 shrink-0"></span>
+                      <span>${escapeHTML(b)}</span>
+                    </li>
+                  `
+                  )
+                  .join('')}
+              </ul>
+              <div class="pt-2 border-t border-slate-800 text-[11px] text-amber-300/90 leading-relaxed">
+                <span class="font-semibold text-amber-300">Time-Stop &amp; Rejection:</span>
+                ${escapeHTML(ai.time_stop_and_rejection_rule || '')}
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 2: Visual Vertical Price Ladder -->
+          ${buildPriceLadderHTML(stock, sizing)}
+
+          <!-- Section 3: GTT Quick-Punch Cards -->
+          ${buildGttCardsHTML(gtt)}
+
+          <!-- Section 4: Execution Style Comparison & Charges Breakdown -->
+          ${buildExecutionAndChargesHTML(stock, sizing, params)}
+        `;
+
+        // Bind Copy Price buttons
+        root.querySelectorAll('.copy-price-btn').forEach((btn) => {
+          btn.addEventListener('click', () => copyPrice(btn.dataset.copyPrice));
+        });
+
+        // Bind Execution Style tabs
+        root.querySelectorAll('.style-tab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeStyle = btn.dataset.style;
+            renderActiveStock();
+          });
+        });
+      }
+
+      // Settings Modal Handlers
+      const modal = document.getElementById('settings-modal');
+      document.getElementById('open-settings-btn').addEventListener('click', () => {
+        if (!rawPayload) return;
+        const p = getActiveParams();
+        document.getElementById('input-capital').value = p.capital;
+        document.getElementById('input-risk').value = p.maxRisk;
+        document.querySelectorAll('input[name="broker"]').forEach((r) => {
+          r.checked = r.value === p.broker;
+        });
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.getElementById('close-settings-btn').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      document.getElementById('settings-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const cap = Number(document.getElementById('input-capital').value);
+        const risk = Number(document.getElementById('input-risk').value);
+        const broker = document.querySelector('input[name="broker"]:checked')?.value || 'Zerodha';
+        if (cap > 0 && risk > 0) {
+          userOverride = { capital_inr: cap, max_net_risk_inr: risk, broker };
+          saveOverride(userOverride);
+          closeModal();
+          renderHeader();
+          renderActiveStock();
+          showToast('Updated sizing & charges');
+        }
+      });
+
+      document.getElementById('reset-settings-btn').addEventListener('click', () => {
+        userOverride = null;
+        saveOverride(null);
+        closeModal();
+        renderHeader();
+        renderActiveStock();
+        showToast('Reset to config.json');
+      });
+
+      async function init() {
+        try {
+          const resp = await fetch(`./data/swing_plan.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          rawPayload = await resp.json();
+          if (!rawPayload.stocks || !rawPayload.stocks.length) {
+            throw new Error('swing_plan.json contains no stocks.');
+          }
+          activeSymbol = rawPayload.stocks[0].symbol;
+          renderHeader();
+          renderActiveStock();
+        } catch (err) {
+          document.getElementById('last-updated-text').textContent = 'Data unavailable';
+          document.getElementById('app-root').innerHTML = `
+            <div class="rounded-2xl bg-slate-800/80 border border-rose-500/40 p-5 space-y-2">
+              <div class="text-sm font-bold text-rose-400">Could not load swing_plan.json</div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Make sure you have run <code class="font-mono text-amber-300">python scripts/update_signals.py</code>
+                and are serving <code class="font-mono text-amber-300">docs/</code> over HTTP (e.g. GitHub Pages or
+                <code class="font-mono text-amber-300">python3 -m http.server -d docs 8000</code>).
+              </p>
+              <p class="text-[11px] font-mono text-slate-400">Detail: ${String(err.message || err)}</p>
+            </div>
+          `;
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

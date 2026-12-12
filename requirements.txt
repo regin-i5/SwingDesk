@@ -1,0 +1,5 @@
+yfinance>=0.2.50
+pandas>=2.2.0
+numpy>=1.26.0
+google-genai>=3.8.0
+pydantic>=2.7.0
