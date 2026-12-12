@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at_ist": "12 Dec 2026, 09:53 PM IST",
-    "generated_at_iso": "2026-12-12T21:53:51+05:30",
+    "generated_at_ist": "12 Dec 2026, 10:17 PM IST",
+    "generated_at_iso": "2026-12-12T22:17:11+05:30",
     "model": "gemini-4-hydrogen",
     "capital_inr": 10000.0,
     "max_net_risk_inr": 500.0,
@@ -249,22 +249,22 @@
       "ai_analysis": {
         "readiness_verdict": "WAIT FOR PULLBACK",
         "technical_rationale": [
-          "Price at 169.25 holds above 20 EMA (165.63) and 50/200 SMAs, with constructive RSI at 54.62.",
-          "Low volume (0.56x 20d avg) leaves price extended above 165.65 Entry 1 and below 174.50 resistance."
+          "Price (169.25) holds bullish alignment above EMA 20 (165.63), SMA 50 (161.67), and SMA 200 (145.86) with constructive RSI (54.62).",
+          "Bounce occurred on weak volume (0.56x 20d avg), leaving price extended above Entry 1 (165.65) and below Entry 2 resistance (174.55)."
         ],
-        "time_stop_and_rejection_rule": "Exit if price fails to reclaim 174.55 within 10 trading days, or closes below 165.63 EMA-20 on above-average volume.",
+        "time_stop_and_rejection_rule": "Exit if price fails to reclaim 174.55 within 10–12 trading days, or invalidate on a high-volume (>1.2x avg) close below 164.15 daily support.",
         "execution_style_outlook": {
           "two_tranche": {
             "win_rate_band": "50%–58%",
-            "primary_failure_mode": "Sharp market-wide selloff slices through 165.65 Entry 1 and triggers 158.90 SL-1 before bounce."
+            "primary_failure_mode": "A shallow pullback misses Entry 1 (165.65) before breaking out, or a low-volume fade stalls below 174.50 resistance."
           },
           "single_shot_dip": {
-            "win_rate_band": "45%–52%",
-            "primary_failure_mode": "Catching a falling knife if 165.65 EMA-20 support fails on heavy distribution volume."
+            "win_rate_band": "46%–54%",
+            "primary_failure_mode": "Catching a falling knife if 165.63 EMA 20 support breaks on heavy volume, triggering full-size stop-out at 158.90."
           },
           "pure_breakout": {
             "win_rate_band": "42%–50%",
-            "primary_failure_mode": "False breakout above 174.55 52-week high due to weak follow-through volume, reversing back into range."
+            "primary_failure_mode": "False breakout above 174.55 52-week high due to tepid volume, trapping longs into a sharp reversal toward 165.65."
           }
         }
       }
@@ -494,22 +494,22 @@
       "ai_analysis": {
         "readiness_verdict": "WAIT FOR PULLBACK",
         "technical_rationale": [
-          "Price at 8301.00 is extended above Entry 1 and the 20 EMA (8039.70) within a strong uptrend above 50/200 SMAs.",
-          "RSI at 66.49 shows constructive momentum, but 0.51x volume lacks conviction to clear the 8400.00 daily resistance."
+          "Price (8301.0) is extended above EMA 20 (8039.7) in a strong uptrend above 50/200 SMAs, with RSI at 66.49.",
+          "Trading just below 52-week/daily resistance (8400.0) on muted 0.51x 20-day volume, lacking breakout confirmation."
         ],
-        "time_stop_and_rejection_rule": "Exit if price fails to hold 8039.70 for 5–7 trading days or rejects 8400.05 on heavy volume.",
+        "time_stop_and_rejection_rule": "Exit if price fails to reclaim 8400.05 within 8–10 trading days or closes below SL 1 (7829.45) on >1.2x volume.",
         "execution_style_outlook": {
           "two_tranche": {
             "win_rate_band": "50%–58%",
-            "primary_failure_mode": "Deep pullback slices through 8039.70 and triggers SL1 (7829.45) before rebounding."
+            "primary_failure_mode": "Deep pullback slices through Entry 1 (8039.7) and SL 1 (7829.45) before any breakout attempt."
           },
           "single_shot_dip": {
-            "win_rate_band": "46%–54%",
-            "primary_failure_mode": "Limit order at 8039.70 is missed if price breaks out directly above 8400.05."
+            "win_rate_band": "48%–55%",
+            "primary_failure_mode": "Price continues grinding higher without pulling back to Entry 1 (8039.7), leaving the order unfilled."
           },
           "pure_breakout": {
-            "win_rate_band": "42%–50%",
-            "primary_failure_mode": "Low-volume false breakout above 8400.05 reverses sharply back into the 8300 range."
+            "win_rate_band": "44%–52%",
+            "primary_failure_mode": "False breakout above 8400.05 on weak volume (<1.0x) reverses sharply back below SL 2 (8057.7)."
           }
         }
       }
@@ -739,22 +739,22 @@
       "ai_analysis": {
         "readiness_verdict": "WAIT FOR PULLBACK",
         "technical_rationale": [
-          "Price (4480.0) trades above EMA 20 (4417.6), SMA 50 (4267.79), and SMA 200 (3893.66) with constructive RSI (54.73).",
-          "After a 3.7% surge on 1.15x volume, price sits extended above Entry 1 (4417.6) and below daily resistance (4635.4)."
+          "Price (4480.0) holds above rising 20 EMA (4417.6), 50 SMA (4267.79), and 200 SMA (3893.66) with constructive RSI (54.73).",
+          "After a 3.7% gain on 1.15x volume, price is extended above Entry 1 (4417.6) while still below daily resistance (4635.4)."
         ],
-        "time_stop_and_rejection_rule": "Exit if price fails to reclaim 4635.45 within 10–12 trading days, or on a high-volume (>1.5x) close below daily support (4386.7).",
+        "time_stop_and_rejection_rule": "Exit if price fails to reclaim momentum within 8-10 trading days, closes below SL 1 (4275.6), or rejects 4635.4 on heavy volume.",
         "execution_style_outlook": {
           "two_tranche": {
-            "win_rate_band": "52%–60%",
-            "primary_failure_mode": "A sharp macro-driven gap down through 4417.6 and 4275.6 before the second tranche can trigger."
+            "win_rate_band": "50%–58%",
+            "primary_failure_mode": "A sharp reversal from 4635.4 resistance triggers SL 1 (4275.6) before the second tranche activates."
           },
           "single_shot_dip": {
-            "win_rate_band": "48%–56%",
-            "primary_failure_mode": "Price continues rallying above 4635.45 without pulling back to 4417.6, leaving the order unfilled."
+            "win_rate_band": "46%–54%",
+            "primary_failure_mode": "Price continues higher without pulling back to Entry 1 (4417.6), leaving the dip order unfilled."
           },
           "pure_breakout": {
-            "win_rate_band": "45%–52%",
-            "primary_failure_mode": "A false breakout above 4635.45 on weak volume that quickly reverses into the 4697.15–4758.9 supply zone."
+            "win_rate_band": "42%–50%",
+            "primary_failure_mode": "A false breakout above 4635.45 on weak volume reverses sharply, hitting SL 2 (4419.55)."
           }
         }
       }
@@ -984,22 +984,22 @@
       "ai_analysis": {
         "readiness_verdict": "AVOID",
         "technical_rationale": [
-          "Price (10450.0) sits just above clustered EMA 20 (10421.1), SMA 50 (10416.82), and SMA 200 (10388.41) with neutral RSI (49.63).",
-          "Zero affordable shares across all execution styles under the 500.0 INR risk cap invalidates tradeability despite 1.18x volume."
+          "Price at 10450.0 sits marginally above clustered 20/50/200 SMAs with neutral RSI 49.63 and 1.18x volume.",
+          "Zero affordable shares under the 500 INR risk cap makes this setup unviable for execution despite intact support at 10356.25."
         ],
-        "time_stop_and_rejection_rule": "Exit within 5 trading days if price fails to hold above 10356.25; invalidate on a high-volume close below 10057.95.",
+        "time_stop_and_rejection_rule": "Exit after 5 trading days without momentum follow-through or on a daily close below 10287.10 weekly support on elevated volume.",
         "execution_style_outlook": {
           "two_tranche": {
-            "win_rate_band": "45%–52%",
-            "primary_failure_mode": "Position sizing yields zero shares under the 500 INR risk cap due to high per-share stop distance."
+            "win_rate_band": "42%–48%",
+            "primary_failure_mode": "Position sizing constraints yield zero shares, preventing any structured scaling into the 10356.25 support zone."
           },
           "single_shot_dip": {
-            "win_rate_band": "42%–50%",
-            "primary_failure_mode": "A sharp breakdown below daily support at 10356.25 triggers stop-loss before momentum recovers."
+            "win_rate_band": "40%–46%",
+            "primary_failure_mode": "High nominal share price relative to the 500 INR risk cap forces zero allocation on a 10356.25 pullback."
           },
           "pure_breakout": {
-            "win_rate_band": "48%–55%",
-            "primary_failure_mode": "False breakout above 10950.05 resistance on weak volume traps capital in a range-bound consolidation."
+            "win_rate_band": "38%–44%",
+            "primary_failure_mode": "Breakout above 10950.05 cannot be executed under current risk parameters, leaving the trader sidelined."
           }
         }
       }
