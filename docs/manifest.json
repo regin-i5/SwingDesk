@@ -2,7 +2,7 @@
   "name": "NSE Swing Trade Dashboard",
   "short_name": "NSE Swing",
   "description": "Zero-cost automated NSE swing trading setups, risk-capped position sizing, and GTT quick-punch levels.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

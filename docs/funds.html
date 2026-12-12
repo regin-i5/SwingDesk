@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Funds &amp; Margin — NSE Swing Desk</title>
+
+  <!-- PWA Metadata -->
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="NSE Swing" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      background-color: #0F172A;
+      color: #F8FAFC;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, a, input, label {
+      touch-action: manipulation;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0F172A] text-slate-100 font-sans antialiased pb-24">
+
+  <header class="relative z-20 bg-[#0F172A] border-b border-slate-800/90" style="padding-top: max(0.75rem, env(safe-area-inset-top));">
+    <div class="max-w-3xl mx-auto px-3.5 pb-3 flex items-center justify-between gap-2">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10B981]"></span>
+          <h1 class="text-sm font-bold tracking-tight text-white">FUNDS &amp; MARGIN</h1>
+        </div>
+        <p id="funds-refreshed" class="text-[11px] text-slate-400 mt-0.5">Loading paper funds…</p>
+      </div>
+      <span id="funds-provider-badge" class="rounded-xl bg-slate-800 border border-slate-700 px-2.5 py-1 text-[10px] font-mono text-slate-300">
+        yfinance
+      </span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-3.5 pt-4 space-y-4">
+    <!-- Margin Breakdown Card -->
+    <section class="rounded-2xl bg-[#1E293B] border border-slate-700/80 p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-bold text-white">Paper Margin Breakdown</h2>
+          <p class="text-[11px] text-slate-400">Live allocation from docs/data/paper_portfolio.json</p>
+        </div>
+        <span id="slots-badge" class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-300 border border-blue-500/35">
+          0 / 4 Slots
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-3">
+          <div class="text-[10px] text-slate-400">Total Capital</div>
+          <div id="m-total" class="text-base font-mono font-bold text-white tabular-nums mt-0.5">₹40,000</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/75 border border-emerald-500/30 p-3">
+          <div class="text-[10px] text-slate-400">Available to Trade</div>
+          <div id="m-avail" class="text-base font-mono font-bold text-emerald-400 tabular-nums mt-0.5">₹40,000</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-3">
+          <div class="text-[10px] text-slate-400">Blocked Margin</div>
+          <div id="m-blocked" class="text-base font-mono font-bold text-amber-300 tabular-nums mt-0.5">₹0</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-3">
+          <div class="text-[10px] text-slate-400">Net Realized P&amp;L</div>
+          <div id="m-realized" class="text-base font-mono font-bold text-slate-200 tabular-nums mt-0.5">₹0.00</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-3">
+          <div class="text-[10px] text-slate-400">Unrealized P&amp;L</div>
+          <div id="m-unrealized" class="text-base font-mono font-bold text-slate-200 tabular-nums mt-0.5">₹0.00</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-3">
+          <div class="text-[10px] text-slate-400">Reinvest Profits</div>
+          <div id="m-reinvest" class="text-base font-mono font-bold text-blue-300 tabular-nums mt-0.5">Enabled</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inherited Scanner Rules (Read-Only) -->
+    <section class="rounded-2xl bg-[#1E293B] border border-slate-700/80 p-4 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-bold text-white">Inherited Scanner Rules</h2>
+          <p class="text-[11px] text-slate-400">Read-only from config.json (Single Source of Truth)</p>
+        </div>
+        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">Read-Only</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
+        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5">
+          <div class="text-[10px] text-slate-400 font-sans">Per-Stock Capital</div>
+          <div id="r-cap" class="font-bold text-white mt-0.5">₹10,000</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5">
+          <div class="text-[10px] text-slate-400 font-sans">Max Net Risk</div>
+          <div id="r-risk" class="font-bold text-rose-300 mt-0.5">₹500</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5">
+          <div class="text-[10px] text-slate-400 font-sans">Broker</div>
+          <div id="r-broker" class="font-bold text-emerald-300 mt-0.5">Zerodha</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5">
+          <div class="text-[10px] text-slate-400 font-sans">Data Feed</div>
+          <div id="r-feed" class="font-bold text-blue-300 mt-0.5">yfinance</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editable Funds Configuration Form -->
+    <section class="rounded-2xl bg-[#1E293B] border border-slate-700/80 p-4 space-y-4">
+      <div>
+        <h2 class="text-sm font-bold text-white">Configure Paper Funds</h2>
+        <p class="text-[11px] text-slate-400">Save directly to GitHub via PAT (optional) or edit on GitHub Web</p>
+      </div>
+
+      <form id="funds-form" class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="f-initial" class="block text-xs font-medium text-slate-300 mb-1">Initial Funds (INR)</label>
+            <input
+              id="f-initial"
+              type="number"
+              inputmode="numeric"
+              min="5000"
+              step="1000"
+              required
+              class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-base font-mono text-white focus:outline-none focus:border-blue-500"
+            />
+          </div>
+          <div>
+            <label for="f-slots" class="block text-xs font-medium text-slate-300 mb-1">Max Parallel Trades</label>
+            <input
+              id="f-slots"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              max="20"
+              step="1"
+              required
+              class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-base font-mono text-white focus:outline-none focus:border-blue-500"
+            />
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2.5 rounded-xl bg-slate-900/70 border border-slate-800 px-3.5 py-2.5 cursor-pointer">
+          <input id="f-reinvest" type="checkbox" class="h-4 w-4 accent-emerald-500" checked />
+          <span class="text-xs text-slate-200">Reinvest net realized P&amp;L into available margin</span>
+        </label>
+
+        <!-- Collapsible GitHub Sync Setup -->
+        <details class="rounded-xl bg-slate-900/70 border border-slate-800 p-3">
+          <summary class="text-xs font-semibold text-blue-300 cursor-pointer select-none">
+            GitHub Sync Setup (Stored only in this browser's localStorage)
+          </summary>
+          <div class="mt-3 space-y-2.5">
+            <div>
+              <label for="gh-repo" class="block text-[11px] text-slate-400 mb-1">Repository (owner/repo)</label>
+              <input
+                id="gh-repo"
+                type="text"
+                placeholder="regin-i5/SwingDesk"
+                class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-base font-mono text-white focus:outline-none focus:border-blue-500"
+              />
+            </div>
+            <div>
+              <label for="gh-branch" class="block text-[11px] text-slate-400 mb-1">Branch</label>
+              <input
+                id="gh-branch"
+                type="text"
+                placeholder="main"
+                class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-base font-mono text-white focus:outline-none focus:border-blue-500"
+              />
+            </div>
+            <div>
+              <label for="gh-pat" class="block text-[11px] text-slate-400 mb-1">Fine-Grained GitHub PAT (Contents: Read &amp; Write)</label>
+              <input
+                id="gh-pat"
+                type="password"
+                autocomplete="off"
+                placeholder="github_pat_..."
+                class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-base font-mono text-white focus:outline-none focus:border-blue-500"
+              />
+            </div>
+            <button id="save-gh-sync-btn" type="button" class="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3 py-1.5 text-[11px] font-semibold text-slate-200">
+              Save GitHub Sync Settings Locally
+            </button>
+          </div>
+        </details>
+
+        <div id="funds-status-msg" class="hidden rounded-xl px-3 py-2 text-xs font-mono"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <button
+            id="update-funds-btn"
+            type="submit"
+            class="rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] py-3 px-4 text-xs font-bold text-slate-950 transition"
+          >
+            Update Funds (via GitHub API)
+          </button>
+          <a
+            id="edit-on-github-link"
+            href="https://github.com/regin-i5/SwingDesk/edit/main/data/paper_funds.json"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 py-3 px-4 text-xs font-semibold text-slate-200 transition text-center"
+          >
+            Edit paper_funds.json on GitHub ↗
+          </a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Sticky Mobile Bottom Navigation Bar -->
+  <nav
+    aria-label="Primary App Navigation"
+    class="fixed bottom-0 inset-x-0 z-40 bg-[#0F172A] border-t border-slate-800/90"
+    style="padding-bottom: env(safe-area-inset-bottom);"
+  >
+    <div class="max-w-3xl mx-auto grid grid-cols-3 h-16">
+      <a href="./index.html" class="flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 font-medium transition">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+        </svg>
+        <span class="text-[11px]">Scanner</span>
+      </a>
+      <a href="./paper.html" class="flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 font-medium transition">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <span class="text-[11px]">Paper Trade</span>
+      </a>
+      <a href="./funds.html" class="flex flex-col items-center justify-center gap-1 text-emerald-400 font-semibold transition">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3" />
+        </svg>
+        <span class="text-[11px]">Funds</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (() => {
+      const GH_STORAGE_KEY = 'nse_swing_gh_sync_v1';
+      let currentFunds = {
+        initial_funds_inr: 40000,
+        max_parallel_trades: 4,
+        data_provider: 'yfinance',
+        reinvest_realized_pnl: true,
+      };
+
+      function fmtINR(val, decimals = 0) {
+        const n = Number(val || 0);
+        const abs = Math.abs(n).toLocaleString('en-IN', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals,
+        });
+        return (n < 0 ? '-₹' : '₹') + abs;
+      }
+
+      function fmtSignedINR(val, decimals = 2) {
+        const n = Number(val || 0);
+        const abs = Math.abs(n).toLocaleString('en-IN', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals,
+        });
+        if (n > 0) return '+₹' + abs;
+        if (n < 0) return '-₹' + abs;
+        return '₹' + abs;
+      }
+
+      function loadGhSync() {
+        try {
+          const raw = localStorage.getItem(GH_STORAGE_KEY);
+          return raw ? JSON.parse(raw) : { repo: 'regin-i5/SwingDesk', branch: 'main', pat: '' };
+        } catch {
+          return { repo: 'regin-i5/SwingDesk', branch: 'main', pat: '' };
+        }
+      }
+
+      function saveGhSync(cfg) {
+        try {
+          localStorage.setItem(GH_STORAGE_KEY, JSON.stringify(cfg));
+        } catch {
+          // ignore
+        }
+      }
+
+      function updateEditLink(repo, branch) {
+        const cleanRepo = (repo || 'regin-i5/SwingDesk').trim();
+        const cleanBranch = (branch || 'main').trim();
+        document.getElementById('edit-on-github-link').href =
+          `https://github.com/${cleanRepo}/edit/${cleanBranch}/data/paper_funds.json`;
+      }
+
+      function showStatus(msg, isError = false) {
+        const el = document.getElementById('funds-status-msg');
+        el.textContent = msg;
+        el.className = isError
+          ? 'rounded-xl px-3 py-2 text-xs font-mono bg-rose-500/15 border border-rose-500/40 text-rose-300'
+          : 'rounded-xl px-3 py-2 text-xs font-mono bg-emerald-500/15 border border-emerald-500/40 text-emerald-300';
+      }
+
+      async function commitFileToGitHub(repo, branch, pat, filePath, contentJson) {
+        const apiUrl = `https://api.github.com/repos/${repo}/contents/${filePath}`;
+        const headers = {
+          Authorization: `Bearer ${pat}`,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+        };
+        let sha = null;
+        const getResp = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+        if (getResp.ok) {
+          const meta = await getResp.json();
+          sha = meta.sha;
+        }
+        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(contentJson, null, 2) + '\n')));
+        const body = {
+          message: `chore: update ${filePath} from mobile Funds UI`,
+          content: encoded,
+          branch,
+        };
+        if (sha) body.sha = sha;
+
+        const putResp = await fetch(apiUrl, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify(body),
+        });
+        if (!putResp.ok) {
+          const errTxt = await putResp.text();
+          throw new Error(`GitHub API ${putResp.status}: ${errTxt.slice(0, 140)}`);
+        }
+      }
+
+      document.getElementById('save-gh-sync-btn').addEventListener('click', () => {
+        const repo = document.getElementById('gh-repo').value.trim() || 'regin-i5/SwingDesk';
+        const branch = document.getElementById('gh-branch').value.trim() || 'main';
+        const pat = document.getElementById('gh-pat').value.trim();
+        saveGhSync({ repo, branch, pat });
+        updateEditLink(repo, branch);
+        showStatus('Saved GitHub sync settings in browser localStorage.');
+      });
+
+      document.getElementById('funds-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const initialFunds = Number(document.getElementById('f-initial').value);
+        const maxParallel = Number(document.getElementById('f-slots').value);
+        const reinvest = document.getElementById('f-reinvest').checked;
+
+        if (!(initialFunds > 0) || !(maxParallel >= 1)) {
+          showStatus('Please enter valid positive numbers.', true);
+          return;
+        }
+
+        const updatedFunds = {
+          initial_funds_inr: initialFunds,
+          max_parallel_trades: maxParallel,
+          data_provider: currentFunds.data_provider || 'yfinance',
+          reinvest_realized_pnl: reinvest,
+        };
+
+        const repo = document.getElementById('gh-repo').value.trim() || 'regin-i5/SwingDesk';
+        const branch = document.getElementById('gh-branch').value.trim() || 'main';
+        const pat = document.getElementById('gh-pat').value.trim();
+
+        if (!pat) {
+          showStatus('Add your GitHub PAT in GitHub Sync Setup above, or use "Edit paper_funds.json on GitHub".', true);
+          return;
+        }
+
+        const btn = document.getElementById('update-funds-btn');
+        btn.disabled = true;
+        btn.textContent = 'Saving to GitHub…';
+        try {
+          saveGhSync({ repo, branch, pat });
+          await commitFileToGitHub(repo, branch, pat, 'data/paper_funds.json', updatedFunds);
+          await commitFileToGitHub(repo, branch, pat, 'docs/data/paper_funds.json', updatedFunds);
+          currentFunds = updatedFunds;
+          showStatus('Updated data/paper_funds.json on GitHub! Next hourly run will apply new funds.');
+        } catch (err) {
+          showStatus(String(err.message || err), true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Update Funds (via GitHub API)';
+        }
+      });
+
+      async function init() {
+        const gh = loadGhSync();
+        document.getElementById('gh-repo').value = gh.repo || 'regin-i5/SwingDesk';
+        document.getElementById('gh-branch').value = gh.branch || 'main';
+        document.getElementById('gh-pat').value = gh.pat || '';
+        updateEditLink(gh.repo, gh.branch);
+
+        try {
+          const [portResp, fundsResp] = await Promise.all([
+            fetch(`./data/paper_portfolio.json?t=${Date.now()}`, { cache: 'no-store' }),
+            fetch(`./data/paper_funds.json?t=${Date.now()}`, { cache: 'no-store' }),
+          ]);
+
+          if (fundsResp.ok) {
+            currentFunds = await fundsResp.json();
+          }
+          document.getElementById('f-initial').value = currentFunds.initial_funds_inr ?? 40000;
+          document.getElementById('f-slots').value = currentFunds.max_parallel_trades ?? 4;
+          document.getElementById('f-reinvest').checked = currentFunds.reinvest_realized_pnl !== false;
+          document.getElementById('funds-provider-badge').textContent = currentFunds.data_provider || 'yfinance';
+
+          if (portResp.ok) {
+            const port = await portResp.json();
+            const fs = port.funds_summary || {};
+            const rules = port.scanner_rules || {};
+
+            document.getElementById('funds-refreshed').textContent =
+              `Refreshed ${port.meta?.last_refreshed_ist || '—'}`;
+            document.getElementById('slots-badge').textContent =
+              `${fs.open_positions_count ?? 0} / ${fs.max_parallel_trades ?? currentFunds.max_parallel_trades} Slots`;
+            document.getElementById('m-total').textContent = fmtINR(fs.total_capital_inr ?? currentFunds.initial_funds_inr);
+            document.getElementById('m-avail').textContent = fmtINR(fs.available_funds_inr ?? currentFunds.initial_funds_inr);
+            document.getElementById('m-blocked').textContent = fmtINR(fs.blocked_margin_inr ?? 0);
+
+            const real = Number(fs.realized_pnl_net_inr || 0);
+            const unrl = Number(fs.unrealized_pnl_inr || 0);
+            const realEl = document.getElementById('m-realized');
+            const unrlEl = document.getElementById('m-unrealized');
+            realEl.textContent = fmtSignedINR(real);
+            realEl.className = `text-base font-mono font-bold tabular-nums mt-0.5 ${real > 0 ? 'text-emerald-400' : real < 0 ? 'text-rose-400' : 'text-slate-200'}`;
+            unrlEl.textContent = fmtSignedINR(unrl);
+            unrlEl.className = `text-base font-mono font-bold tabular-nums mt-0.5 ${unrl > 0 ? 'text-emerald-400' : unrl < 0 ? 'text-rose-400' : 'text-slate-200'}`;
+
+            document.getElementById('m-reinvest').textContent =
+              currentFunds.reinvest_realized_pnl !== false ? 'Enabled' : 'Disabled';
+
+            document.getElementById('r-cap').textContent = fmtINR(rules.capital_inr ?? 10000);
+            document.getElementById('r-risk').textContent = fmtINR(rules.max_net_risk_inr ?? 500);
+            document.getElementById('r-broker').textContent = rules.broker || 'Zerodha';
+            document.getElementById('r-feed').textContent = rules.data_provider || currentFunds.data_provider || 'yfinance';
+          }
+        } catch {
+          document.getElementById('funds-refreshed').textContent = 'Using default paper_funds.json';
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
