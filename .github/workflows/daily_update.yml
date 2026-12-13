@@ -6,6 +6,10 @@ on:
     - cron: '45 10 * * 1-5'
   workflow_dispatch:
 
+concurrency:
+  group: swingdesk-main-branch
+  cancel-in-progress: false
+    
 permissions:
   contents: write
 
@@ -37,11 +41,12 @@ jobs:
       - name: Commit and push updated swing_plan.json, history, and charts
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A docs/data/ docs/charts/
-          if git diff --cached --quiet; then
-            echo "No changes to docs/data/ or docs/charts/; skipping commit."
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/data/ docs/charts/
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
             exit 0
           fi
-          git commit -m "chore: update Nifty 100 trendline signals & charts [skip ci]"
-          git push
+          git commit -m "chore: update Nifty 100 trendline signals & charts"
+          git pull --rebase --autostash origin main
+          git push origin main
