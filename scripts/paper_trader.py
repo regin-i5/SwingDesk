@@ -23,8 +23,10 @@ import pandas as pd
 
 try:
     from scripts.market_data_provider import MarketDataError, MarketDataProvider, get_market_data_provider
+    from scripts.trade_logger import DEFAULT_EXECUTION_LOGS_PATH, DEFAULT_LOGS_DIR, TradeRunLogger
 except ImportError:
     from market_data_provider import MarketDataError, MarketDataProvider, get_market_data_provider
+    from trade_logger import DEFAULT_EXECUTION_LOGS_PATH, DEFAULT_LOGS_DIR, TradeRunLogger
 
 IST = ZoneInfo("Asia/Kolkata")
 NSE_TICK_SIZE = 0.05
@@ -727,6 +729,272 @@ def _compute_strategy_stats(portfolio: dict[str, Any], funds_summary: dict[str, 
     }
 
 
+def _inspect_candle_window(
+    item: dict[str, Any],
+    df_5m: pd.DataFrame,
+    now_ist: datetime,
+) -> dict[str, Any]:
+    """Extract window statistics and pre-9:30 / gap-through signals without altering replay logic."""
+    if df_5m.empty:
+        return {
+            "count": 0,
+            "range_ist": None,
+            "first_candle_ist": None,
+            "last_candle_ist": None,
+            "window_low": None,
+            "window_high": None,
+            "closest_low_ts": None,
+            "pre930_hit": None,
+            "gap_through_hit": None,
+        }
+
+    cutoff_complete = pd.Timestamp(now_ist - timedelta(minutes=5))
+    df_completed = df_5m[df_5m.index <= cutoff_complete]
+    if df_completed.empty:
+        return {
+            "count": 0,
+            "range_ist": None,
+            "first_candle_ist": None,
+            "last_candle_ist": None,
+            "window_low": None,
+            "window_high": None,
+            "closest_low_ts": None,
+            "pre930_hit": None,
+            "gap_through_hit": None,
+        }
+
+    last_checked_ts = pd.Timestamp(item["last_checked_ist"])
+    if last_checked_ts.tzinfo is None:
+        last_checked_ts = last_checked_ts.tz_localize(IST)
+    else:
+        last_checked_ts = last_checked_ts.tz_convert(IST)
+
+    new_candles = df_completed[df_completed.index > last_checked_ts]
+    inspect_df = new_candles if not new_candles.empty else df_completed.tail(1)
+
+    first_ts = inspect_df.index[0]
+    last_ts = inspect_df.index[-1]
+    min_idx = inspect_df["Low"].idxmin()
+    window_low = round(float(inspect_df["Low"].min()), 2)
+    window_high = round(float(inspect_df["High"].max()), 2)
+
+    pre930_hit: tuple[pd.Timestamp, float] | None = None
+    gap_through_hit: tuple[pd.Timestamp, float] | None = None
+
+    if item["status"] == "WAITING_FOR_ENTRY":
+        is_bo_setup = item.get("primary_setup") == "BREAKOUT" or item["qty_1"] == 0
+        # Check pre-9:30 candles in new_candles (or on current session day)
+        today_pre930 = df_completed[
+            (df_completed.index > pd.Timestamp(f"{item['signal_date']} 15:30:00", tz=IST))
+            & (df_completed.index.date == last_ts.date())
+        ]
+        pre_source = new_candles if not new_candles.empty else today_pre930
+        for ts, row in pre_source.iterrows():
+            if ts.time() < dt_time(9, 30):
+                if item["qty_1"] > 0 and float(row["Low"]) <= item["entry_1"]:
+                    pre930_hit = (ts, round(float(row["Low"]), 2))
+                    break
+                if is_bo_setup and float(row["Close"]) >= item["entry_2"]:
+                    pre930_hit = (ts, round(float(row["Close"]), 2))
+                    break
+            else:
+                c_open = float(row["Open"])
+                c_low = float(row["Low"])
+                if item["qty_1"] > 0 and c_open > item["entry_2"] * 1.015 and c_low > item["entry_1"]:
+                    gap_through_hit = (ts, round(c_open, 2))
+                elif item["qty_1"] == 0 and c_open > item["entry_2"] * 1.03 and c_low > item["entry_2"] * 1.015:
+                    gap_through_hit = (ts, round(c_open, 2))
+
+    return {
+        "count": int(len(new_candles)),
+        "range_ist": f"{first_ts.strftime('%H:%M')}..{last_ts.strftime('%H:%M')}" if not new_candles.empty else None,
+        "first_candle_ist": first_ts.isoformat(timespec="seconds"),
+        "last_candle_ist": last_ts.isoformat(timespec="seconds"),
+        "window_low": window_low,
+        "window_high": window_high,
+        "closest_low_ts": min_idx.strftime("%H:%M IST"),
+        "pre930_hit": pre930_hit,
+        "gap_through_hit": gap_through_hit,
+    }
+
+
+def _build_stock_evaluation(
+    item: dict[str, Any],
+    prev_state: str,
+    window_info: dict[str, Any],
+    emitted_orders: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Create a structured per-stock audit record for execution_logs.json."""
+    new_state = item["status"]
+    ltp = item.get("ltp")
+    is_bo_only = item.get("qty_1", 0) == 0 and item.get("pure_breakout_qty", 0) > 0
+    target_entry = item["entry_2"] if is_bo_only else (
+        item["entry_2"] if prev_state == "OPEN_T1" and item.get("qty_2", 0) > 0 else item["entry_1"]
+    )
+    active_sl = item.get("active_sl", item.get("sl_1"))
+    target_price = item.get("target_2")
+
+    w_low = window_info.get("window_low")
+    w_high = window_info.get("window_high")
+    ref_price = w_low if (prev_state == "WAITING_FOR_ENTRY" and not is_bo_only and w_low is not None) else ltp
+    dist_pct = (
+        round(((float(ref_price) - float(target_entry)) / float(target_entry)) * 100.0, 2)
+        if ref_price is not None and target_entry
+        else None
+    )
+
+    candles_checked = {
+        "count": window_info["count"],
+        "range_ist": window_info["range_ist"],
+        "first_candle_ist": window_info["first_candle_ist"],
+        "last_candle_ist": window_info["last_candle_ist"],
+    }
+
+    base: dict[str, Any] = {
+        "symbol": item["symbol"],
+        "prev_state": prev_state,
+        "new_state": new_state,
+        "candles_checked": candles_checked,
+        "ltp": ltp,
+        "window_low": w_low,
+        "window_high": w_high,
+        "target_entry": target_entry,
+        "active_sl": active_sl,
+        "target_price": target_price,
+        "distance_to_entry_pct": dist_pct,
+    }
+
+    actions_map = {o["action"]: o for o in emitted_orders}
+
+    # Priority 1: Exits
+    for exit_act in ("SELL_SL1", "SELL_SL2", "SELL_TARGET2", "SELL_TIMESTOP"):
+        if exit_act in actions_map:
+            eo = actions_map[exit_act]
+            base["outcome"] = "EXIT_HIT"
+            base["exit_action"] = exit_act
+            base["pnl_inr"] = eo.get("pnl_inr")
+            base["charges_inr"] = eo.get("charges_inr")
+            base["detail_note"] = (
+                f"{exit_act}: Sold {eo['qty']} @ ₹{eo['price']:,.2f} | "
+                f"Net P&L ₹{eo.get('pnl_inr', 0):+,.2f} (Charges ₹{eo.get('charges_inr', 0):,.2f})."
+            )
+            return base
+
+    # Priority 2: Entry 1 hit
+    if "BUY_T1" in actions_map:
+        bo = actions_map["BUY_T1"]
+        base["outcome"] = "ENTRY_HIT"
+        base["fill_timestamp_ist"] = bo["timestamp_ist"]
+        base["fill_price"] = bo["price"]
+        base["qty"] = bo["qty"]
+        base["blocked_capital_inr"] = item.get("blocked_capital_inr")
+        fill_hhmm = bo["timestamp_ist"][11:16] if len(bo["timestamp_ist"]) >= 16 else bo["timestamp_ist"]
+        base["detail_note"] = (
+            f"ENTRY_HIT: Bought {bo['qty']} @ ₹{bo['price']:,.2f} at {fill_hhmm} IST "
+            f"(Blocked ₹{item.get('blocked_capital_inr', 0):,.2f})."
+        )
+        return base
+
+    # Priority 3: Rejected Entry 1 (Funds / Max Slots)
+    if "REJECTED_INSUFFICIENT_FUNDS" in actions_map:
+        ro = actions_map["REJECTED_INSUFFICIENT_FUNDS"]
+        base["outcome"] = "ENTRY_MISSED"
+        base["miss_reason"] = "MISSED_INSUFFICIENT_FUNDS"
+        base["missed_price"] = ro["price"]
+        base["missed_timestamp_ist"] = ro["timestamp_ist"]
+        base["detail_note"] = f"MISSED (Funds): {ro['notes']}"
+        return base
+
+    if "REJECTED_MAX_PARALLEL_TRADES" in actions_map:
+        ro = actions_map["REJECTED_MAX_PARALLEL_TRADES"]
+        base["outcome"] = "ENTRY_MISSED"
+        base["miss_reason"] = "MISSED_MAX_SLOTS"
+        base["missed_price"] = ro["price"]
+        base["missed_timestamp_ist"] = ro["timestamp_ist"]
+        base["detail_note"] = f"MISSED (Max Slots): {ro['notes']}"
+        return base
+
+    # Priority 4: T2 Hit / T2 Missed
+    if "BUY_T2" in actions_map:
+        t2o = actions_map["BUY_T2"]
+        base["outcome"] = "T2_HIT"
+        base["fill_timestamp_ist"] = t2o["timestamp_ist"]
+        base["fill_price"] = t2o["price"]
+        base["qty"] = t2o["qty"]
+        base["detail_note"] = (
+            f"T2_HIT: Added {t2o['qty']} @ ₹{t2o['price']:,.2f}; SL trailed to ₹{item['sl_2']:,.2f}."
+        )
+        return base
+
+    if "REJECTED_T2_INSUFFICIENT_FUNDS" in actions_map:
+        ro = actions_map["REJECTED_T2_INSUFFICIENT_FUNDS"]
+        base["outcome"] = "T2_MISSED"
+        base["miss_reason"] = "MISSED_INSUFFICIENT_FUNDS"
+        base["missed_price"] = ro["price"]
+        base["missed_timestamp_ist"] = ro["timestamp_ist"]
+        base["detail_note"] = f"T2_MISSED: {ro['notes']}"
+        return base
+
+    # Priority 5: Still WAITING_FOR_ENTRY -> Missed (Pre-9:30 / Gap-Through) or Not Hit
+    if new_state == "WAITING_FOR_ENTRY":
+        if window_info.get("pre930_hit") is not None:
+            m_ts, m_px = window_info["pre930_hit"]
+            base["outcome"] = "ENTRY_MISSED"
+            base["miss_reason"] = "MISSED_PRE_930_FILTER"
+            base["missed_price"] = m_px
+            base["missed_timestamp_ist"] = m_ts.isoformat(timespec="seconds")
+            base["detail_note"] = (
+                f"MISSED: Low ₹{m_px:,.2f} hit at {m_ts.strftime('%H:%M')} IST "
+                f"(blocked by 09:30 AM entry filter)."
+            )
+            return base
+
+        if window_info.get("gap_through_hit") is not None:
+            g_ts, g_px = window_info["gap_through_hit"]
+            base["outcome"] = "ENTRY_MISSED"
+            base["miss_reason"] = "MISSED_GAP_THROUGH"
+            base["missed_price"] = g_px
+            base["missed_timestamp_ist"] = g_ts.isoformat(timespec="seconds")
+            base["detail_note"] = (
+                f"MISSED: Gapped through to ₹{g_px:,.2f} at {g_ts.strftime('%H:%M')} IST "
+                f"without touching Entry (₹{target_entry:,.2f})."
+            )
+            return base
+
+        base["outcome"] = "ENTRY_NOT_HIT"
+        if window_info["count"] == 0:
+            gap_str = f" ({dist_pct:+.2f}%)" if dist_pct is not None else ""
+            base["detail_note"] = (
+                f"No new completed 5m candles since last check; LTP ₹{ltp:,.2f}{gap_str} vs Entry ₹{target_entry:,.2f}."
+                if ltp is not None
+                else f"No new completed 5m candles since last check vs Entry ₹{target_entry:,.2f}."
+            )
+        elif w_low is not None and dist_pct is not None:
+            base["detail_note"] = (
+                f"Low ₹{w_low:,.2f} at {window_info['closest_low_ts']} stayed "
+                f"{dist_pct:+.2f}% {'above' if dist_pct >= 0 else 'below'} Entry (₹{target_entry:,.2f})."
+            )
+        else:
+            base["detail_note"] = f"No new completed 5m candles; LTP ₹{ltp} vs Entry ₹{target_entry:,.2f}."
+        return base
+
+    # Priority 6: Open position monitored
+    unrl = item.get("unrealized_pnl_inr", 0.0)
+    unrl_pct = item.get("unrealized_pnl_pct", 0.0)
+    dist_sl = round(((ltp - active_sl) / ltp) * 100.0, 2) if ltp and active_sl else None
+    dist_tgt = round(((target_price - ltp) / ltp) * 100.0, 2) if ltp and target_price else None
+    base["outcome"] = "HOLDING_MONITORED"
+    base["unrealized_pnl_inr"] = unrl
+    base["unrealized_pnl_pct"] = unrl_pct
+    base["distance_to_sl_pct"] = dist_sl
+    base["distance_to_target_pct"] = dist_tgt
+    base["detail_note"] = (
+        f"Holding {item.get('total_open_qty', 0)} qty: LTP ₹{ltp:,.2f} | "
+        f"Unrl P&L ₹{unrl:+,.2f} ({unrl_pct:+.2f}%) | SL ₹{active_sl:,.2f} | T2 ₹{target_price:,.2f}."
+    )
+    return base
+
+
 def run_paper_trader(
     swing_plan_path: Path = DEFAULT_SWING_PLAN_PATH,
     config_path: Path = DEFAULT_CONFIG_PATH,
@@ -736,83 +1004,126 @@ def run_paper_trader(
     provider: MarketDataProvider | None = None,
     now_ist: datetime | None = None,
     dry_run: bool = False,
+    execution_logs_path: Path = DEFAULT_EXECUTION_LOGS_PATH,
+    logs_dir: Path = DEFAULT_LOGS_DIR,
 ) -> dict[str, Any]:
-    """Execute one hourly pass of the Paper Trading Engine."""
+    """Execute one hourly pass of the Paper Trading Engine with crash-safe structured logging."""
     now = now_ist or datetime.now(IST)
-    swing_plan = load_json_safe(swing_plan_path)
-    if not swing_plan:
-        raise FileNotFoundError(f"Missing {swing_plan_path}; run daily scanner first.")
-
-    cfg = load_json_safe(config_path)
-    if not cfg:
-        raise FileNotFoundError(f"Missing {config_path}.")
-
-    funds_cfg = load_json_safe(
-        funds_path,
-        {
-            "initial_funds_inr": 40000,
-            "max_parallel_trades": 4,
-            "data_provider": "yfinance",
-            "reinvest_realized_pnl": False,
-        },
+    run_logger = TradeRunLogger(
+        started_at_ist=now,
+        execution_logs_path=execution_logs_path,
+        logs_dir=logs_dir,
+        dry_run=dry_run,
     )
-    broker = normalize_broker(cfg.get("broker", "Zerodha"))
-    data_provider_name = str(funds_cfg.get("data_provider", "yfinance")).strip().lower()
-    active_provider = provider or get_market_data_provider(data_provider_name)
 
-    existing = load_json_safe(portfolio_path)
-    portfolio = copy.deepcopy(existing) if existing else _init_empty_portfolio()
+    try:
+        swing_plan = load_json_safe(swing_plan_path)
+        if not swing_plan:
+            raise FileNotFoundError(f"Missing {swing_plan_path}; run daily scanner first.")
 
-    # Step 1: Auto-bucket sync of READY NOW setups
-    _sync_ready_now_bucket(portfolio, swing_plan, now)
+        cfg = load_json_safe(config_path)
+        if not cfg:
+            raise FileNotFoundError(f"Missing {config_path}.")
 
-    # Step 2: Replay 5m candles for every WAITING_FOR_ENTRY, OPEN_T1, OPEN_T1_T2 item
-    for item in portfolio["monitoring_bucket"]:
-        if item["status"] not in ("WAITING_FOR_ENTRY", "OPEN_T1", "OPEN_T1_T2"):
-            continue
-        try:
-            df_5m = active_provider.get_intraday_5m(item["ticker"], lookback_days=5)
-            _replay_symbol_candles(portfolio, item, df_5m, funds_cfg, broker, now)
-        except MarketDataError as exc:
-            print(f"[WARN] Market data skipped for {item['symbol']}: {exc}", file=sys.stderr)
-            continue
+        funds_cfg = load_json_safe(
+            funds_path,
+            {
+                "initial_funds_inr": 40000,
+                "max_parallel_trades": 4,
+                "data_provider": "yfinance",
+                "reinvest_realized_pnl": False,
+            },
+        )
+        broker = normalize_broker(cfg.get("broker", "Zerodha"))
+        data_provider_name = str(funds_cfg.get("data_provider", "yfinance")).strip().lower()
+        active_provider = provider or get_market_data_provider(data_provider_name)
 
-    # Prune closed/rejected items from active monitoring_bucket (keep WAITING and OPEN; archive closed in closed_trades)
-    portfolio["monitoring_bucket"] = [
-        item for item in portfolio["monitoring_bucket"] if item["status"] in ("WAITING_FOR_ENTRY", "OPEN_T1", "OPEN_T1_T2")
-    ]
+        existing = load_json_safe(portfolio_path)
+        portfolio = copy.deepcopy(existing) if existing else _init_empty_portfolio()
 
-    funds_summary = _compute_available_funds(portfolio, funds_cfg)
-    profits_summary = _compute_profits_summary(portfolio, funds_cfg)
-    strategy_stats = _compute_strategy_stats(portfolio, funds_summary)
+        # Step 1: Auto-bucket sync of READY NOW setups
+        _sync_ready_now_bucket(portfolio, swing_plan, now)
 
-    portfolio["meta"]["last_refreshed_ist"] = now.strftime("%d %b %Y, %I:%M %p IST")
-    portfolio["meta"]["last_refreshed_iso"] = now.isoformat(timespec="seconds")
-    portfolio["funds_summary"] = funds_summary
-    portfolio["profits_summary"] = profits_summary
-    portfolio["scanner_rules"] = {
-        "capital_inr": float(cfg.get("capital_inr", 10000)),
-        "max_net_risk_inr": float(cfg.get("max_net_risk_inr", 500)),
-        "broker": broker,
-        "data_provider": data_provider_name,
-    }
-    portfolio["strategy_stats"] = strategy_stats
+        # Step 2: Replay 5m candles for every WAITING_FOR_ENTRY, OPEN_T1, OPEN_T1_T2 item
+        for item in portfolio["monitoring_bucket"]:
+            if item["status"] not in ("WAITING_FOR_ENTRY", "OPEN_T1", "OPEN_T1_T2"):
+                continue
 
-    if not dry_run:
-        portfolio_path.parent.mkdir(parents=True, exist_ok=True)
-        tmp_p = portfolio_path.with_suffix(".json.tmp")
-        with tmp_p.open("w", encoding="utf-8") as fh:
-            json.dump(portfolio, fh, indent=2, ensure_ascii=False)
-        tmp_p.replace(portfolio_path)
+            prev_state = item["status"]
+            order_idx_start = len(portfolio["order_history"])
+            try:
+                df_5m = active_provider.get_intraday_5m(item["ticker"], lookback_days=5)
+                window_info = _inspect_candle_window(item, df_5m, now)
+                _replay_symbol_candles(portfolio, item, df_5m, funds_cfg, broker, now)
+                emitted = [
+                    o for o in portfolio["order_history"][order_idx_start:] if o["symbol"] == item["symbol"]
+                ]
+                run_logger.add_evaluation(_build_stock_evaluation(item, prev_state, window_info, emitted))
+            except Exception as exc:
+                print(f"[WARN] Market data/evaluation error for {item['symbol']}: {exc}", file=sys.stderr)
+                run_logger.add_evaluation(
+                    {
+                        "symbol": item["symbol"],
+                        "prev_state": prev_state,
+                        "new_state": item["status"],
+                        "candles_checked": {"count": 0, "range_ist": None, "first_candle_ist": None, "last_candle_ist": None},
+                        "ltp": item.get("ltp"),
+                        "window_low": None,
+                        "window_high": None,
+                        "target_entry": item.get("entry_1"),
+                        "active_sl": item.get("active_sl", item.get("sl_1")),
+                        "target_price": item.get("target_2"),
+                        "distance_to_entry_pct": None,
+                        "outcome": "DATA_FETCH_FAILED",
+                        "miss_reason": "MISSED_DATA_ERROR",
+                        "detail_note": f"{type(exc).__name__}: {exc}",
+                    }
+                )
+                continue
 
-        # Mirror data/paper_funds.json -> docs/data/paper_funds.json for static frontend
-        docs_funds_path.parent.mkdir(parents=True, exist_ok=True)
-        tmp_f = docs_funds_path.with_suffix(".json.tmp")
-        with tmp_f.open("w", encoding="utf-8") as fh:
-            json.dump(funds_cfg, fh, indent=2, ensure_ascii=False)
-        tmp_f.replace(docs_funds_path)
+        # Prune closed/rejected items from active monitoring_bucket
+        portfolio["monitoring_bucket"] = [
+            item for item in portfolio["monitoring_bucket"] if item["status"] in ("WAITING_FOR_ENTRY", "OPEN_T1", "OPEN_T1_T2")
+        ]
 
-    return portfolio
+        funds_summary = _compute_available_funds(portfolio, funds_cfg)
+        profits_summary = _compute_profits_summary(portfolio, funds_cfg)
+        strategy_stats = _compute_strategy_stats(portfolio, funds_summary)
+
+        portfolio["meta"]["last_refreshed_ist"] = now.strftime("%d %b %Y, %I:%M %p IST")
+        portfolio["meta"]["last_refreshed_iso"] = now.isoformat(timespec="seconds")
+        portfolio["funds_summary"] = funds_summary
+        portfolio["profits_summary"] = profits_summary
+        portfolio["scanner_rules"] = {
+            "capital_inr": float(cfg.get("capital_inr", 10000)),
+            "max_net_risk_inr": float(cfg.get("max_net_risk_inr", 500)),
+            "broker": broker,
+            "data_provider": data_provider_name,
+        }
+        portfolio["strategy_stats"] = strategy_stats
+
+        if not dry_run:
+            portfolio_path.parent.mkdir(parents=True, exist_ok=True)
+            tmp_p = portfolio_path.with_suffix(".json.tmp")
+            with tmp_p.open("w", encoding="utf-8") as fh:
+                json.dump(portfolio, fh, indent=2, ensure_ascii=False)
+            tmp_p.replace(portfolio_path)
+
+            docs_funds_path.parent.mkdir(parents=True, exist_ok=True)
+            tmp_f = docs_funds_path.with_suffix(".json.tmp")
+            with tmp_f.open("w", encoding="utf-8") as fh:
+                json.dump(funds_cfg, fh, indent=2, ensure_ascii=False)
+            tmp_f.replace(docs_funds_path)
+
+        return portfolio
+    except Exception as exc:
+        run_logger.set_fatal_error(exc)
+        raise
+    finally:
+        run_record = run_logger.flush()
+        portfolio_ref = locals().get("portfolio")
+        if isinstance(portfolio_ref, dict):
+            portfolio_ref["last_run_log"] = run_record
 
 
 def main() -> int:

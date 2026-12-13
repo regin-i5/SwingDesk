@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "updated_at_ist": "2026-12-13T22:26:40+05:30",
+    "max_runs": 50,
+    "total_runs_stored": 1
+  },
+  "runs": [
+    {
+      "run_id": "local_20261213_222639",
+      "started_at_ist": "2026-12-13T22:26:39+05:30",
+      "finished_at_ist": "2026-12-13T22:26:40+05:30",
+      "started_at_display": "13 Dec 2026, 10:26 PM IST",
+      "date_ist": "2026-12-13",
+      "duration_sec": 0.86,
+      "trigger": "local",
+      "scheduled_slot_ist": "15:35 IST",
+      "cron_lag_mins": 411.7,
+      "status": "SUCCESS",
+      "summary_counts": {
+        "scanned": 3,
+        "entries_hit": 0,
+        "entries_not_hit": 3,
+        "entries_missed": 0,
+        "exits_hit": 0,
+        "data_errors": 0
+      },
+      "note": null,
+      "error_detail": null,
+      "stock_evaluations": [
+        {
+          "symbol": "INDIGO",
+          "prev_state": "WAITING_FOR_ENTRY",
+          "new_state": "WAITING_FOR_ENTRY",
+          "candles_checked": {
+            "count": 0,
+            "range_ist": null,
+            "first_candle_ist": "2026-12-11T15:25:00+05:30",
+            "last_candle_ist": "2026-12-11T15:25:00+05:30"
+          },
+          "ltp": 5802.0,
+          "window_low": 5796.0,
+          "window_high": 5815.0,
+          "target_entry": 5617.2,
+          "active_sl": 5463.35,
+          "target_price": 6368.35,
+          "distance_to_entry_pct": 3.18,
+          "outcome": "ENTRY_NOT_HIT",
+          "detail_note": "No new completed 5m candles since last check; LTP ₹5,802.00 (+3.18%) vs Entry ₹5,617.20."
+        },
+        {
+          "symbol": "MOTHERSON",
+          "prev_state": "WAITING_FOR_ENTRY",
+          "new_state": "WAITING_FOR_ENTRY",
+          "candles_checked": {
+            "count": 0,
+            "range_ist": null,
+            "first_candle_ist": "2026-12-11T15:25:00+05:30",
+            "last_candle_ist": "2026-12-11T15:25:00+05:30"
+          },
+          "ltp": 169.21,
+          "window_low": 168.83,
+          "window_high": 169.25,
+          "target_entry": 168.95,
+          "active_sl": 161.85,
+          "target_price": 192.55,
+          "distance_to_entry_pct": -0.07,
+          "outcome": "ENTRY_NOT_HIT",
+          "detail_note": "No new completed 5m candles since last check; LTP ₹169.21 (-0.07%) vs Entry ₹168.95."
+        },
+        {
+          "symbol": "PIDILITIND",
+          "prev_state": "WAITING_FOR_ENTRY",
+          "new_state": "WAITING_FOR_ENTRY",
+          "candles_checked": {
+            "count": 0,
+            "range_ist": null,
+            "first_candle_ist": "2026-12-11T15:25:00+05:30",
+            "last_candle_ist": "2026-12-11T15:25:00+05:30"
+          },
+          "ltp": 1639.2,
+          "window_low": 1638.0,
+          "window_high": 1641.1,
+          "target_entry": 1614.6,
+          "active_sl": 1534.6,
+          "target_price": 1792.25,
+          "distance_to_entry_pct": 1.45,
+          "outcome": "ENTRY_NOT_HIT",
+          "detail_note": "No new completed 5m candles since last check; LTP ₹1,639.20 (+1.45%) vs Entry ₹1,614.60."
+        }
+      ]
+    }
+  ]
+}

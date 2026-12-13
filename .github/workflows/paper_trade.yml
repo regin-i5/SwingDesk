@@ -29,17 +29,27 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run hourly paper trading engine
+        id: run_trader
+        continue-on-error: true
         run: |
           python scripts/paper_trader.py
 
-      - name: Commit and push updated paper portfolio & funds
+      - name: Commit and push updated paper portfolio, funds & logs
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/paper_portfolio.json docs/data/paper_funds.json
+          git add docs/data/paper_portfolio.json docs/data/paper_funds.json docs/data/execution_logs.json docs/logs/
           if git diff --cached --quiet; then
-            echo "No changes to paper_portfolio.json or paper_funds.json; skipping commit."
+            echo "No changes to paper portfolio, funds, or execution logs; skipping commit."
             exit 0
           fi
-          git commit -m "chore: update NSE paper trade ledger [skip ci]"
+          git commit -m "chore: update NSE paper trade ledger & logs [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME:-main}"
           git push
+
+      - name: Fail job if paper trading engine failed
+        if: ${{ steps.run_trader.outcome == 'failure' }}
+        run: |
+          echo "Paper trading engine failed; logs and step summary were flushed."
+          exit 1

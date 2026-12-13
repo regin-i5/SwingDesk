@@ -4,10 +4,12 @@
 from __future__ import annotations
 
 import json
+import os
 import tempfile
 import unittest
 from datetime import datetime
 from pathlib import Path
+from unittest import mock
 from zoneinfo import ZoneInfo
 
 import pandas as pd
@@ -93,6 +95,13 @@ class TestPaperTrader(unittest.TestCase):
         )
         return swing_p, cfg_p, funds_p, docs_funds_p, port_p
 
+    def _log_kwargs(self, tmp: str) -> dict[str, Path]:
+        root = Path(tmp)
+        return {
+            "execution_logs_path": root / "execution_logs.json",
+            "logs_dir": root / "logs",
+        }
+
     def test_entry1_entry2_target2_and_delivery_charges(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             stocks = [_sample_stock("TESTA", e1=100.0, e2=106.0, sl1=95.0, sl2=101.0, t2=120.0, q1=40, q2=40)]
@@ -109,7 +118,7 @@ class TestPaperTrader(unittest.TestCase):
             ])
             provider = MockMarketDataProvider({"TESTA.NS": df})
             now = datetime(2026, 12, 14, 11, 35, tzinfo=IST)
-            port = pt.run_paper_trader(*paths, provider=provider, now_ist=now)
+            port = pt.run_paper_trader(*paths, provider=provider, now_ist=now, **self._log_kwargs(tmp))
 
             actions = [o["action"] for o in port["order_history"]]
             self.assertEqual(
@@ -136,7 +145,7 @@ class TestPaperTrader(unittest.TestCase):
             ])
             provider = MockMarketDataProvider({"TIEB.NS": df})
             now = datetime(2026, 12, 14, 10, 35, tzinfo=IST)
-            port = pt.run_paper_trader(*paths, provider=provider, now_ist=now)
+            port = pt.run_paper_trader(*paths, provider=provider, now_ist=now, **self._log_kwargs(tmp))
 
             self.assertEqual(port["closed_trades"][0]["exit_reason"], "SELL_SL2")
 
@@ -161,7 +170,7 @@ class TestPaperTrader(unittest.TestCase):
             ])
             provider = MockMarketDataProvider({"ONE.NS": df_one, "TWO.NS": df_two, "THREE.NS": df_three})
             now = datetime(2026, 12, 14, 10, 35, tzinfo=IST)
-            port = pt.run_paper_trader(*paths, provider=provider, now_ist=now)
+            port = pt.run_paper_trader(*paths, provider=provider, now_ist=now, **self._log_kwargs(tmp))
 
             actions = [o["action"] for o in port["order_history"]]
             self.assertIn("BUY_T1", actions)
@@ -171,7 +180,7 @@ class TestPaperTrader(unittest.TestCase):
             # Now test insufficient funds on Entry 1 when slots are available
             with tempfile.TemporaryDirectory() as tmp2:
                 paths2 = self._setup_workspace(tmp2, [_sample_stock("BIG", 100.0, 106.0, 95.0, 101.0, 120.0, 80, 10)], initial_funds=5000, max_parallel=4)
-                port2 = pt.run_paper_trader(*paths2, provider=MockMarketDataProvider({"BIG.NS": df_two}), now_ist=now)
+                port2 = pt.run_paper_trader(*paths2, provider=MockMarketDataProvider({"BIG.NS": df_two}), now_ist=now, **self._log_kwargs(tmp2))
                 self.assertEqual(port2["order_history"][-1]["action"], "REJECTED_INSUFFICIENT_FUNDS")
 
     def test_7_session_timestop_and_dry_run(self) -> None:
@@ -208,7 +217,7 @@ class TestPaperTrader(unittest.TestCase):
             funds_off["reinvest_realized_pnl"] = False
             paths_off[2].write_text(json.dumps(funds_off), encoding="utf-8")
 
-            port_off = pt.run_paper_trader(*paths_off, provider=provider, now_ist=now, dry_run=True)
+            port_off = pt.run_paper_trader(*paths_off, provider=provider, now_ist=now, dry_run=True, **self._log_kwargs(tmp))
             net_win = port_off["profits_summary"]["net_realized_pnl_inr"]
             self.assertGreater(net_win, 650.0)
             self.assertEqual(port_off["funds_summary"]["available_to_trade_inr"], 40000.0)
@@ -219,10 +228,109 @@ class TestPaperTrader(unittest.TestCase):
             funds_on = dict(funds_off, reinvest_realized_pnl=True)
             paths_off[2].write_text(json.dumps(funds_on), encoding="utf-8")
 
-            port_on = pt.run_paper_trader(*paths_off, provider=provider, now_ist=now, dry_run=True)
+            port_on = pt.run_paper_trader(*paths_off, provider=provider, now_ist=now, dry_run=True, **self._log_kwargs(tmp))
             self.assertEqual(port_on["funds_summary"]["available_to_trade_inr"], round(40000.0 + net_win, 2))
             self.assertEqual(port_on["profits_summary"]["parked_profits_inr"], 0.0)
             self.assertEqual(port_on["profits_summary"]["reinvested_profits_inr"], net_win)
+
+    def test_logging_entry_not_hit_and_empty_bucket(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            stocks = [_sample_stock("MISS", e1=166.50, e2=175.0, sl1=160.0, sl2=168.0, t2=190.0, q1=30, q2=20)]
+            paths = self._setup_workspace(tmp, stocks)
+            log_kw = self._log_kwargs(tmp)
+            df = _make_5m_df([
+                ("2026-12-14 09:35:00", 168.0, 169.0, 167.80, 168.50),
+                ("2026-12-14 10:15:00", 168.5, 169.2, 167.40, 168.10),
+            ])
+            provider = MockMarketDataProvider({"MISS.NS": df})
+            now = datetime(2026, 12, 14, 10, 35, tzinfo=IST)
+            pt.run_paper_trader(*paths, provider=provider, now_ist=now, **log_kw)
+
+            logs_json = json.loads(log_kw["execution_logs_path"].read_text(encoding="utf-8"))
+            self.assertEqual(logs_json["runs"][0]["status"], "SUCCESS")
+            self.assertEqual(logs_json["runs"][0]["summary_counts"]["entries_not_hit"], 1)
+            ev = logs_json["runs"][0]["stock_evaluations"][0]
+            self.assertEqual(ev["outcome"], "ENTRY_NOT_HIT")
+            self.assertGreater(ev["distance_to_entry_pct"], 0.0)
+            self.assertIn("167.40", ev["detail_note"])
+            daily_log = log_kw["logs_dir"] / "2026-12-14.log"
+            self.assertTrue(daily_log.is_file())
+            self.assertIn("ENTRY_NOT_HIT", daily_log.read_text(encoding="utf-8"))
+
+        # Empty bucket should also record a clean proof-of-run entry
+        with tempfile.TemporaryDirectory() as tmp_empty:
+            paths_e = self._setup_workspace(tmp_empty, [])
+            log_kw_e = self._log_kwargs(tmp_empty)
+            now = datetime(2026, 12, 14, 9, 35, tzinfo=IST)
+            pt.run_paper_trader(*paths_e, provider=MockMarketDataProvider({}), now_ist=now, **log_kw_e)
+            logs_e = json.loads(log_kw_e["execution_logs_path"].read_text(encoding="utf-8"))
+            self.assertEqual(logs_e["runs"][0]["status"], "SUCCESS")
+            self.assertIn("0 READY NOW", logs_e["runs"][0]["note"])
+
+    def test_logging_missed_pre_930_and_insufficient_funds(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            stocks = [
+                _sample_stock("EARLY", e1=166.50, e2=175.0, sl1=160.0, sl2=168.0, t2=190.0, q1=30, q2=20),
+                _sample_stock("POOR", e1=100.0, e2=110.0, sl1=95.0, sl2=102.0, t2=125.0, q1=90, q2=10),
+            ]
+            paths = self._setup_workspace(tmp, stocks, initial_funds=5000, max_parallel=4)
+            log_kw = self._log_kwargs(tmp)
+            df_early = _make_5m_df([
+                ("2026-12-14 09:20:00", 167.0, 167.5, 166.10, 167.20),
+                ("2026-12-14 09:35:00", 167.5, 168.5, 167.20, 168.00),
+            ])
+            df_poor = _make_5m_df([
+                ("2026-12-14 09:35:00", 101.0, 102.0, 99.50, 100.50),
+            ])
+            provider = MockMarketDataProvider({"EARLY.NS": df_early, "POOR.NS": df_poor})
+            now = datetime(2026, 12, 14, 10, 35, tzinfo=IST)
+            pt.run_paper_trader(*paths, provider=provider, now_ist=now, **log_kw)
+
+            logs_json = json.loads(log_kw["execution_logs_path"].read_text(encoding="utf-8"))
+            run = logs_json["runs"][0]
+            self.assertEqual(run["summary_counts"]["entries_missed"], 2)
+            by_sym = {e["symbol"]: e for e in run["stock_evaluations"]}
+            self.assertEqual(by_sym["EARLY"]["outcome"], "ENTRY_MISSED")
+            self.assertEqual(by_sym["EARLY"]["miss_reason"], "MISSED_PRE_930_FILTER")
+            self.assertIn("09:20 IST", by_sym["EARLY"]["detail_note"])
+            self.assertEqual(by_sym["POOR"]["outcome"], "ENTRY_MISSED")
+            self.assertEqual(by_sym["POOR"]["miss_reason"], "MISSED_INSUFFICIENT_FUNDS")
+
+    def test_logging_partial_warn_and_fatal_crash_persistence(self) -> None:
+        class FailingOneProvider(MarketDataProvider):
+            def get_intraday_5m(self, symbol: str, lookback_days: int = 5) -> pd.DataFrame:
+                if symbol == "BAD.NS":
+                    raise RuntimeError("Simulated Yahoo timeout")
+                return _make_5m_df([("2026-12-14 09:35:00", 101.0, 102.0, 99.5, 101.0)])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            stocks = [
+                _sample_stock("BAD", e1=100.0, e2=106.0, sl1=95.0, sl2=101.0, t2=120.0, q1=40, q2=40),
+                _sample_stock("GOOD", e1=100.0, e2=106.0, sl1=95.0, sl2=101.0, t2=120.0, q1=40, q2=40),
+            ]
+            paths = self._setup_workspace(tmp, stocks)
+            log_kw = self._log_kwargs(tmp)
+            now = datetime(2026, 12, 14, 10, 35, tzinfo=IST)
+            port = pt.run_paper_trader(*paths, provider=FailingOneProvider(), now_ist=now, **log_kw)
+
+            logs_json = json.loads(log_kw["execution_logs_path"].read_text(encoding="utf-8"))
+            self.assertEqual(logs_json["runs"][0]["status"], "PARTIAL_WARN")
+            self.assertEqual(logs_json["runs"][0]["summary_counts"]["data_errors"], 1)
+            self.assertEqual(logs_json["runs"][0]["summary_counts"]["entries_hit"], 1)
+            self.assertEqual(port["funds_summary"]["open_positions_count"], 1)
+
+            # Now simulate an unhandled top-level crash and verify logs + step summary are flushed
+            paths[2].write_text("{corrupt-json", encoding="utf-8")
+            step_summary_path = Path(tmp) / "step_summary.md"
+            with mock.patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": str(step_summary_path)}):
+                with self.assertRaises(json.JSONDecodeError):
+                    pt.run_paper_trader(*paths, provider=FailingOneProvider(), now_ist=now, **log_kw)
+
+            after_crash = json.loads(log_kw["execution_logs_path"].read_text(encoding="utf-8"))
+            self.assertEqual(after_crash["runs"][0]["status"], "FAILED")
+            self.assertEqual(after_crash["runs"][0]["error_detail"]["type"], "JSONDecodeError")
+            self.assertIn("Traceback", (log_kw["logs_dir"] / "2026-12-14.log").read_text(encoding="utf-8"))
+            self.assertIn("FAILED", step_summary_path.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

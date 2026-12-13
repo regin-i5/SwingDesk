@@ -86,16 +86,19 @@
         </div>
       </div>
 
-      <!-- 3 Sub-Tabs -->
-      <div class="grid grid-cols-3 gap-1.5 rounded-xl bg-slate-900 p-1 border border-slate-800">
-        <button id="tab-live" type="button" class="sub-tab rounded-lg py-2 px-2 text-xs font-semibold bg-blue-500 text-white transition">
+      <!-- 4 Sub-Tabs -->
+      <div class="grid grid-cols-4 gap-1 rounded-xl bg-slate-900 p-1 border border-slate-800">
+        <button id="tab-live" type="button" class="sub-tab rounded-lg py-2 px-1.5 text-[11px] sm:text-xs font-semibold bg-blue-500 text-white transition">
           Live &amp; Waiting
         </button>
-        <button id="tab-orders" type="button" class="sub-tab rounded-lg py-2 px-2 text-xs font-semibold text-slate-400 hover:text-slate-200 transition">
+        <button id="tab-orders" type="button" class="sub-tab rounded-lg py-2 px-1.5 text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-slate-200 transition">
           Order History
         </button>
-        <button id="tab-stats" type="button" class="sub-tab rounded-lg py-2 px-2 text-xs font-semibold text-slate-400 hover:text-slate-200 transition">
+        <button id="tab-stats" type="button" class="sub-tab rounded-lg py-2 px-1.5 text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-slate-200 transition">
           Strategy Stats
+        </button>
+        <button id="tab-logs" type="button" class="sub-tab rounded-lg py-2 px-1.5 text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-slate-200 transition">
+          Logs
         </button>
       </div>
     </div>
@@ -147,8 +150,11 @@
       ]);
 
       let portfolio = null;
-      let activeTab = 'live'; // 'live' | 'orders' | 'stats'
+      let executionLogs = { runs: [] };
+      let activeTab = 'live'; // 'live' | 'orders' | 'stats' | 'logs'
       let orderFilter = 'ALL'; // 'ALL' | 'EXECUTED' | 'REJECTED'
+      let logFilter = 'ALL'; // 'ALL' | 'HITS_EXITS' | 'MISSED' | 'ERRORS'
+      const expandedRunIds = new Set();
 
       function escapeHTML(str) {
         return String(str ?? '')
@@ -235,12 +241,12 @@
           `${fs.open_positions_count ?? 0} / ${fs.max_parallel_trades ?? 4}`;
         document.getElementById('kpi-available').textContent = fmtINR(fs.available_funds_inr || 0, 0);
 
-        const tabs = { live: 'tab-live', orders: 'tab-orders', stats: 'tab-stats' };
+        const tabs = { live: 'tab-live', orders: 'tab-orders', stats: 'tab-stats', logs: 'tab-logs' };
         for (const [k, id] of Object.entries(tabs)) {
           const el = document.getElementById(id);
           el.className = k === activeTab
-            ? 'sub-tab rounded-lg py-2 px-2 text-xs font-semibold bg-blue-500 text-white transition'
-            : 'sub-tab rounded-lg py-2 px-2 text-xs font-semibold text-slate-400 hover:text-slate-200 transition';
+            ? 'sub-tab rounded-lg py-2 px-1.5 text-[11px] sm:text-xs font-semibold bg-blue-500 text-white transition'
+            : 'sub-tab rounded-lg py-2 px-1.5 text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-slate-200 transition';
         }
       }
 
@@ -490,6 +496,192 @@
         `;
       }
 
+      function runStatusBadge(status) {
+        if (status === 'SUCCESS') return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
+        if (status === 'PARTIAL_WARN') return 'bg-amber-500/15 text-amber-300 border-amber-500/40';
+        if (status === 'FAILED') return 'bg-rose-500/15 text-rose-300 border-rose-500/40';
+        return 'bg-slate-700/60 text-slate-300 border-slate-600';
+      }
+
+      function evalOutcomeMeta(outcome) {
+        switch (outcome) {
+          case 'ENTRY_HIT':
+          case 'T2_HIT':
+            return { label: outcome, cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' };
+          case 'ENTRY_NOT_HIT':
+            return { label: 'ENTRY_NOT_HIT', cls: 'bg-slate-700/70 text-slate-300 border-slate-600' };
+          case 'ENTRY_MISSED':
+          case 'T2_MISSED':
+            return { label: outcome, cls: 'bg-amber-500/15 text-amber-300 border-amber-500/40' };
+          case 'HOLDING_MONITORED':
+            return { label: 'HOLDING', cls: 'bg-blue-500/15 text-blue-300 border-blue-500/40' };
+          case 'EXIT_HIT':
+            return { label: 'EXIT_HIT', cls: 'bg-violet-500/15 text-violet-300 border-violet-500/40' };
+          case 'DATA_FETCH_FAILED':
+            return { label: 'DATA_ERROR', cls: 'bg-rose-500/15 text-rose-300 border-rose-500/40' };
+          default:
+            return { label: outcome || 'UNKNOWN', cls: 'bg-slate-700/70 text-slate-300 border-slate-600' };
+        }
+      }
+
+      function todayISTDateStr() {
+        try {
+          return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+        } catch {
+          return new Date().toISOString().slice(0, 10);
+        }
+      }
+
+      function renderLogsTab() {
+        const runs = Array.isArray(executionLogs?.runs) ? executionLogs.runs : [];
+        const latest = runs[0] || null;
+        const todayStr = todayISTDateStr();
+        const todaysCount = runs.filter((r) => r.date_ist === todayStr).length;
+        const logDateForFile = (latest && latest.date_ist) ? latest.date_ist : todayStr;
+
+        const lastStatus = latest ? latest.status : 'PENDING';
+        const lastTime = latest ? (latest.started_at_display || fmtTimeIST(latest.started_at_ist)) : 'No runs yet';
+        const lagVal = latest && latest.cron_lag_mins != null ? Number(latest.cron_lag_mins) : null;
+        const lagText = lagVal === null ? '—' : `${lagVal >= 0 ? '+' : ''}${lagVal.toFixed(1)}m`;
+
+        const filteredRuns = runs.filter((r) => {
+          const c = r.summary_counts || {};
+          if (logFilter === 'HITS_EXITS') return (c.entries_hit || 0) > 0 || (c.exits_hit || 0) > 0;
+          if (logFilter === 'MISSED') return (c.entries_missed || 0) > 0;
+          if (logFilter === 'ERRORS') return r.status === 'FAILED' || r.status === 'PARTIAL_WARN' || (c.data_errors || 0) > 0;
+          return true;
+        });
+
+        const filterButtons = [
+          ['ALL', 'All Runs'],
+          ['HITS_EXITS', 'Hits & Exits'],
+          ['MISSED', 'Missed'],
+          ['ERRORS', 'Errors'],
+        ].map(([key, label]) => `
+          <button type="button" data-log-filter="${key}"
+            class="log-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+              logFilter === key
+                ? 'bg-blue-500/20 text-blue-300 border-blue-500/50'
+                : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-slate-200'
+            }">
+            ${label}
+          </button>
+        `).join('');
+
+        const runCards = filteredRuns.length
+          ? filteredRuns.map((run, idx) => {
+              const key = `${run.run_id || idx}_${run.started_at_ist || idx}`;
+              const isExpanded = expandedRunIds.has(key);
+              const c = run.summary_counts || {};
+              const quickParts = [`${c.scanned ?? 0} Monitored`];
+              if ((c.entries_hit || 0) > 0) quickParts.push(`${c.entries_hit} Hit`);
+              if ((c.entries_missed || 0) > 0) quickParts.push(`${c.entries_missed} Missed`);
+              if ((c.exits_hit || 0) > 0) quickParts.push(`${c.exits_hit} Exit`);
+              if ((c.data_errors || 0) > 0) quickParts.push(`${c.data_errors} Error`);
+
+              const evals = Array.isArray(run.stock_evaluations) ? run.stock_evaluations : [];
+              const evalRows = evals.length
+                ? evals.map((ev) => {
+                    const meta = evalOutcomeMeta(ev.outcome);
+                    const targetOrSl = ev.target_entry != null
+                      ? `Target Entry ₹${Number(ev.target_entry).toFixed(2)}`
+                      : (ev.active_sl != null ? `SL ₹${Number(ev.active_sl).toFixed(2)}` : '—');
+                    const ltpStr = ev.ltp != null ? `LTP ₹${Number(ev.ltp).toFixed(2)}` : 'LTP —';
+                    return `
+                      <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-2.5 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                          <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="font-bold text-xs text-white truncate">${escapeHTML(ev.symbol)}</span>
+                            <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold border ${meta.cls}">${escapeHTML(meta.label)}</span>
+                            ${ev.miss_reason ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-300 border border-amber-500/30">${escapeHTML(ev.miss_reason)}</span>` : ''}
+                          </div>
+                          <span class="text-[11px] font-mono text-slate-300 shrink-0">${ltpStr} <span class="text-slate-500">|</span> ${targetOrSl}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-300 leading-relaxed">${escapeHTML(ev.detail_note || '')}</p>
+                        ${ev.candles_checked?.range_ist ? `<div class="text-[10px] font-mono text-slate-500">Candles: ${ev.candles_checked.count ?? 0} (${escapeHTML(ev.candles_checked.range_ist)})</div>` : ''}
+                      </div>
+                    `;
+                  }).join('')
+                : `<div class="rounded-xl bg-slate-900/50 border border-slate-800 p-2.5 text-xs text-slate-400">${escapeHTML(run.note || 'No stocks evaluated during this run.')}</div>`;
+
+              const errBox = run.error_detail
+                ? `
+                  <div class="rounded-xl bg-rose-950/50 border border-rose-500/50 p-3 space-y-1.5">
+                    <div class="text-xs font-bold text-rose-300">${escapeHTML(run.error_detail.type || 'Exception')}: ${escapeHTML(run.error_detail.message || '')}</div>
+                    <pre class="text-[10px] font-mono text-rose-200/90 whitespace-pre-wrap break-all max-h-48 overflow-y-auto">${escapeHTML(run.error_detail.traceback_tail || '')}</pre>
+                  </div>
+                `
+                : '';
+
+              return `
+                <article class="rounded-2xl bg-[#1E293B] border border-slate-700/80 overflow-hidden">
+                  <button type="button" data-run-toggle="${escapeHTML(key)}"
+                    class="run-toggle-btn w-full text-left px-4 py-3 flex items-center justify-between gap-2 hover:bg-slate-800/40 transition">
+                    <div class="min-w-0 space-y-1">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-xs font-bold text-white">${escapeHTML(run.started_at_display || fmtTimeIST(run.started_at_ist))}</span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${runStatusBadge(run.status)}">${escapeHTML(run.status || 'UNKNOWN')}</span>
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300 border border-slate-700">${escapeHTML(run.trigger || 'local')}</span>
+                      </div>
+                      <div class="text-[11px] font-mono text-slate-400">
+                        ${escapeHTML(quickParts.join(' • '))}
+                        <span class="text-slate-600">•</span>
+                        Slot ${escapeHTML(run.scheduled_slot_ist || '—')} (${run.cron_lag_mins != null ? `${Number(run.cron_lag_mins) >= 0 ? '+' : ''}${Number(run.cron_lag_mins).toFixed(1)}m` : '—'})
+                      </div>
+                    </div>
+                    <svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform ${isExpanded ? 'rotate-180' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                  ${isExpanded ? `
+                    <div class="px-4 pb-3.5 pt-2 border-t border-slate-800/80 space-y-2.5">
+                      ${errBox}
+                      ${run.note && evals.length > 0 ? `<div class="text-[11px] text-slate-300 bg-slate-900/60 border border-slate-800 rounded-lg px-2.5 py-1.5">${escapeHTML(run.note)}</div>` : ''}
+                      ${evalRows}
+                    </div>
+                  ` : ''}
+                </article>
+              `;
+            }).join('')
+          : `<div class="rounded-2xl bg-[#1E293B] border border-slate-800 p-6 text-center text-xs text-slate-400">No execution runs match this filter yet.</div>`;
+
+        return `
+          <!-- Top Health Strip -->
+          <section class="rounded-2xl bg-[#1E293B] border border-slate-700/80 p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-white">System Health</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${runStatusBadge(lastStatus)}">${escapeHTML(lastStatus)}</span>
+              </div>
+              <a href="./logs/${encodeURIComponent(logDateForFile)}.log" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-blue-300 border border-slate-700 hover:border-blue-500/50 transition">
+                <span>Raw Log (${escapeHTML(logDateForFile)}.log)</span>
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2">
+                <div class="text-[10px] text-slate-400">Last Run (IST)</div>
+                <div class="text-[11px] font-mono font-semibold text-slate-200 mt-0.5 truncate">${escapeHTML(lastTime)}</div>
+              </div>
+              <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2">
+                <div class="text-[10px] text-slate-400">Cron Lag</div>
+                <div class="text-xs font-mono font-bold tabular-nums text-slate-200 mt-0.5">${escapeHTML(lagText)}</div>
+              </div>
+              <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2">
+                <div class="text-[10px] text-slate-400">Today's Runs</div>
+                <div class="text-xs font-mono font-bold tabular-nums text-emerald-300 mt-0.5">${todaysCount} / 7</div>
+              </div>
+            </div>
+          </section>
+
+          <div class="flex items-center gap-2 flex-wrap">${filterButtons}</div>
+          <div class="space-y-3">${runCards}</div>
+        `;
+      }
+
       function render() {
         renderHeader();
         const root = document.getElementById('paper-root');
@@ -502,20 +694,46 @@
               render();
             });
           });
-        } else {
+        } else if (activeTab === 'stats') {
           root.innerHTML = renderStatsTab();
+        } else {
+          root.innerHTML = renderLogsTab();
+          root.querySelectorAll('.log-filter-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              logFilter = btn.dataset.logFilter;
+              render();
+            });
+          });
+          root.querySelectorAll('.run-toggle-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const key = btn.dataset.runToggle;
+              if (expandedRunIds.has(key)) expandedRunIds.delete(key);
+              else expandedRunIds.add(key);
+              render();
+            });
+          });
         }
       }
 
       document.getElementById('tab-live').addEventListener('click', () => { activeTab = 'live'; render(); });
       document.getElementById('tab-orders').addEventListener('click', () => { activeTab = 'orders'; render(); });
       document.getElementById('tab-stats').addEventListener('click', () => { activeTab = 'stats'; render(); });
+      document.getElementById('tab-logs').addEventListener('click', () => { activeTab = 'logs'; render(); });
 
       async function init() {
         try {
-          const resp = await fetch(`./data/paper_portfolio.json?t=${Date.now()}`, { cache: 'no-store' });
-          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-          portfolio = await resp.json();
+          const ts = Date.now();
+          const [portResp, logsResp] = await Promise.all([
+            fetch(`./data/paper_portfolio.json?t=${ts}`, { cache: 'no-store' }),
+            fetch(`./data/execution_logs.json?t=${ts}`, { cache: 'no-store' }).catch(() => null),
+          ]);
+          if (!portResp.ok) throw new Error(`HTTP ${portResp.status}`);
+          portfolio = await portResp.json();
+          if (logsResp && logsResp.ok) {
+            executionLogs = await logsResp.json();
+          } else {
+            executionLogs = { runs: [] };
+          }
           render();
         } catch (err) {
           document.getElementById('paper-refreshed').textContent = 'Data unavailable';

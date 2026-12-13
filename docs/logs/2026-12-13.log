@@ -1,0 +1,7 @@
+==============================================================================
+[13 Dec 2026, 10:26 PM IST] RUN=local_20261213_222639 | TRIGGER=local | STATUS=SUCCESS
+Slot=15:35 IST (lag +411.7m) | Duration=0.86s | Scanned=3 Hits=0 NotHit=3 Missed=0 Exits=0 Errors=0
+  - INDIGO       [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=5802.0 TargetEntry=5617.2 Candles=0 (none) | No new completed 5m candles since last check; LTP ₹5,802.00 (+3.18%) vs Entry ₹5,617.20.
+  - MOTHERSON    [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=169.21 TargetEntry=168.95 Candles=0 (none) | No new completed 5m candles since last check; LTP ₹169.21 (-0.07%) vs Entry ₹168.95.
+  - PIDILITIND   [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=1639.2 TargetEntry=1614.6 Candles=0 (none) | No new completed 5m candles since last check; LTP ₹1,639.20 (+1.45%) vs Entry ₹1,614.60.
+
