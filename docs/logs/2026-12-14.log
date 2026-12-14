@@ -5,3 +5,10 @@ Slot=12:35 IST (lag -15.2m) | Duration=0.64s | Scanned=3 Hits=1 NotHit=2 Missed=
   - MOTHERSON    [ENTRY_HIT] WAITING_FOR_ENTRY -> OPEN_T1 | LTP=167.13 TargetEntry=168.95 Candles=36 (09:15..12:10) | ENTRY_HIT: Bought 29 @ ₹168.85 at 09:30 IST (Blocked ₹4,896.65).
   - PIDILITIND   [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=1640.0 TargetEntry=1614.6 Candles=36 (09:15..12:10) | Low ₹1,636.00 at 09:30 IST stayed +1.33% above Entry (₹1,614.60).
 
+==============================================================================
+[14 Dec 2026, 02:34 PM IST] RUN=49250266228 | TRIGGER=workflow_dispatch | STATUS=SUCCESS
+Slot=14:35 IST (lag -0.3m) | Duration=0.46s | Scanned=3 Hits=0 NotHit=2 Missed=0 Exits=0 Errors=0
+  - INDIGO       [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=5740.5 TargetEntry=5617.2 Candles=27 (12:15..14:25) | Low ₹5,707.50 at 13:25 IST stayed +1.61% above Entry (₹5,617.20).
+  - MOTHERSON    [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | LTP=167.36 TargetEntry=174.85 Candles=27 (12:15..14:25) | Holding 29 qty: LTP ₹167.36 | Unrl P&L ₹-43.21 (-0.88%) | SL ₹161.85 | T2 ₹192.55.
+  - PIDILITIND   [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=1639.8 TargetEntry=1614.6 Candles=27 (12:15..14:25) | Low ₹1,636.00 at 13:05 IST stayed +1.33% above Entry (₹1,614.60).
+
