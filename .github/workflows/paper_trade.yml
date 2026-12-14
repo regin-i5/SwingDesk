@@ -2,8 +2,8 @@ name: Hourly NSE Paper Trade Engine
 
 on:
   schedule:
-    # 9:35, 10:35, 11:35, 12:35, 13:35, 14:35, 15:35 IST, Monday to Friday
-    - cron: '5 4,5,6,7,8,9,10 * * 1-5'
+    # 9:35, 10:35, 11:35, 12:35, 13:35, 14:35, 15:35 IST (Mon-Fri)
+    - cron: '5 4-10 * * 1-5'
   workflow_dispatch:
 
 concurrency:
@@ -48,9 +48,9 @@ jobs:
             echo "No changes to paper portfolio, funds, or execution logs; skipping commit."
             exit 0
           fi
-          git commit -m "chore: update NSE paper trade ledger & logs [skip ci]"
-          git pull --rebase origin "${GITHUB_REF_NAME:-main}"
-          git push
+          git commit -m "chore: update NSE paper trade ledger & logs"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}"
+          git push origin "${GITHUB_REF_NAME:-main}"
 
       - name: Fail job if paper trading engine failed
         if: ${{ steps.run_trader.outcome == 'failure' }}
