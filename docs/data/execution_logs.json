@@ -1,10 +1,98 @@
 {
   "meta": {
-    "updated_at_ist": "2026-12-13T22:38:51+05:30",
+    "updated_at_ist": "2026-12-14T12:19:49+05:30",
     "max_runs": 50,
-    "total_runs_stored": 2
+    "total_runs_stored": 3
   },
   "runs": [
+    {
+      "run_id": "49230084939",
+      "started_at_ist": "2026-12-14T12:19:48+05:30",
+      "finished_at_ist": "2026-12-14T12:19:49+05:30",
+      "started_at_display": "14 Dec 2026, 12:19 PM IST",
+      "date_ist": "2026-12-14",
+      "duration_sec": 0.64,
+      "trigger": "workflow_dispatch",
+      "scheduled_slot_ist": "12:35 IST",
+      "cron_lag_mins": -15.2,
+      "status": "SUCCESS",
+      "summary_counts": {
+        "scanned": 3,
+        "entries_hit": 1,
+        "entries_not_hit": 2,
+        "entries_missed": 0,
+        "exits_hit": 0,
+        "data_errors": 0
+      },
+      "note": null,
+      "error_detail": null,
+      "stock_evaluations": [
+        {
+          "symbol": "INDIGO",
+          "prev_state": "WAITING_FOR_ENTRY",
+          "new_state": "WAITING_FOR_ENTRY",
+          "candles_checked": {
+            "count": 36,
+            "range_ist": "09:15..12:10",
+            "first_candle_ist": "2026-12-14T09:15:00+05:30",
+            "last_candle_ist": "2026-12-14T12:10:00+05:30"
+          },
+          "ltp": 5717.0,
+          "window_low": 5713.0,
+          "window_high": 5818.0,
+          "target_entry": 5617.2,
+          "active_sl": 5463.35,
+          "target_price": 6368.35,
+          "distance_to_entry_pct": 1.71,
+          "outcome": "ENTRY_NOT_HIT",
+          "detail_note": "Low ₹5,713.00 at 12:10 IST stayed +1.71% above Entry (₹5,617.20)."
+        },
+        {
+          "symbol": "MOTHERSON",
+          "prev_state": "WAITING_FOR_ENTRY",
+          "new_state": "OPEN_T1",
+          "candles_checked": {
+            "count": 36,
+            "range_ist": "09:15..12:10",
+            "first_candle_ist": "2026-12-14T09:15:00+05:30",
+            "last_candle_ist": "2026-12-14T12:10:00+05:30"
+          },
+          "ltp": 167.13,
+          "window_low": 167.13,
+          "window_high": 170.39,
+          "target_entry": 168.95,
+          "active_sl": 161.85,
+          "target_price": 192.55,
+          "distance_to_entry_pct": -1.08,
+          "outcome": "ENTRY_HIT",
+          "fill_timestamp_ist": "2026-12-14T09:30:00+05:30",
+          "fill_price": 168.85,
+          "qty": 29,
+          "blocked_capital_inr": 4896.65,
+          "detail_note": "ENTRY_HIT: Bought 29 @ ₹168.85 at 09:30 IST (Blocked ₹4,896.65)."
+        },
+        {
+          "symbol": "PIDILITIND",
+          "prev_state": "WAITING_FOR_ENTRY",
+          "new_state": "WAITING_FOR_ENTRY",
+          "candles_checked": {
+            "count": 36,
+            "range_ist": "09:15..12:10",
+            "first_candle_ist": "2026-12-14T09:15:00+05:30",
+            "last_candle_ist": "2026-12-14T12:10:00+05:30"
+          },
+          "ltp": 1640.0,
+          "window_low": 1636.0,
+          "window_high": 1652.9,
+          "target_entry": 1614.6,
+          "active_sl": 1534.6,
+          "target_price": 1792.25,
+          "distance_to_entry_pct": 1.33,
+          "outcome": "ENTRY_NOT_HIT",
+          "detail_note": "Low ₹1,636.00 at 09:30 IST stayed +1.33% above Entry (₹1,614.60)."
+        }
+      ]
+    },
     {
       "run_id": "49138472450",
       "started_at_ist": "2026-12-13T22:38:50+05:30",
