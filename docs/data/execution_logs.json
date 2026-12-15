@@ -1,10 +1,178 @@
 {
   "meta": {
-    "updated_at_ist": "2026-12-15T08:58:49+05:30",
+    "updated_at_ist": "2026-12-15T22:00:07+05:30",
     "max_runs": 50,
-    "total_runs_stored": 5
+    "total_runs_stored": 6
   },
   "runs": [
+    {
+      "run_id": "49589885592",
+      "started_at_ist": "2026-12-15T22:00:06+05:30",
+      "finished_at_ist": "2026-12-15T22:00:07+05:30",
+      "started_at_display": "15 Dec 2026, 10:00 PM IST",
+      "date_ist": "2026-12-15",
+      "duration_sec": 1.62,
+      "trigger": "workflow_dispatch",
+      "scheduled_slot_ist": "15:35 IST",
+      "cron_lag_mins": 385.1,
+      "status": "SUCCESS",
+      "summary_counts": {
+        "scanned": 7,
+        "entries_hit": 0,
+        "entries_not_hit": 6,
+        "entries_missed": 0,
+        "exits_hit": 0,
+        "data_errors": 0
+      },
+      "note": null,
+      "error_detail": null,
+      "stock_evaluations": [
+        {
+          "symbol": "INDIGO",
+          "prev_state": "WAITING_FOR_ENTRY",
+          "new_state": "WAITING_FOR_ENTRY",
+          "candles_checked": {
+            "count": 75,
+            "range_ist": "09:15..15:25",
+            "first_candle_ist": "2026-12-15T09:15:00+05:30",
+            "last_candle_ist": "2026-12-15T15:25:00+05:30"
+          },
+          "ltp": 5785.0,
+          "window_low": 5729.0,
+          "window_high": 5811.0,
+          "target_entry": 5617.2,
+          "active_sl": 5463.35,
+          "target_price": 6368.35,
+          "distance_to_entry_pct": 1.99,
+          "outcome": "ENTRY_NOT_HIT",
+          "detail_note": "Low ₹5,729.00 at 09:35 IST stayed +1.99% above Entry (₹5,617.20)."
+        },
+        {
+          "symbol": "MOTHERSON",
+          "prev_state": "OPEN_T1",
+          "new_state": "OPEN_T1",
+          "candles_checked": {
+            "count": 75,
+            "range_ist": "09:15..15:25",
+            "first_candle_ist": "2026-12-15T09:15:00+05:30",
+            "last_candle_ist": "2026-12-15T15:25:00+05:30"
+          },
+          "ltp": 169.0,
+          "window_low": 168.7,
+          "window_high": 174.7,
+          "target_entry": 174.85,
+          "active_sl": 161.85,
+          "target_price": 192.55,
+          "distance_to_entry_pct": -3.35,
+          "outcome": "HOLDING_MONITORED",
+          "unrealized_pnl_inr": 4.35,
+          "unrealized_pnl_pct": 0.09,
+          "distance_to_sl_pct": 4.23,
+          "distance_to_target_pct": 13.93,
+          "detail_note": "Holding 29 qty: LTP ₹169.00 | Unrl P&L ₹+4.35 (+0.09%) | SL ₹161.85 | T2 ₹192.55."
+        },
+        {
+          "symbol": "PIDILITIND",
+          "prev_state": "WAITING_FOR_ENTRY",
+          "new_state": "WAITING_FOR_ENTRY",
+          "candles_checked": {
+            "count": 75,
+            "range_ist": "09:15..15:25",
+            "first_candle_ist": "2026-12-15T09:15:00+05:30",
+            "last_candle_ist": "2026-12-15T15:25:00+05:30"
+          },
+          "ltp": 1638.0,
+          "window_low": 1630.3,
+          "window_high": 1650.0,
+          "target_entry": 1614.6,
+          "active_sl": 1534.6,
+          "target_price": 1792.25,
+          "distance_to_entry_pct": 0.97,
+          "outcome": "ENTRY_NOT_HIT",
+          "detail_note": "Low ₹1,630.30 at 12:55 IST stayed +0.97% above Entry (₹1,614.60)."
+        },
+        {
+          "symbol": "GAIL",
+          "prev_state": "WAITING_FOR_ENTRY",
+          "new_state": "WAITING_FOR_ENTRY",
+          "candles_checked": {
+            "count": 0,
+            "range_ist": null,
+            "first_candle_ist": "2026-12-15T15:25:00+05:30",
+            "last_candle_ist": "2026-12-15T15:25:00+05:30"
+          },
+          "ltp": 188.25,
+          "window_low": 188.1,
+          "window_high": 188.47,
+          "target_entry": 186.6,
+          "active_sl": 176.4,
+          "target_price": 238.25,
+          "distance_to_entry_pct": 0.8,
+          "outcome": "ENTRY_NOT_HIT",
+          "detail_note": "No new completed 5m candles since last check; LTP ₹188.25 (+0.80%) vs Entry ₹186.60."
+        },
+        {
+          "symbol": "TECHM",
+          "prev_state": "WAITING_FOR_ENTRY",
+          "new_state": "WAITING_FOR_ENTRY",
+          "candles_checked": {
+            "count": 0,
+            "range_ist": null,
+            "first_candle_ist": "2026-12-15T15:25:00+05:30",
+            "last_candle_ist": "2026-12-15T15:25:00+05:30"
+          },
+          "ltp": 964.5,
+          "window_low": 962.2,
+          "window_high": 964.95,
+          "target_entry": 964.0,
+          "active_sl": 928.55,
+          "target_price": 1073.6,
+          "distance_to_entry_pct": -0.19,
+          "outcome": "ENTRY_NOT_HIT",
+          "detail_note": "No new completed 5m candles since last check; LTP ₹964.50 (-0.19%) vs Entry ₹964.00."
+        },
+        {
+          "symbol": "WIPRO",
+          "prev_state": "WAITING_FOR_ENTRY",
+          "new_state": "WAITING_FOR_ENTRY",
+          "candles_checked": {
+            "count": 0,
+            "range_ist": null,
+            "first_candle_ist": "2026-12-15T15:25:00+05:30",
+            "last_candle_ist": "2026-12-15T15:25:00+05:30"
+          },
+          "ltp": 195.69,
+          "window_low": 195.69,
+          "window_high": 196.1,
+          "target_entry": 195.9,
+          "active_sl": 190.05,
+          "target_price": 226.95,
+          "distance_to_entry_pct": -0.11,
+          "outcome": "ENTRY_NOT_HIT",
+          "detail_note": "No new completed 5m candles since last check; LTP ₹195.69 (-0.11%) vs Entry ₹195.90."
+        },
+        {
+          "symbol": "INFY",
+          "prev_state": "WAITING_FOR_ENTRY",
+          "new_state": "WAITING_FOR_ENTRY",
+          "candles_checked": {
+            "count": 0,
+            "range_ist": null,
+            "first_candle_ist": "2026-12-15T15:25:00+05:30",
+            "last_candle_ist": "2026-12-15T15:25:00+05:30"
+          },
+          "ltp": 1167.6,
+          "window_low": 1166.7,
+          "window_high": 1168.9,
+          "target_entry": 1164.75,
+          "active_sl": 1095.65,
+          "target_price": 1474.5,
+          "distance_to_entry_pct": 0.17,
+          "outcome": "ENTRY_NOT_HIT",
+          "detail_note": "No new completed 5m candles since last check; LTP ₹1,167.60 (+0.17%) vs Entry ₹1,164.75."
+        }
+      ]
+    },
     {
       "run_id": "49455223115",
       "started_at_ist": "2026-12-15T08:58:49+05:30",
