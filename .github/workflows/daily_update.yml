@@ -13,10 +13,6 @@ concurrency:
 permissions:
   contents: write
 
-concurrency:
-  group: swingdesk-main-branch
-  cancel-in-progress: false
-
 jobs:
   update-signals:
     runs-on: ubuntu-latest
