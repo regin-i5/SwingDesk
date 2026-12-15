@@ -6,8 +6,10 @@ from __future__ import annotations
 import json
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -178,6 +180,142 @@ class TestTrendlineScannerV2(unittest.TestCase):
         audit = us._fallback_visual_audit(cand, "unit-test")
         self.assertTrue(audit["verdict_reason"])
         self.assertIn("READY NOW", audit["verdict_reason"])
+
+    def test_no_right_edge_pivot_repainting(self) -> None:
+        # Synthetic daily series with gentle wave peaks at bars 40 & 120, plus a sharp spike on final bar 199
+        dates = pd.date_range("2025-06-01", periods=200, freq="B")
+        base = 100.0 + 2.0 * np.sin(np.linspace(0, 8, 200))
+        close = base.copy()
+        high = base + 0.8
+        low = base - 0.8
+        open_ = base - 0.2
+        for p_idx in (40, 120):
+            high[p_idx] = 110.0
+            close[p_idx] = 108.0
+            open_[p_idx] = 106.0
+        # Final bar spikes much higher, which naive argrelextrema would pick at right edge
+        high[-1] = 118.0
+        close[-1] = 114.0
+        open_[-1] = 110.0
+        df = pd.DataFrame({"Open": open_, "High": high, "Low": low, "Close": close, "Volume": np.full(200, 500_000.0)}, index=dates)
+
+        line = ts._fit_best_trendline(
+            df,
+            timeframe="Daily",
+            kind="resistance",
+            color="blue",
+            order=5,
+            grace_bars=15,
+            today_ts=dates[-1],
+            last_close=float(close[-1]),
+            max_pivots=12,
+        )
+        self.assertIsNotNone(line)
+        final_date_str = dates[-1].strftime("%Y-%m-%d")
+        self.assertNotEqual(line["x2_date"], final_date_str)
+        self.assertNotEqual(line["x1_date"], final_date_str)
+        # Confirmed interior bars strictly before (len - 1 - 5) must be chosen
+        self.assertLessEqual(line["x2_date"], dates[199 - 5].strftime("%Y-%m-%d"))
+
+    def test_closed_bar_resampling_and_forward_projection(self) -> None:
+        ist = ZoneInfo("Asia/Kolkata")
+        # Build ~18 months ending on Tuesday 2026-12-15 (mid-week AND mid-month!)
+        dates = pd.date_range("2025-07-01", "2026-12-15", freq="B")
+        n = len(dates)
+        base = np.linspace(100.0, 150.0, n)
+        df = pd.DataFrame(
+            {
+                "Open": base - 0.5,
+                "High": base + 1.5,
+                "Low": base - 1.5,
+                "Close": base,
+                "Volume": np.full(n, 400_000.0),
+            },
+            index=dates,
+        )
+
+        # Mid-day before 15:35 IST -> daily drops 2026-12-15
+        closed_midday = ts.drop_incomplete_daily_candle(df, now_ist=datetime(2026, 12, 15, 11, 30, tzinfo=ist), include_live=False)
+        self.assertEqual(closed_midday.index[-1].strftime("%Y-%m-%d"), "2026-12-14")
+
+        # Post-close 16:15 IST on Tuesday 2026-12-15 -> daily keeps 2026-12-15, Weekly drops 2026-12-18, Monthly drops 2026-12-31
+        now_eod = datetime(2026, 12, 15, 16, 15, tzinfo=ist)
+        df_w, df_m = ts.resample_timeframes(df, now_ist=now_eod, include_live=False)
+        self.assertLessEqual(df_w.index[-1].strftime("%Y-%m-%d"), "2026-12-11")
+        self.assertLessEqual(df_m.index[-1].strftime("%Y-%m-%d"), "2026-11-30")
+
+        # Trendlines fit on dropped Monthly/Weekly still project y_today cleanly to eval_date (2026-12-15)
+        tl = ts.detect_multitimeframe_trendlines(df, now_ist=now_eod, include_live=False)
+        mr = tl["monthly_resistance"]
+        if mr is not None:
+            expected_proj = ts.project_line_at(mr, dates[-1])
+            self.assertEqual(mr["y_today"], expected_proj)
+            self.assertLessEqual(mr["x2_date"], "2026-11-30")
+
+    def test_multiday_anchor_stability_and_dividend_adjustment_safety(self) -> None:
+        ist = ZoneInfo("Asia/Kolkata")
+        # Construct 600-day series ending Monday 2026-12-14 (T-1) and Tuesday 2026-12-15 (T)
+        dates = pd.date_range("2024-08-01", "2026-12-15", freq="B")
+        n = len(dates)
+        rng = np.random.default_rng(7)
+        base = np.linspace(800.0, 960.0, n) + np.sin(np.linspace(0, 12, n)) * 25.0
+        high = base + 8.0
+        low = base - 8.0
+        open_ = base - 2.0
+        close = base + rng.uniform(-3.0, 3.0, size=n)
+        vol = np.full(n, 1_000_000.0)
+        df_t = pd.DataFrame({"Open": open_, "High": high, "Low": low, "Close": close, "Volume": vol}, index=dates)
+        df_t_minus_1 = df_t.iloc[:-1].copy()
+
+        now_t1 = datetime(2026, 12, 14, 16, 15, tzinfo=ist)
+        now_t = datetime(2026, 12, 15, 16, 15, tzinfo=ist)
+
+        locks_t1: dict = {}
+        tl_t1 = ts.detect_multitimeframe_trendlines(df_t_minus_1, now_ist=now_t1, include_live=False, out_locks=locks_t1)
+        locks_t: dict = {}
+        tl_t = ts.detect_multitimeframe_trendlines(df_t, now_ist=now_t, include_live=False, symbol_locks=locks_t1, out_locks=locks_t)
+
+        # Monthly & Weekly anchors stay locked across T-1 -> T
+        for key in ("monthly_resistance", "monthly_support", "weekly_resistance", "weekly_support", "daily_resistance", "daily_support"):
+            if tl_t1[key] is not None and tl_t[key] is not None:
+                self.assertEqual((tl_t1[key]["x1_date"], tl_t1[key]["x2_date"]), (tl_t[key]["x1_date"], tl_t[key]["x2_date"]))
+
+        # Persisted locks must NOT store raw anchor prices
+        for lock_entry in locks_t.values():
+            self.assertNotIn("y1", lock_entry)
+            self.assertNotIn("y2", lock_entry)
+
+        # Simulate a 5% retroactive dividend adjustment across history -> locked (x1_date, x2_date) reconstructs at exact 0.95x prices
+        df_adj = df_t * 0.95
+        df_adj["Volume"] = df_t["Volume"]
+        tl_adj = ts.detect_multitimeframe_trendlines(df_adj, now_ist=now_t, include_live=False, symbol_locks=locks_t)
+        for key in ("weekly_resistance", "daily_resistance"):
+            if tl_t[key] is not None and tl_adj[key] is not None:
+                self.assertEqual((tl_t[key]["x1_date"], tl_t[key]["x2_date"]), (tl_adj[key]["x1_date"], tl_adj[key]["x2_date"]))
+                self.assertAlmostEqual(tl_adj[key]["y_today"], round(tl_t[key]["y_today"] * 0.95, 2), delta=0.05)
+
+    def test_continuity_bonus_and_gemini_schema(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "swing_plan.json"
+            p.write_text(
+                json.dumps(
+                    {
+                        "stocks": [
+                            {"symbol": "TECHM", "ai_analysis": {"verdict": "READY NOW"}},
+                            {"symbol": "INFY", "ai_analysis": {"verdict": "WAIT FOR BREAKOUT"}},
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            prev_ready = ts._load_previous_ready_symbols(p)
+            self.assertEqual(prev_ready, {"TECHM"})
+
+        schema = us.ChartVisualAudit.model_json_schema()
+        self.assertEqual(
+            schema["properties"]["verdict"]["enum"],
+            ["READY NOW", "WAIT FOR PULLBACK", "WAIT FOR BREAKOUT", "AVOID"],
+        )
 
 
 if __name__ == "__main__":

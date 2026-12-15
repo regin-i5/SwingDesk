@@ -13,6 +13,10 @@ concurrency:
 permissions:
   contents: write
 
+concurrency:
+  group: swingdesk-main-branch
+  cancel-in-progress: false
+
 jobs:
   update-signals:
     runs-on: ubuntu-latest
@@ -38,11 +42,11 @@ jobs:
         run: |
           python scripts/update_signals.py
 
-      - name: Commit and push updated swing_plan.json, history, and charts
+      - name: Commit and push updated swing_plan.json, history, state, and charts
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/data/ docs/charts/
+          git add -A docs/data/ docs/charts/
           if git diff --staged --quiet; then
             echo "No changes to commit."
             exit 0

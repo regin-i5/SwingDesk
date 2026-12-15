@@ -13,17 +13,27 @@ from __future__ import annotations
 import json
 import math
 import time
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
 import yfinance as yf
 from scipy.signal import argrelextrema
 
+IST = ZoneInfo("Asia/Kolkata")
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG_PATH = ROOT_DIR / "config.json"
 DEFAULT_NIFTY100_PATH = ROOT_DIR / "data" / "nifty100.json"
+DEFAULT_TRENDLINES_STATE_PATH = ROOT_DIR / "docs" / "data" / "trendlines_state.json"
+
+MARKET_CLOSE_HOUR_IST = 15
+MARKET_CLOSE_MINUTE_IST = 35
+LOCK_HYSTERESIS_POINTS = 3.5
+LOCK_HYSTERESIS_PCT = 0.15
+CONTINUITY_BONUS_POINTS = 2.0
 
 NSE_TICK_SIZE = 0.05
 
@@ -104,7 +114,7 @@ def load_nifty100_universe(nifty100_path: Path = DEFAULT_NIFTY100_PATH) -> list[
 
 def fetch_bulk_ohlcv(
     tickers: list[str],
-    period: str = "5y",
+    period: str = "10y",
     min_success_ratio: float = 0.70,
     max_retries: int = 3,
 ) -> dict[str, pd.DataFrame]:
@@ -277,8 +287,42 @@ def compute_indicators(df: pd.DataFrame) -> dict[str, Any]:
     }
 
 
-def resample_timeframes(df_daily: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Resample daily OHLCV into Weekly (W-FRI) and Monthly (ME) bars."""
+def _is_market_closed_ist(now_ist: datetime | None = None) -> tuple[date, bool]:
+    now = (now_ist or datetime.now(IST)).astimezone(IST)
+    closed = (now.hour, now.minute) >= (MARKET_CLOSE_HOUR_IST, MARKET_CLOSE_MINUTE_IST)
+    return now.date(), closed
+
+
+def drop_incomplete_daily_candle(
+    df_daily: pd.DataFrame,
+    now_ist: datetime | None = None,
+    include_live: bool = False,
+) -> pd.DataFrame:
+    """Drop partial intraday daily bar when current IST time is before 15:35."""
+    if include_live or df_daily.empty or len(df_daily) < 2:
+        return df_daily
+    today_date, market_closed = _is_market_closed_ist(now_ist)
+    last_date = pd.Timestamp(df_daily.index[-1]).date()
+    if last_date > today_date or (last_date == today_date and not market_closed):
+        return df_daily.iloc[:-1]
+    return df_daily
+
+
+def _all_remaining_month_days_weekend(today_date: date, month_end_date: date) -> bool:
+    """Return True if all remaining calendar days after today_date through month_end_date are Sat/Sun."""
+    if month_end_date <= today_date:
+        return False
+    delta_days = (month_end_date - today_date).days
+    return all((today_date + timedelta(days=offset)).weekday() >= 5 for offset in range(1, delta_days + 1))
+
+
+def resample_timeframes(
+    df_daily: pd.DataFrame,
+    now_ist: datetime | None = None,
+    include_live: bool = False,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Resample closed daily OHLCV into Weekly (W-FRI) and Monthly (ME) bars, dropping unclosed trailing periods."""
+    closed_daily = drop_incomplete_daily_candle(df_daily, now_ist=now_ist, include_live=include_live)
     agg = {
         "Open": "first",
         "High": "max",
@@ -286,8 +330,27 @@ def resample_timeframes(df_daily: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFr
         "Close": "last",
         "Volume": "sum",
     }
-    df_weekly = df_daily.resample("W-FRI").agg(agg).dropna(subset=["Open", "High", "Low", "Close"])
-    df_monthly = df_daily.resample("ME").agg(agg).dropna(subset=["Open", "High", "Low", "Close"])
+    df_weekly = closed_daily.resample("W-FRI").agg(agg).dropna(subset=["Open", "High", "Low", "Close"])
+    df_monthly = closed_daily.resample("ME").agg(agg).dropna(subset=["Open", "High", "Low", "Close"])
+
+    if not include_live:
+        today_date, market_closed = _is_market_closed_ist(now_ist)
+        if len(df_weekly) > 1:
+            w_last_date = pd.Timestamp(df_weekly.index[-1]).date()
+            if w_last_date > today_date or (w_last_date == today_date and not market_closed):
+                df_weekly = df_weekly.iloc[:-1]
+
+        if len(df_monthly) > 1:
+            m_last_date = pd.Timestamp(df_monthly.index[-1]).date()
+            drop_month = False
+            if m_last_date > today_date:
+                if not (_all_remaining_month_days_weekend(today_date, m_last_date) and market_closed):
+                    drop_month = True
+            elif m_last_date == today_date and not market_closed:
+                drop_month = True
+            if drop_month:
+                df_monthly = df_monthly.iloc[:-1]
+
     return df_weekly, df_monthly
 
 
@@ -302,6 +365,123 @@ def project_line_at(line: dict[str, Any], target_date: pd.Timestamp) -> float:
     return round(float(line["slope_per_day"] * dx + line["intercept"]), 2)
 
 
+def _evaluate_anchor_pair(
+    dates: pd.DatetimeIndex,
+    xs: np.ndarray,
+    x_today: float,
+    x_prev: float | None,
+    highs: np.ndarray,
+    lows: np.ndarray,
+    body_top: np.ndarray,
+    body_bot: np.ndarray,
+    origin: pd.Timestamp,
+    i1: int,
+    i2: int,
+    timeframe: str,
+    kind: str,
+    color: str,
+    grace_bars: int,
+    last_close: float,
+) -> tuple[float, dict[str, Any]] | None:
+    """Validate and score a single (i1, i2) trendline anchor pair against the current timeframe dataframe."""
+    n_bars = len(dates)
+    if i1 < 0 or i2 <= i1 or (i2 - i1) < 2 or i2 >= n_bars:
+        return None
+    dx = float(xs[i2] - xs[i1])
+    if dx <= 0:
+        return None
+
+    ys_src = highs if kind == "resistance" else lows
+    y1, y2 = float(ys_src[i1]), float(ys_src[i2])
+    slope = (y2 - y1) / dx
+    intercept = y1 - slope * float(xs[i1])
+    y_today = slope * x_today + intercept
+
+    if not math.isfinite(y_today) or y_today <= 0:
+        return None
+    ratio = y_today / last_close
+    if ratio < 0.75 or ratio > 1.28:
+        return None
+    if kind == "support" and slope < -0.002 * last_close:
+        return None
+    if abs(slope) > 0.006 * last_close:
+        return None
+
+    line_vals = slope * xs[i1:] + intercept
+    if np.any(line_vals <= 0):
+        return None
+
+    tol = 0.004  # 0.4% body-cut tolerance
+    touch_tol = 0.012  # 1.2% touch proximity
+    check_end = max(0, n_bars - grace_bars)
+    span_end = max(i2 + 1, check_end)
+    seg_len = span_end - i1
+    seg_line = line_vals[:seg_len]
+
+    if kind == "resistance":
+        if np.any(body_top[i1:span_end] > seg_line * (1.0 + tol)):
+            return None
+        touches = int(np.sum(np.abs(highs[i1:] - line_vals) <= line_vals * touch_tol))
+    else:
+        if np.any(body_bot[i1:span_end] < seg_line * (1.0 - tol)):
+            return None
+        touches = int(np.sum(np.abs(lows[i1:] - line_vals) <= line_vals * touch_tol))
+
+    span_frac = (i2 - i1) / max(1, n_bars)
+    recency_frac = i2 / max(1, n_bars)
+    prox_penalty = abs(y_today - last_close) / last_close
+
+    # Reduced prox_penalty weight (18.0 -> 4.0) so structural touches/span outweigh daily close noise
+    score = touches * 4.0 + span_frac * 3.0 + recency_frac * 2.5 - prox_penalty * 4.0
+    dist_pct = ((last_close - y_today) / y_today) * 100.0
+    y_prev_val = (slope * x_prev + intercept) if x_prev is not None else y_today
+
+    line_dict = {
+        "timeframe": timeframe,
+        "kind": kind,
+        "color": color,
+        "origin_date": origin.strftime("%Y-%m-%d"),
+        "x1_date": dates[i1].strftime("%Y-%m-%d"),
+        "y1": round(y1, 2),
+        "x2_date": dates[i2].strftime("%Y-%m-%d"),
+        "y2": round(y2, 2),
+        "slope_per_day": float(slope),
+        "intercept": float(intercept),
+        "y_today": round(float(y_today), 2),
+        "y_prev": round(float(y_prev_val), 2),
+        "touches": max(2, touches),
+        "distance_pct": round(float(dist_pct), 2),
+        "fit_score": round(float(score), 4),
+    }
+    return float(score), line_dict
+
+
+def _prepare_tf_arrays(
+    df_tf: pd.DataFrame,
+    today_ts: pd.Timestamp,
+    prev_eval_ts: pd.Timestamp | None,
+) -> dict[str, Any]:
+    highs = df_tf["High"].to_numpy(dtype=float)
+    lows = df_tf["Low"].to_numpy(dtype=float)
+    opens = df_tf["Open"].to_numpy(dtype=float)
+    closes = df_tf["Close"].to_numpy(dtype=float)
+    dates = df_tf.index
+    origin = dates[0]
+    xs = np.array([_days_since(d, origin) for d in dates], dtype=float)
+    return {
+        "dates": dates,
+        "date_to_idx": {d.strftime("%Y-%m-%d"): idx for idx, d in enumerate(dates)},
+        "origin": origin,
+        "xs": xs,
+        "x_today": _days_since(today_ts, origin),
+        "x_prev": _days_since(prev_eval_ts, origin) if prev_eval_ts is not None else None,
+        "highs": highs,
+        "lows": lows,
+        "body_top": np.maximum(opens, closes),
+        "body_bot": np.minimum(opens, closes),
+    }
+
+
 def _fit_best_trendline(
     df_tf: pd.DataFrame,
     timeframe: str,
@@ -311,138 +491,244 @@ def _fit_best_trendline(
     grace_bars: int,
     today_ts: pd.Timestamp,
     last_close: float,
+    max_pivots: int = 12,
+    prev_eval_ts: pd.Timestamp | None = None,
+    _arrays: dict[str, Any] | None = None,
 ) -> dict[str, Any] | None:
-    """Fit a clean non-body-cutting support or resistance line across argrelextrema pivots."""
+    """Fit a clean non-body-cutting support or resistance line across confirmed interior argrelextrema pivots."""
     if len(df_tf) < 6:
         return None
 
-    highs = df_tf["High"].to_numpy(dtype=float)
-    lows = df_tf["Low"].to_numpy(dtype=float)
-    opens = df_tf["Open"].to_numpy(dtype=float)
-    closes = df_tf["Close"].to_numpy(dtype=float)
-    body_top = np.maximum(opens, closes)
-    body_bot = np.minimum(opens, closes)
-    dates = df_tf.index
+    arr = _arrays or _prepare_tf_arrays(df_tf, today_ts, prev_eval_ts)
+    n_bars = len(df_tf)
 
-    origin = dates[0]
-    xs = np.array([_days_since(d, origin) for d in dates], dtype=float)
-    x_today = _days_since(today_ts, origin)
-
-    # Locate pivot indices with fallback order if too few extrema
-    pivots = np.array([], dtype=int)
+    # Strictly filter to confirmed interior bars so unconfirmed rightmost bars never repaint as pivots
+    pivots: list[int] = []
     for ord_try in (order, max(1, order - 1), 1):
         if kind == "resistance":
-            pivots = argrelextrema(highs, np.greater_equal, order=ord_try)[0]
+            raw_pivots = argrelextrema(arr["highs"], np.greater_equal, order=ord_try)[0]
         else:
-            pivots = argrelextrema(lows, np.less_equal, order=ord_try)[0]
-        if len(pivots) >= 2:
+            raw_pivots = argrelextrema(arr["lows"], np.less_equal, order=ord_try)[0]
+        confirmed = [int(p) for p in raw_pivots if ord_try <= int(p) <= (n_bars - 1 - ord_try)]
+        if len(confirmed) >= 2:
+            pivots = confirmed
             break
 
     if len(pivots) < 2:
         return None
 
-    # Focus on up to the most recent 12 pivots for clean structural lines
-    pivots = pivots[-12:]
-    ys_src = highs if kind == "resistance" else lows
-    tol = 0.004  # 0.4% body-cut tolerance
-    touch_tol = 0.012  # 1.2% touch proximity
-    n_bars = len(df_tf)
-    check_end = max(0, n_bars - grace_bars)
-
+    pivots = pivots[-max_pivots:]
     best_score = -1e9
     best_line: dict[str, Any] | None = None
 
     for a_idx in range(len(pivots) - 1):
-        i1 = int(pivots[a_idx])
+        i1 = pivots[a_idx]
         for b_idx in range(a_idx + 1, len(pivots)):
-            i2 = int(pivots[b_idx])
-            if i2 - i1 < 2:
+            i2 = pivots[b_idx]
+            evaluated = _evaluate_anchor_pair(
+                dates=arr["dates"],
+                xs=arr["xs"],
+                x_today=arr["x_today"],
+                x_prev=arr["x_prev"],
+                highs=arr["highs"],
+                lows=arr["lows"],
+                body_top=arr["body_top"],
+                body_bot=arr["body_bot"],
+                origin=arr["origin"],
+                i1=i1,
+                i2=i2,
+                timeframe=timeframe,
+                kind=kind,
+                color=color,
+                grace_bars=grace_bars,
+                last_close=last_close,
+            )
+            if evaluated is None:
                 continue
-            dx = xs[i2] - xs[i1]
-            if dx <= 0:
-                continue
-
-            y1, y2 = float(ys_src[i1]), float(ys_src[i2])
-            slope = (y2 - y1) / dx
-            intercept = y1 - slope * xs[i1]
-            y_today = slope * x_today + intercept
-
-            if not math.isfinite(y_today) or y_today <= 0:
-                continue
-            # Keep lines within a relevant trading band around current price
-            ratio = y_today / last_close
-            if ratio < 0.75 or ratio > 1.28:
-                continue
-            # Support lines shouldn't be crashing steeply; resistance shouldn't be vertical
-            if kind == "support" and slope < -0.002 * last_close:
-                continue
-            if abs(slope) > 0.006 * last_close:
-                continue
-
-            # Line values across bars [i1 .. n_bars-1]
-            line_vals = slope * xs[i1:] + intercept
-            if np.any(line_vals <= 0):
-                continue
-
-            # Strict no-body-cut between i1..i2, and up to check_end (leaving breakout grace at right edge)
-            span_end = max(i2 + 1, check_end)
-            seg_len = span_end - i1
-            seg_line = line_vals[:seg_len]
-
-            if kind == "resistance":
-                if np.any(body_top[i1:span_end] > seg_line * (1.0 + tol)):
-                    continue
-                touches = int(np.sum(np.abs(highs[i1:] - line_vals) <= line_vals * touch_tol))
-            else:
-                if np.any(body_bot[i1:span_end] < seg_line * (1.0 - tol)):
-                    continue
-                touches = int(np.sum(np.abs(lows[i1:] - line_vals) <= line_vals * touch_tol))
-
-            span_frac = (i2 - i1) / max(1, n_bars)
-            recency_frac = i2 / max(1, n_bars)
-            prox_penalty = abs(y_today - last_close) / last_close
-
-            score = touches * 4.0 + span_frac * 3.0 + recency_frac * 2.5 - prox_penalty * 18.0
+            score, line_dict = evaluated
             if score > best_score:
                 best_score = score
-                dist_pct = ((last_close - y_today) / y_today) * 100.0
-                best_line = {
-                    "timeframe": timeframe,
-                    "kind": kind,
-                    "color": color,
-                    "origin_date": origin.strftime("%Y-%m-%d"),
-                    "x1_date": dates[i1].strftime("%Y-%m-%d"),
-                    "y1": round(y1, 2),
-                    "x2_date": dates[i2].strftime("%Y-%m-%d"),
-                    "y2": round(y2, 2),
-                    "slope_per_day": float(slope),
-                    "intercept": float(intercept),
-                    "y_today": round(float(y_today), 2),
-                    "touches": max(2, touches),
-                    "distance_pct": round(float(dist_pct), 2),
-                }
+                best_line = line_dict
 
     return best_line
 
 
-def detect_multitimeframe_trendlines(df_daily: pd.DataFrame) -> dict[str, dict[str, Any] | None]:
-    """Fit Monthly (Red), Weekly (Purple), and Daily (Blue) resistance & support lines."""
-    df_weekly, df_monthly = resample_timeframes(df_daily)
-    today_ts = df_daily.index[-1]
-    last_close = float(df_daily["Close"].iloc[-1])
+def load_trendlines_state(state_path: Path = DEFAULT_TRENDLINES_STATE_PATH) -> dict[str, Any]:
+    """Load persisted date-only trendline anchor locks."""
+    if not state_path.is_file():
+        return {"locks": {}}
+    try:
+        data = json.loads(state_path.read_text(encoding="utf-8"))
+        if isinstance(data, dict) and isinstance(data.get("locks"), dict):
+            return data
+    except Exception:
+        pass
+    return {"locks": {}}
 
-    df_m = df_monthly.tail(60)   # 5Y monthly
-    df_w = df_weekly.tail(104)   # 2Y weekly
-    df_d = df_daily.tail(126)    # 6M daily
 
-    return {
-        "monthly_resistance": _fit_best_trendline(df_m, "Monthly", "resistance", "red", order=2, grace_bars=1, today_ts=today_ts, last_close=last_close),
-        "monthly_support": _fit_best_trendline(df_m, "Monthly", "support", "red", order=2, grace_bars=1, today_ts=today_ts, last_close=last_close),
-        "weekly_resistance": _fit_best_trendline(df_w, "Weekly", "resistance", "purple", order=3, grace_bars=3, today_ts=today_ts, last_close=last_close),
-        "weekly_support": _fit_best_trendline(df_w, "Weekly", "support", "purple", order=3, grace_bars=1, today_ts=today_ts, last_close=last_close),
-        "daily_resistance": _fit_best_trendline(df_d, "Daily", "resistance", "blue", order=5, grace_bars=15, today_ts=today_ts, last_close=last_close),
-        "daily_support": _fit_best_trendline(df_d, "Daily", "support", "blue", order=5, grace_bars=2, today_ts=today_ts, last_close=last_close),
-    }
+def save_trendlines_state(
+    locks: dict[str, Any],
+    state_path: Path = DEFAULT_TRENDLINES_STATE_PATH,
+    now_ist: datetime | None = None,
+) -> None:
+    """Persist date-only anchor locks atomically (never storing raw split/dividend-sensitive prices)."""
+    state_path.parent.mkdir(parents=True, exist_ok=True)
+    ts_str = (now_ist or datetime.now(IST)).astimezone(IST).isoformat(timespec="seconds")
+    payload = {"updated_at_ist": ts_str, "locks": locks}
+    tmp = state_path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp.replace(state_path)
+
+
+def _resolve_with_anchor_lock(
+    df_tf: pd.DataFrame,
+    arrays: dict[str, Any] | None,
+    fresh_line: dict[str, Any] | None,
+    saved_entry: dict[str, Any] | None,
+    timeframe: str,
+    kind: str,
+    color: str,
+    grace_bars: int,
+    last_close: float,
+    now_iso: str,
+) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
+    """Apply date-only anchor persistence with hysteresis locking against adjusted OHLCV."""
+    locked_line: dict[str, Any] | None = None
+    if isinstance(saved_entry, dict) and arrays is not None and len(df_tf) >= 6:
+        x1 = str(saved_entry.get("x1_date", ""))
+        x2 = str(saved_entry.get("x2_date", ""))
+        idx_map = arrays["date_to_idx"]
+        if x1 in idx_map and x2 in idx_map:
+            reconstructed = _evaluate_anchor_pair(
+                dates=arrays["dates"],
+                xs=arrays["xs"],
+                x_today=arrays["x_today"],
+                x_prev=arrays["x_prev"],
+                highs=arrays["highs"],
+                lows=arrays["lows"],
+                body_top=arrays["body_top"],
+                body_bot=arrays["body_bot"],
+                origin=arrays["origin"],
+                i1=idx_map[x1],
+                i2=idx_map[x2],
+                timeframe=timeframe,
+                kind=kind,
+                color=color,
+                grace_bars=grace_bars,
+                last_close=last_close,
+            )
+            if reconstructed is not None:
+                locked_line = reconstructed[1]
+
+    if locked_line is not None:
+        if fresh_line is None or (
+            fresh_line["x1_date"] == locked_line["x1_date"]
+            and fresh_line["x2_date"] == locked_line["x2_date"]
+        ):
+            chosen = fresh_line if fresh_line is not None else locked_line
+            return chosen, {
+                "x1_date": chosen["x1_date"],
+                "x2_date": chosen["x2_date"],
+                "saved_score": chosen["fit_score"],
+                "updated_at": now_iso,
+            }
+
+        locked_score = float(locked_line["fit_score"])
+        fresh_score = float(fresh_line["fit_score"])
+        required_score = max(
+            locked_score + LOCK_HYSTERESIS_POINTS,
+            locked_score * (1.0 + LOCK_HYSTERESIS_PCT) if locked_score > 0 else locked_score + LOCK_HYSTERESIS_POINTS,
+        )
+        if fresh_score >= required_score:
+            return fresh_line, {
+                "x1_date": fresh_line["x1_date"],
+                "x2_date": fresh_line["x2_date"],
+                "saved_score": fresh_line["fit_score"],
+                "updated_at": now_iso,
+            }
+        # Hysteresis lock holds existing anchors
+        return locked_line, {
+            "x1_date": locked_line["x1_date"],
+            "x2_date": locked_line["x2_date"],
+            "saved_score": locked_line["fit_score"],
+            "updated_at": str(saved_entry.get("updated_at") or now_iso),
+        }
+
+    if fresh_line is not None:
+        return fresh_line, {
+            "x1_date": fresh_line["x1_date"],
+            "x2_date": fresh_line["x2_date"],
+            "saved_score": fresh_line["fit_score"],
+            "updated_at": now_iso,
+        }
+    return None, None
+
+
+def detect_multitimeframe_trendlines(
+    df_daily: pd.DataFrame,
+    now_ist: datetime | None = None,
+    include_live: bool = False,
+    symbol_locks: dict[str, Any] | None = None,
+    out_locks: dict[str, Any] | None = None,
+) -> dict[str, dict[str, Any] | None]:
+    """Fit Monthly (Red), Weekly (Purple), and Daily (Blue) trendlines on closed bars projected to eval_date."""
+    closed_daily = drop_incomplete_daily_candle(df_daily, now_ist=now_ist, include_live=include_live)
+    df_weekly, df_monthly = resample_timeframes(closed_daily, now_ist=now_ist, include_live=include_live)
+    eval_date = closed_daily.index[-1]
+    prev_eval_date = closed_daily.index[-2] if len(closed_daily) >= 2 else eval_date
+    last_close = float(closed_daily["Close"].iloc[-1])
+    now_iso = (now_ist or datetime.now(IST)).astimezone(IST).isoformat(timespec="seconds")
+
+    df_m = df_monthly.tail(120)   # Up to 10Y monthly
+    df_w = df_weekly.tail(180)    # ~3.5Y weekly
+    df_d = closed_daily.tail(252) # 1 full trading year daily
+
+    arr_m = _prepare_tf_arrays(df_m, eval_date, prev_eval_date) if len(df_m) >= 6 else None
+    arr_w = _prepare_tf_arrays(df_w, eval_date, prev_eval_date) if len(df_w) >= 6 else None
+    arr_d = _prepare_tf_arrays(df_d, eval_date, prev_eval_date) if len(df_d) >= 6 else None
+
+    specs = (
+        ("monthly_resistance", df_m, arr_m, "Monthly", "resistance", "red", 2, 1, 24),
+        ("monthly_support", df_m, arr_m, "Monthly", "support", "red", 2, 1, 24),
+        ("weekly_resistance", df_w, arr_w, "Weekly", "resistance", "purple", 3, 3, 16),
+        ("weekly_support", df_w, arr_w, "Weekly", "support", "purple", 3, 1, 16),
+        ("daily_resistance", df_d, arr_d, "Daily", "resistance", "blue", 5, 15, 12),
+        ("daily_support", df_d, arr_d, "Daily", "support", "blue", 5, 2, 12),
+    )
+
+    locks_in = symbol_locks if isinstance(symbol_locks, dict) else {}
+    result: dict[str, dict[str, Any] | None] = {}
+    for line_key, df_tf, arr_tf, tf_name, kind, color, order, grace, max_piv in specs:
+        fresh = _fit_best_trendline(
+            df_tf,
+            tf_name,
+            kind,
+            color,
+            order=order,
+            grace_bars=grace,
+            today_ts=eval_date,
+            last_close=last_close,
+            max_pivots=max_piv,
+            prev_eval_ts=prev_eval_date,
+            _arrays=arr_tf,
+        )
+        chosen, new_lock = _resolve_with_anchor_lock(
+            df_tf=df_tf,
+            arrays=arr_tf,
+            fresh_line=fresh,
+            saved_entry=locks_in.get(line_key),
+            timeframe=tf_name,
+            kind=kind,
+            color=color,
+            grace_bars=grace,
+            last_close=last_close,
+            now_iso=now_iso,
+        )
+        result[line_key] = chosen
+        if out_locks is not None and new_lock is not None:
+            out_locks[line_key] = new_lock
+
+    return result
 
 
 def detect_setup_events(
@@ -1125,9 +1411,28 @@ def score_candidate(
     return total, round(best_rr, 2)
 
 
+def _load_previous_ready_symbols(swing_plan_path: Path | None) -> set[str]:
+    """Read yesterday's READY NOW symbols from swing_plan.json for continuity tie-breaking."""
+    if swing_plan_path is None or not swing_plan_path.is_file():
+        return set()
+    try:
+        data = json.loads(swing_plan_path.read_text(encoding="utf-8"))
+        return {
+            str(s.get("symbol", "")).strip()
+            for s in data.get("stocks", [])
+            if isinstance(s, dict) and s.get("ai_analysis", {}).get("verdict") == "READY NOW"
+        }
+    except Exception:
+        return set()
+
+
 def run_stage1_scan(
     config_path: Path = DEFAULT_CONFIG_PATH,
     nifty100_path: Path = DEFAULT_NIFTY100_PATH,
+    trendlines_state_path: Path | None = DEFAULT_TRENDLINES_STATE_PATH,
+    previous_swing_plan_path: Path | None = None,
+    now_ist: datetime | None = None,
+    include_live: bool = False,
 ) -> dict[str, Any]:
     """Run Stage 1 Nifty 100 multi-timeframe trendline scan and shortlist top candidates."""
     cfg = load_config(config_path)
@@ -1146,21 +1451,38 @@ def run_stage1_scan(
             }
             all_tickers.append(p_ticker)
 
-    print(f"[Stage 1] Downloading 5y daily OHLCV for {len(all_tickers)} symbols...", flush=True)
-    ohlcv_map = fetch_bulk_ohlcv(all_tickers, period="5y")
-    print(f"[Stage 1] Fetched valid 5y OHLCV for {len(ohlcv_map)}/{len(all_tickers)} symbols.", flush=True)
+    print(f"[Stage 1] Downloading 10y daily OHLCV for {len(all_tickers)} symbols...", flush=True)
+    ohlcv_map = fetch_bulk_ohlcv(all_tickers, period="10y")
+    print(f"[Stage 1] Fetched valid 10y OHLCV for {len(ohlcv_map)}/{len(all_tickers)} symbols.", flush=True)
+
+    state_data = load_trendlines_state(trendlines_state_path) if trendlines_state_path is not None else {"locks": {}}
+    locks_map: dict[str, Any] = dict(state_data.get("locks", {}))
+    prev_ready_symbols = _load_previous_ready_symbols(previous_swing_plan_path)
 
     qualifying: list[dict[str, Any]] = []
     pinned_candidates: list[dict[str, Any]] = []
     setup_counts = {"BREAKOUT": 0, "RETEST": 0, "SUPPORT_BOUNCE": 0}
 
     for ticker in all_tickers:
-        df_daily = ohlcv_map.get(ticker)
-        if df_daily is None:
+        raw_daily = ohlcv_map.get(ticker)
+        if raw_daily is None:
+            continue
+        df_daily = drop_incomplete_daily_candle(raw_daily, now_ist=now_ist, include_live=include_live)
+        if len(df_daily) < 60:
             continue
 
+        symbol = meta_by_ticker[ticker]["symbol"]
+        updated_sym_locks: dict[str, Any] = {}
         indicators = compute_indicators(df_daily)
-        trendlines = detect_multitimeframe_trendlines(df_daily)
+        trendlines = detect_multitimeframe_trendlines(
+            df_daily,
+            now_ist=now_ist,
+            include_live=include_live,
+            symbol_locks=locks_map.get(symbol),
+            out_locks=updated_sym_locks,
+        )
+        if updated_sym_locks:
+            locks_map[symbol] = updated_sym_locks
         events = detect_setup_events(df_daily, indicators, trendlines)
         overrides = cfg["optional_levels"].get(ticker, {})
         levels = compute_trade_levels(indicators, trendlines, events, overrides=overrides)
@@ -1176,6 +1498,11 @@ def run_stage1_scan(
         is_pinned = ticker in pinned_set
         qualifies = bool(events) and best_rr >= 1.8 and has_qty
 
+        continuity_bonus = 0.0
+        if qualifies and symbol in prev_ready_symbols:
+            continuity_bonus = CONTINUITY_BONUS_POINTS
+            score = round(min(100.0, score + continuity_bonus), 1)
+
         if not qualifies and not is_pinned:
             continue
 
@@ -1184,10 +1511,11 @@ def run_stage1_scan(
 
         candidate = {
             "ticker": ticker,
-            "symbol": meta_by_ticker[ticker]["symbol"],
+            "symbol": symbol,
             "name": meta_by_ticker[ticker]["name"],
             "industry": meta_by_ticker[ticker]["industry"],
             "is_pinned": is_pinned,
+            "continuity_bonus": continuity_bonus,
             "swing_score": score,
             "best_rr": best_rr,
             "primary_setup": events[0]["setup_type"] if events else "PINNED_WATCH",
@@ -1203,6 +1531,9 @@ def run_stage1_scan(
             pinned_candidates.append(candidate)
         if qualifies:
             qualifying.append(candidate)
+
+    if trendlines_state_path is not None:
+        save_trendlines_state(locks_map, state_path=trendlines_state_path, now_ist=now_ist)
 
     qualifying.sort(key=lambda c: (-c["swing_score"], -c["best_rr"], -c["indicators"]["volume_vs_20d_avg"]))
 

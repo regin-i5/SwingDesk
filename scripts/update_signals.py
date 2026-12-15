@@ -14,8 +14,10 @@ import argparse
 import base64
 import json
 import os
+import re
 import sys
 import time
+from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Literal
@@ -33,6 +35,7 @@ try:
         BROKER_FEE_CONFIG,
         DEFAULT_CONFIG_PATH,
         DEFAULT_NIFTY100_PATH,
+        DEFAULT_TRENDLINES_STATE_PATH,
         YahooFinanceFetchError,
         project_line_at,
         run_stage1_scan,
@@ -42,18 +45,25 @@ except ImportError:
         BROKER_FEE_CONFIG,
         DEFAULT_CONFIG_PATH,
         DEFAULT_NIFTY100_PATH,
+        DEFAULT_TRENDLINES_STATE_PATH,
         YahooFinanceFetchError,
         project_line_at,
         run_stage1_scan,
     )
 
 IST = ZoneInfo("Asia/Kolkata")
+PT = ZoneInfo("America/Los_Angeles")
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_OUTPUT_PATH = ROOT_DIR / "docs" / "data" / "swing_plan.json"
 DEFAULT_CHARTS_DIR = ROOT_DIR / "docs" / "charts"
+DEFAULT_QUOTA_STATE_PATH = ROOT_DIR / "docs" / "data" / "gemini_quota_state.json"
 
-GEMINI_MODEL = "gemini-4-hydrogen"
-GEMINI_FALLBACK_MODELS = ("gemini-3.5-flash-lite",)
+PRIMARY_MODEL = "gemini-4-hydrogen"
+FALLBACK_MODEL = "gemini-3.5-flash-lite"
+GEMINI_MODEL = PRIMARY_MODEL
+GEMINI_FALLBACK_MODELS = (FALLBACK_MODEL,)
+SUPPORTED_GEMINI4_THINKING_LEVELS = ("low", "medium", "high")
+DAILY_QUOTA_MARKERS = ("perday", "requestsperday", "generaterequestsperday", "daily", "per day")
 INTER_CALL_SLEEP_SECONDS = 8.0
 
 
@@ -273,14 +283,388 @@ def _fallback_visual_audit(candidate: dict[str, Any], reason: str) -> dict[str, 
     }
 
 
+def resolve_gemini_settings(config_path: Path = DEFAULT_CONFIG_PATH) -> dict[str, str]:
+    """Load and validate Gemini model settings, keeping supported primary/fallback IDs."""
+    gemini_cfg: dict[str, Any] = {}
+    if config_path.is_file():
+        try:
+            raw = json.loads(config_path.read_text(encoding="utf-8"))
+            if isinstance(raw, dict) and isinstance(raw.get("gemini"), dict):
+                gemini_cfg = raw["gemini"]
+        except Exception:
+            gemini_cfg = {}
+
+    cfg_primary = str(gemini_cfg.get("primary_model", "")).strip()
+    cfg_fallback = str(gemini_cfg.get("fallback_model", "")).strip()
+    cfg_thinking = str(gemini_cfg.get("thinking_level", "low")).strip().lower()
+
+    primary_model = PRIMARY_MODEL if cfg_primary != PRIMARY_MODEL else cfg_primary
+    fallback_model = FALLBACK_MODEL if cfg_fallback != FALLBACK_MODEL else cfg_fallback
+    thinking_level = cfg_thinking if cfg_thinking in SUPPORTED_GEMINI4_THINKING_LEVELS else "low"
+    return {
+        "primary_model": primary_model,
+        "fallback_model": fallback_model,
+        "thinking_level": thinking_level,
+    }
+
+
+class GeminiQuotaTracker:
+    """Tracks per-run Gemini model usage and Pacific-day RPD quota exhaustion state."""
+
+    def __init__(
+        self,
+        primary_model: str = PRIMARY_MODEL,
+        fallback_model: str = FALLBACK_MODEL,
+        quota_state_path: Path = DEFAULT_QUOTA_STATE_PATH,
+        persist_state: bool = True,
+        now_fn: Callable[[], datetime] | None = None,
+    ) -> None:
+        self.primary_model = primary_model
+        self.fallback_model = fallback_model
+        self.quota_state_path = quota_state_path
+        self.persist_state = persist_state
+        self._now_fn = now_fn or (lambda: datetime.now(IST))
+
+        self.hydrogen_daily_quota_exhausted = False
+        self.active_model = self.primary_model
+        self.primary_calls = 0
+        self.fallback_calls = 0
+        self.fallback_failures = 0
+        self.fallback_triggered = False
+        self.fallback_reason: str | None = None
+        self.load_daily_state()
+
+    def current_pt_date(self) -> str:
+        """Return today's YYYY-MM-DD date in America/Los_Angeles (Pacific Time)."""
+        return self._now_fn().astimezone(PT).strftime("%Y-%m-%d")
+
+    def load_daily_state(self) -> None:
+        """Resume primary model automatically when Pacific Time rolls over to a new day."""
+        today_pt = self.current_pt_date()
+        self.hydrogen_daily_quota_exhausted = False
+        self.active_model = self.primary_model
+        self.fallback_triggered = False
+        self.fallback_reason = None
+
+        if not self.quota_state_path.is_file():
+            return
+        try:
+            data = json.loads(self.quota_state_path.read_text(encoding="utf-8"))
+        except Exception:
+            return
+        if not isinstance(data, dict):
+            return
+
+        if data.get("hydrogen_exhausted_pt_date") == today_pt:
+            self.hydrogen_daily_quota_exhausted = True
+            self.active_model = self.fallback_model
+            self.fallback_triggered = True
+            self.fallback_reason = str(
+                data.get("reason") or f"Persisted RPD quota exhausted for PT date {today_pt}"
+            )
+
+    def mark_hydrogen_exhausted(self, reason: str) -> None:
+        """Trip the daily circuit breaker to route remaining same-day calls to fallback model."""
+        self.hydrogen_daily_quota_exhausted = True
+        self.active_model = self.fallback_model
+        self.fallback_triggered = True
+        self.fallback_reason = reason
+
+        if not self.persist_state:
+            return
+        now_dt = self._now_fn()
+        payload = {
+            "hydrogen_exhausted_pt_date": self.current_pt_date(),
+            "exhausted_at_ist": now_dt.astimezone(IST).isoformat(timespec="seconds"),
+            "primary_model": self.primary_model,
+            "fallback_model": self.fallback_model,
+            "reason": reason[:400],
+        }
+        self.quota_state_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = self.quota_state_path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        tmp.replace(self.quota_state_path)
+
+    def record_success(self, model_name: str) -> None:
+        if model_name == self.primary_model:
+            self.primary_calls += 1
+        elif model_name == self.fallback_model:
+            self.fallback_calls += 1
+
+    def summary_dict(self) -> dict[str, Any]:
+        return {
+            "primary_model": self.primary_model,
+            "fallback_model": self.fallback_model,
+            "pt_date": self.current_pt_date(),
+            "primary_calls": self.primary_calls,
+            "fallback_calls": self.fallback_calls,
+            "fallback_failures": self.fallback_failures,
+            "fallback_triggered": self.fallback_triggered,
+            "fallback_reason": self.fallback_reason,
+        }
+
+    def print_and_write_step_summary(self) -> None:
+        """Print concise Gemini model usage summary and append to $GITHUB_STEP_SUMMARY if set."""
+        s = self.summary_dict()
+        print(
+            f"[Gemini Summary] {s['primary_model']}: {s['primary_calls']} call(s) | "
+            f"{s['fallback_model']}: {s['fallback_calls']} call(s) | "
+            f"Daily Fallback Triggered: {'YES' if s['fallback_triggered'] else 'NO'}"
+            + (f" ({s['fallback_reason']})" if s["fallback_reason"] else ""),
+            flush=True,
+        )
+        summary_path = os.environ.get("GITHUB_STEP_SUMMARY", "").strip()
+        if not summary_path:
+            return
+        lines = [
+            "",
+            "### Gemini Visual Audit Model Summary",
+            f"- **PT Quota Date:** `{s['pt_date']}`",
+            f"- **`{s['primary_model']}` calls:** {s['primary_calls']}",
+            f"- **`{s['fallback_model']}` calls:** {s['fallback_calls']}",
+            f"- **Skipped / Both exhausted:** {s['fallback_failures']}",
+            f"- **Daily Quota Fallback Triggered:** {'Yes' if s['fallback_triggered'] else 'No'}",
+        ]
+        if s["fallback_reason"]:
+            lines.append(f"- **429 Reason:** `{s['fallback_reason']}`")
+        lines.append("")
+        try:
+            with Path(summary_path).open("a", encoding="utf-8") as fh:
+                fh.write("\n".join(lines))
+        except Exception:
+            pass
+
+
+def _extract_retry_delay_seconds(exc: Exception, full_text: str) -> float | None:
+    """Parse API-provided retryDelay seconds from error details or message."""
+    details = getattr(exc, "details", None)
+    if isinstance(details, dict):
+        err_details = details.get("error", {}).get("details", []) if isinstance(details.get("error"), dict) else []
+        if not err_details and isinstance(details.get("details"), list):
+            err_details = details.get("details", [])
+        for item in err_details if isinstance(err_details, list) else []:
+            if isinstance(item, dict) and "retryDelay" in item:
+                match = re.search(r"([0-9]+(?:\.[0-9]+)?)\s*s", str(item["retryDelay"]), re.IGNORECASE)
+                if match:
+                    return max(1.0, min(float(match.group(1)), 120.0))
+
+    match = re.search(r"(?:retryDelay['\":\s]+|retry in\s+)([0-9]+(?:\.[0-9]+)?)\s*s", full_text, re.IGNORECASE)
+    if match:
+        return max(1.0, min(float(match.group(1)), 120.0))
+    return None
+
+
+def _classify_gemini_error(exc: Exception) -> dict[str, Any]:
+    """Classify Gemini APIError / exception into daily RPD 429, transient RPM 429, or server/network error."""
+    code = getattr(exc, "code", None)
+    status = str(getattr(exc, "status", "") or "")
+    message = str(getattr(exc, "message", "") or "")
+    details = getattr(exc, "details", None)
+    try:
+        details_text = json.dumps(details) if isinstance(details, (dict, list)) else str(details or "")
+    except Exception:
+        details_text = str(details or "")
+
+    full_text = " | ".join(part for part in (str(code or ""), status, message, details_text, str(exc)) if part)
+    full_lower = full_text.lower()
+
+    # Collect quota violation strings specifically so "day" checks target quota metadata cleanly
+    quota_blobs: list[str] = []
+    if isinstance(details, dict):
+        err_obj = details.get("error") if isinstance(details.get("error"), dict) else details
+        err_details = err_obj.get("details") if isinstance(err_obj, dict) else None
+        if isinstance(err_details, list):
+            for entry in err_details:
+                if not isinstance(entry, dict):
+                    continue
+                violations = entry.get("violations")
+                if isinstance(violations, list):
+                    for v in violations:
+                        if isinstance(v, dict):
+                            quota_blobs.append(json.dumps(v))
+
+    quota_text_lower = (" ".join(quota_blobs) + " " + full_lower).lower()
+    is_429 = (code == 429) or ("429" in full_text) or ("resource_exhausted" in full_lower)
+    is_daily_quota = is_429 and (
+        any(marker in quota_text_lower for marker in DAILY_QUOTA_MARKERS)
+        or (bool(quota_blobs) and bool(re.search(r"\bday\b", " ".join(quota_blobs), re.IGNORECASE)))
+        or bool(re.search(r"\bday\b", message or "", re.IGNORECASE))
+    )
+    retry_delay = _extract_retry_delay_seconds(exc, full_text)
+    summary = (message or str(exc)).strip().replace("\n", " ")[:240]
+
+    return {
+        "code": code,
+        "status": status,
+        "is_429": is_429,
+        "is_daily_quota": is_daily_quota,
+        "retry_delay": retry_delay,
+        "summary": summary,
+    }
+
+
+def call_gemini_with_daily_fallback(
+    client: Any,
+    symbol: str,
+    prompt: str,
+    chart_b64: str,
+    system_instruction: str,
+    response_schema: dict[str, Any],
+    tracker: GeminiQuotaTracker | None = None,
+    candidate: dict[str, Any] | None = None,
+    thinking_level: str = "low",
+    sleep_fn: Callable[[float], None] = time.sleep,
+    rpm_backoffs: tuple[float, ...] = (15.0, 35.0, 65.0),
+    server_backoffs: tuple[float, ...] = (4.0, 12.0),
+) -> tuple[dict[str, Any], str]:
+    """Call gemini-4-hydrogen with smart RPM retry and daily-RPD fallback to gemini-3.5-flash-lite."""
+    active_tracker = tracker or GeminiQuotaTracker(persist_state=False)
+    safe_thinking = thinking_level if thinking_level in SUPPORTED_GEMINI4_THINKING_LEVELS else "low"
+
+    def _invoke_model(model_name: str) -> dict[str, Any]:
+        # Remove temperature=0.2 so models use native deterministic-friendly defaults; never mix thinking_level & thinking_budget
+        gen_cfg: dict[str, Any] = {}
+        if model_name == active_tracker.primary_model:
+            gen_cfg["thinking_level"] = safe_thinking
+        interaction = client.interactions.create(
+            model=model_name,
+            input=[
+                {"type": "text", "text": prompt},
+                {
+                    "type": "image",
+                    "data": chart_b64,
+                    "mime_type": "image/png",
+                },
+            ],
+            system_instruction=system_instruction,
+            response_format={
+                "type": "text",
+                "mime_type": "application/json",
+                "schema": response_schema,
+            },
+            generation_config=gen_cfg,
+            store=False,
+            timeout=45.0,
+        )
+        parsed = ChartVisualAudit.model_validate_json(interaction.output_text)
+        data = parsed.model_dump()
+        data["rationale"] = list(data["rationale"])[:2]
+        return data
+
+    def _graceful_skip(reason: str) -> tuple[dict[str, Any], str]:
+        if candidate is not None:
+            return _fallback_visual_audit(candidate, reason), "deterministic-fallback"
+        raise RuntimeError(f"Gemini visual audit skipped for {symbol}: {reason}")
+
+    # Phase 1: Try strict primary model unless RPD circuit breaker is already open for today (PT)
+    if not active_tracker.hydrogen_daily_quota_exhausted:
+        rpm_retries = 0
+        server_retries = 0
+        while True:
+            try:
+                data = _invoke_model(active_tracker.primary_model)
+                active_tracker.record_success(active_tracker.primary_model)
+                return data, active_tracker.primary_model
+            except Exception as exc:
+                info = _classify_gemini_error(exc)
+                print(
+                    f"  [{symbol} / {active_tracker.primary_model}] {info['summary'][:200]}",
+                    flush=True,
+                )
+                if info["is_daily_quota"]:
+                    print(
+                        f"  [RPD EXHAUSTED] {active_tracker.primary_model} hit daily limit; "
+                        f"switching to {active_tracker.fallback_model} for remainder of PT day.",
+                        flush=True,
+                    )
+                    active_tracker.mark_hydrogen_exhausted(info["summary"])
+                    break
+
+                if info["is_429"]:
+                    if rpm_retries < len(rpm_backoffs):
+                        delay = info["retry_delay"] if info["retry_delay"] is not None else rpm_backoffs[rpm_retries]
+                        rpm_retries += 1
+                        print(
+                            f"  [RPM 429] Retrying {active_tracker.primary_model} in {delay:.1f}s "
+                            f"(retry {rpm_retries}/{len(rpm_backoffs)})...",
+                            flush=True,
+                        )
+                        sleep_fn(delay)
+                        continue
+                    warn_msg = (
+                        f"All {len(rpm_backoffs)} RPM retries exhausted on {active_tracker.primary_model} "
+                        f"with 429: {info['summary']}"
+                    )
+                    print(f"  [WARN] {warn_msg}", flush=True)
+                    active_tracker.mark_hydrogen_exhausted(warn_msg)
+                    break
+
+                # Case C: Non-quota errors (500/503/network/parse) retry briefly on active model; never trip RPD fallback
+                if server_retries < len(server_backoffs):
+                    delay = server_backoffs[server_retries]
+                    server_retries += 1
+                    sleep_fn(delay)
+                    continue
+
+                print(
+                    f"  [WARN] {active_tracker.primary_model} failed with non-quota error for {symbol}; "
+                    f"skipping AI audit without tripping daily fallback.",
+                    flush=True,
+                )
+                active_tracker.fallback_failures += 1
+                return _graceful_skip(f"{active_tracker.primary_model} non-quota error: {info['summary'][:120]}")
+
+    # Phase 2: Daily quota fallback model (gemini-3.5-flash-lite)
+    fb_rpm_retries = 0
+    fb_server_retries = 0
+    last_fb_summary = active_tracker.fallback_reason or "fallback failed"
+    while True:
+        try:
+            data = _invoke_model(active_tracker.fallback_model)
+            active_tracker.record_success(active_tracker.fallback_model)
+            return data, active_tracker.fallback_model
+        except Exception as exc:
+            info = _classify_gemini_error(exc)
+            last_fb_summary = info["summary"]
+            print(
+                f"  [{symbol} / {active_tracker.fallback_model}] {info['summary'][:200]}",
+                flush=True,
+            )
+            if info["is_daily_quota"]:
+                break
+            if info["is_429"]:
+                if fb_rpm_retries < len(rpm_backoffs):
+                    delay = info["retry_delay"] if info["retry_delay"] is not None else rpm_backoffs[fb_rpm_retries]
+                    fb_rpm_retries += 1
+                    sleep_fn(delay)
+                    continue
+                break
+            if fb_server_retries < len(server_backoffs):
+                delay = server_backoffs[fb_server_retries]
+                fb_server_retries += 1
+                sleep_fn(delay)
+                continue
+            break
+
+    active_tracker.fallback_failures += 1
+    print(
+        f"  [WARN] Both {active_tracker.primary_model} and {active_tracker.fallback_model} failed for {symbol}: "
+        f"{last_fb_summary[:180]}. Skipping visual audit gracefully.",
+        flush=True,
+    )
+    return _graceful_skip(f"Both models exhausted/failed: {last_fb_summary[:120]}")
+
+
 def run_gemini_visual_audit(
     candidate: dict[str, Any],
     chart_path: Path,
     broker: str,
     max_net_risk_inr: float,
     skip_ai: bool = False,
+    tracker: GeminiQuotaTracker | None = None,
+    thinking_level: str = "low",
 ) -> tuple[dict[str, Any], str]:
-    """Send chart PNG + quant JSON to gemini-4-hydrogen for multimodal visual audit."""
+    """Send chart PNG + quant JSON to gemini-4-hydrogen (with daily RPD fallback) for multimodal visual audit."""
     if skip_ai:
         return _fallback_visual_audit(candidate, "AI skipped via --skip-ai"), "deterministic-skip-ai"
 
@@ -344,72 +728,45 @@ def run_gemini_visual_audit(
         "You are a senior NSE swing-trading chart auditor. "
         "Inspect the attached 180-day candlestick chart (Red=Monthly S/R, Purple=Weekly S/R, Blue=Daily S/R, Amber=20 EMA, White=50 SMA) "
         "alongside the deterministic Python quant JSON. "
-        "Do NOT recalculate or alter any prices, quantities, or charges. "
-        "Critically evaluate visual chart quality: clean multi-touch trendlines vs sloppy/forced lines, "
-        "upper-wick rejection signs near resistance, and false-breakout risk."
+        "Do NOT recalculate or alter any prices, quantities, or charges.\n\n"
+        "Apply this strict binary evaluation checklist before assigning `verdict`:\n"
+        "1. Structure Gate: Are at least 2 multi-timeframe trendline anchors genuinely respected without repeated candle-body slicing?\n"
+        "2. Supply/Rejection Gate: Is there NO heavy upper-wick supply rejection blocking immediate upside?\n"
+        "3. Actionability Gate: Does price match the trigger right now (BREAKOUT 0..+3% with >=1.25x volume, RETEST within ±1.8%, or SUPPORT_BOUNCE green candle with RSI 42–66)?\n"
+        "4. Risk-Reward Gate: Is visual & computed R:R cleanly >= 1.8?\n\n"
+        "Decision mapping (choose one exact enum value):\n"
+        "- READY NOW: Passes ALL 4 gates cleanly right now.\n"
+        "- WAIT FOR BREAKOUT: Passes Gate 1 & 4, coiled just below resistance awaiting breakout close + volume.\n"
+        "- WAIT FOR PULLBACK: Passes Gate 1 & 4, but extended above support or showing mild profit-taking needing a dip.\n"
+        "- AVOID: Fails Gate 1, 2, or 4 (skip this setup: sloppy lines, heavy upper-wick rejection, or weak R:R)."
     )
 
     prompt = (
-        "Audit the attached chart and deterministic setup metrics, then return the structured JSON verdict.\n\n"
+        "Audit the attached chart against the 4-gate checklist and deterministic setup metrics, then return strict JSON.\n\n"
         f"Quant Metrics:\n{json.dumps(quant_payload, indent=2)}\n\n"
-        "Verdict guidance:\n"
-        "- READY NOW: Clean trendline structure on the chart + actionable entry right now (valid breakout with volume, clean retest, or strong support bounce).\n"
-        "- WAIT FOR BREAKOUT: Good chart structure coiled below resistance needing a trigger break.\n"
-        "- WAIT FOR PULLBACK: Extended from support or showing upper-wick supply needing a pullback.\n"
-        "- AVOID: Sloppy trendlines, heavy upper-wick rejection, weak structure, or poor visual R:R.\n"
-        "Always populate `verdict_reason` with a concrete 1-sentence justification of why you chose that exact verdict."
+        "Always populate `verdict` with one of ['READY NOW', 'WAIT FOR BREAKOUT', 'WAIT FOR PULLBACK', 'AVOID'] "
+        "and `verdict_reason` with a concrete 1-sentence justification citing which checklist gates passed or failed."
     )
 
-    models_to_try = [GEMINI_MODEL, *GEMINI_FALLBACK_MODELS]
-    last_err: Exception | None = None
+    audit_schema = ChartVisualAudit.model_json_schema()
+    if isinstance(audit_schema.get("properties"), dict) and "verdict" in audit_schema["properties"]:
+        audit_schema["properties"]["verdict"] = {
+            "type": "string",
+            "enum": ["READY NOW", "WAIT FOR BREAKOUT", "WAIT FOR PULLBACK", "AVOID"],
+            "description": "Strict readiness verdict enum from the 4-gate visual checklist.",
+        }
 
-    for model_name in models_to_try:
-        gen_cfg: dict[str, Any] = {"temperature": 0.2}
-        if model_name.startswith("gemini-4"):
-            gen_cfg["thinking_level"] = "low"
-
-        # Exponential backoff for Free Tier RPM spikes; fast fallback if daily quota (20 RPD) is exhausted
-        for attempt, backoff in enumerate((4.0, 12.0, 24.0), start=1):
-            try:
-                interaction = client.interactions.create(
-                    model=model_name,
-                    input=[
-                        {"type": "text", "text": prompt},
-                        {
-                            "type": "image",
-                            "data": chart_b64,
-                            "mime_type": "image/png",
-                        },
-                    ],
-                    system_instruction=system_instruction,
-                    response_format={
-                        "type": "text",
-                        "mime_type": "application/json",
-                        "schema": ChartVisualAudit.model_json_schema(),
-                    },
-                    generation_config=gen_cfg,
-                    store=False,
-                    timeout=45.0,
-                )
-                parsed = ChartVisualAudit.model_validate_json(interaction.output_text)
-                data = parsed.model_dump()
-                data["rationale"] = list(data["rationale"])[:2]
-                return data, model_name
-            except Exception as exc:
-                last_err = exc
-                err_str = str(exc)
-                print(f"  [{candidate['symbol']} / {model_name} attempt {attempt}] {err_str[:200]}", flush=True)
-                is_daily_quota = "per day" in err_str.lower() or "14h" in err_str.lower()
-                is_transient = "429" in err_str or "503" in err_str or "resource_exhausted" in err_str.lower()
-                if is_daily_quota or "503" in err_str:
-                    break
-                if is_transient and attempt < 3:
-                    time.sleep(backoff)
-                    continue
-                if attempt < 3:
-                    time.sleep(backoff)
-
-    raise RuntimeError(f"Gemini visual audit failed for {candidate['symbol']}: {last_err}")
+    return call_gemini_with_daily_fallback(
+        client=client,
+        symbol=candidate["symbol"],
+        prompt=prompt,
+        chart_b64=chart_b64,
+        system_instruction=system_instruction,
+        response_schema=audit_schema,
+        tracker=tracker,
+        candidate=candidate,
+        thinking_level=thinking_level,
+    )
 
 
 def _cleanup_stale_charts(charts_dir: Path, keep_filenames: set[str] | None = None) -> None:
@@ -428,11 +785,31 @@ def run_pipeline(
     output_path: Path = DEFAULT_OUTPUT_PATH,
     charts_dir: Path = DEFAULT_CHARTS_DIR,
     skip_ai: bool = False,
+    quota_state_path: Path | None = None,
+    trendlines_state_path: Path | None = None,
+    now_ist: datetime | None = None,
+    include_live: bool = False,
 ) -> dict[str, Any]:
     """Run Stage 1 scanner -> Stage 2 mplfinance charts + Gemini visual audit -> swing_plan.json."""
-    stage1 = run_stage1_scan(config_path=config_path, nifty100_path=nifty100_path)
+    resolved_quota_path = quota_state_path or (output_path.parent / "gemini_quota_state.json")
+    resolved_tl_path = trendlines_state_path or (output_path.parent / "trendlines_state.json")
+    stage1 = run_stage1_scan(
+        config_path=config_path,
+        nifty100_path=nifty100_path,
+        trendlines_state_path=resolved_tl_path,
+        previous_swing_plan_path=output_path,
+        now_ist=now_ist,
+        include_live=include_live,
+    )
     cfg = stage1["config"]
     shortlist = stage1["shortlist"]
+    gemini_settings = resolve_gemini_settings(config_path)
+    tracker = GeminiQuotaTracker(
+        primary_model=gemini_settings["primary_model"],
+        fallback_model=gemini_settings["fallback_model"],
+        quota_state_path=resolved_quota_path,
+        persist_state=not skip_ai,
+    )
 
     # Clean stale PNGs only after Stage 1 succeeded (so Yahoo errors leave prior charts intact)
     _cleanup_stale_charts(charts_dir, keep_filenames=set())
@@ -449,13 +826,15 @@ def run_pipeline(
             print(f"[Stage 2] Sleeping {INTER_CALL_SLEEP_SECONDS:.0f}s for Gemini Free Tier pacing...", flush=True)
             time.sleep(INTER_CALL_SLEEP_SECONDS)
 
-        print(f"[Stage 2] Running visual audit for {symbol}...", flush=True)
+        print(f"[Stage 2] Running visual audit for {symbol} (active: {tracker.active_model})...", flush=True)
         audit, model_used = run_gemini_visual_audit(
             candidate=cand,
             chart_path=chart_path,
             broker=cfg["broker"],
             max_net_risk_inr=cfg["max_net_risk_inr"],
             skip_ai=skip_ai,
+            tracker=tracker,
+            thinking_level=gemini_settings["thinking_level"],
         )
         models_used.add(model_used)
 
@@ -476,6 +855,7 @@ def run_pipeline(
         cand_clean = {k: v for k, v in cand.items() if k != "df_daily"}
         cand_clean["chart_path"] = f"./charts/{symbol}.png"
         cand_clean["candles"] = compact_candles
+        cand_clean["audit_model"] = model_used
         cand_clean["ai_analysis"] = audit
         stocks_out.append(cand_clean)
 
@@ -517,7 +897,8 @@ def run_pipeline(
             "signal_date": signal_date,
             "generated_at_ist": now_ist.strftime("%d %b %Y, %I:%M %p IST"),
             "generated_at_iso": now_ist.isoformat(timespec="seconds"),
-            "model": ", ".join(sorted(models_used)) if models_used else GEMINI_MODEL,
+            "model": ", ".join(sorted(models_used)) if models_used else PRIMARY_MODEL,
+            "gemini_summary": tracker.summary_dict(),
             "capital_inr": cfg["capital_inr"],
             "max_net_risk_inr": cfg["max_net_risk_inr"],
             "broker": cfg["broker"],
@@ -547,6 +928,9 @@ def run_pipeline(
 
     # Save date-wise snapshot & update history/index.json for paper-trade traceback
     _write_history_snapshot(output_path.parent / "history", signal_date, payload)
+
+    if not skip_ai:
+        tracker.print_and_write_step_summary()
 
     return payload
 
@@ -601,6 +985,7 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_PATH, help="Path to swing_plan.json")
     parser.add_argument("--charts-dir", type=Path, default=DEFAULT_CHARTS_DIR, help="Directory for chart PNGs")
     parser.add_argument("--skip-ai", action="store_true", help="Skip Gemini API calls (offline test mode).")
+    parser.add_argument("--include-live", action="store_true", help="Include unclosed intraday/week/month bars (testing only).")
     args = parser.parse_args()
 
     try:
@@ -610,6 +995,7 @@ def main() -> int:
             output_path=args.output,
             charts_dir=args.charts_dir,
             skip_ai=args.skip_ai,
+            include_live=args.include_live,
         )
         print(
             f"[OK] {payload['meta']['scan_summary']['summary_text']} "
