@@ -1,0 +1,7 @@
+==============================================================================
+[15 Dec 2026, 08:58 AM IST] RUN=49455223115 | TRIGGER=schedule | STATUS=SUCCESS
+Slot=09:35 IST (lag -36.2m) | Duration=0.72s | Scanned=3 Hits=0 NotHit=2 Missed=0 Exits=0 Errors=0
+  - INDIGO       [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=5743.0 TargetEntry=5617.2 Candles=12 (14:30..15:25) | Low ₹5,726.50 at 15:15 IST stayed +1.95% above Entry (₹5,617.20).
+  - MOTHERSON    [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | LTP=166.56 TargetEntry=174.85 Candles=12 (14:30..15:25) | Holding 29 qty: LTP ₹166.56 | Unrl P&L ₹-66.41 (-1.36%) | SL ₹161.85 | T2 ₹192.55.
+  - PIDILITIND   [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=1645.0 TargetEntry=1614.6 Candles=12 (14:30..15:25) | Low ₹1,638.20 at 15:00 IST stayed +1.46% above Entry (₹1,614.60).
+
