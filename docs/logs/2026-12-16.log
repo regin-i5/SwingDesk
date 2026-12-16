@@ -24,3 +24,16 @@ Slot=09:35 IST (lag +0.8m) | Duration=2.28s | Scanned=9 Hits=3 NotHit=3 Missed=2
   - LT           [ENTRY_MISSED] WAITING_FOR_ENTRY -> REJECTED | LTP=4294.1 TargetEntry=4133.25 Candles=4 (09:15..09:30) | MISSED (Max Slots): Max parallel trades reached (4/4). Required ₹8,588.20.
   - HDFCLIFE     [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=609.2 TargetEntry=584.85 Candles=4 (09:15..09:30) | Low ₹606.80 at 09:15 IST stayed +3.75% above Entry (₹584.85).
 
+==============================================================================
+[16 Dec 2026, 10:35 AM IST] RUN=49723447434 | TRIGGER=workflow_dispatch | STATUS=SUCCESS
+Slot=10:35 IST (lag +0.6m) | Duration=2.78s | Scanned=9 Hits=0 NotHit=3 Missed=2 Exits=0 Errors=0
+  - INDIGO       [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=5777.0 TargetEntry=5617.2 Candles=12 (09:35..10:30) | Low ₹5,737.00 at 09:50 IST stayed +2.13% above Entry (₹5,617.20).
+  - MOTHERSON    [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | LTP=167.7 TargetEntry=174.85 Candles=12 (09:35..10:30) | Holding 29 qty: LTP ₹167.70 | Unrl P&L ₹-33.35 (-0.68%) | SL ₹161.85 | T2 ₹192.55.
+  - PIDILITIND   [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=1641.6 TargetEntry=1614.6 Candles=12 (09:35..10:30) | Low ₹1,631.50 at 09:45 IST stayed +1.05% above Entry (₹1,614.60).
+  - GAIL         [ENTRY_MISSED] WAITING_FOR_ENTRY -> REJECTED | LTP=186.51 TargetEntry=186.6 Candles=12 (09:35..10:30) | MISSED (Max Slots): Max parallel trades reached (4/4). Required ₹6,344.40.
+  - TECHM        [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | LTP=945.2 TargetEntry=991.4 Candles=12 (09:35..10:30) | Holding 5 qty: LTP ₹945.20 | Unrl P&L ₹+6.25 (+0.13%) | SL ₹928.55 | T2 ₹1,073.60.
+  - WIPRO        [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | LTP=191.82 TargetEntry=205.95 Candles=12 (09:35..10:30) | Holding 30 qty: LTP ₹191.82 | Unrl P&L ₹-30.90 (-0.53%) | SL ₹190.05 | T2 ₹226.95.
+  - INFY         [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | LTP=1130.2 TargetEntry=1261.55 Candles=12 (09:35..10:30) | Holding 4 qty: LTP ₹1,130.20 | Unrl P&L ₹-52.40 (-1.15%) | SL ₹1,095.65 | T2 ₹1,474.50.
+  - HDFCLIFE     [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=608.5 TargetEntry=584.85 Candles=12 (09:35..10:30) | Low ₹604.00 at 10:05 IST stayed +3.27% above Entry (₹584.85).
+  - LT           [ENTRY_MISSED] WAITING_FOR_ENTRY -> REJECTED | LTP=4294.1 TargetEntry=4133.25 Candles=16 (09:15..10:30) | MISSED (Max Slots): Max parallel trades reached (4/4). Required ₹8,588.20.
+
