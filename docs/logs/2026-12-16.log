@@ -49,3 +49,15 @@ Slot=11:35 IST (lag +0.8m) | Duration=1.25s | Scanned=8 Hits=0 NotHit=3 Missed=1
   - HDFCLIFE     [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=609.0 TargetEntry=584.85 Candles=12 (10:35..11:30) | Low ₹607.15 at 10:50 IST stayed +3.81% above Entry (₹584.85).
   - LT           [ENTRY_MISSED] WAITING_FOR_ENTRY -> REJECTED | LTP=4294.1 TargetEntry=4133.25 Candles=28 (09:15..11:30) | MISSED (Max Slots): Max parallel trades reached (4/4). Required ₹8,588.20.
 
+==============================================================================
+[16 Dec 2026, 12:35 PM IST] RUN=49740507620 | TRIGGER=workflow_dispatch | STATUS=SUCCESS
+Slot=12:35 IST (lag +0.8m) | Duration=2.25s | Scanned=8 Hits=1 NotHit=3 Missed=0 Exits=1 Errors=0
+  - INDIGO       [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=5793.0 TargetEntry=5617.2 Candles=12 (11:35..12:30) | Low ₹5,767.50 at 11:50 IST stayed +2.68% above Entry (₹5,617.20).
+  - MOTHERSON    [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | LTP=169.49 TargetEntry=174.85 Candles=12 (11:35..12:30) | Holding 29 qty: LTP ₹169.49 | Unrl P&L ₹+18.56 (+0.38%) | SL ₹161.85 | T2 ₹192.55.
+  - PIDILITIND   [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=1632.4 TargetEntry=1614.6 Candles=12 (11:35..12:30) | Low ₹1,629.00 at 12:20 IST stayed +0.89% above Entry (₹1,614.60).
+  - TECHM        [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | LTP=942.2 TargetEntry=991.4 Candles=12 (11:35..12:30) | Holding 5 qty: LTP ₹942.20 | Unrl P&L ₹-8.75 (-0.19%) | SL ₹928.55 | T2 ₹1,073.60.
+  - WIPRO        [EXIT_HIT] OPEN_T1 -> CLOSED | LTP=190.05 TargetEntry=205.95 Candles=12 (11:35..12:30) | SELL_SL1: Sold 30 @ ₹190.05 | Net P&L ₹-112.11 (Charges ₹28.11).
+  - INFY         [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | LTP=1119.9 TargetEntry=1261.55 Candles=12 (11:35..12:30) | Holding 4 qty: LTP ₹1,119.90 | Unrl P&L ₹-93.60 (-2.05%) | SL ₹1,095.65 | T2 ₹1,474.50.
+  - HDFCLIFE     [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=606.5 TargetEntry=584.85 Candles=12 (11:35..12:30) | Low ₹606.30 at 12:30 IST stayed +3.67% above Entry (₹584.85).
+  - LT           [ENTRY_HIT] WAITING_FOR_ENTRY -> OPEN_T1 | LTP=4344.3 TargetEntry=4133.25 Candles=40 (09:15..12:30) | ENTRY_HIT: Bought 2 @ ₹4,294.10 at 09:30 IST (Blocked ₹8,588.20).
+
