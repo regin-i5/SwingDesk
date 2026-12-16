@@ -1,9 +1,6 @@
 name: Daily NSE Swing Signal Update
 
 on:
-  schedule:
-    # 4:15 PM IST (10:45 UTC), Monday to Friday (after NSE market close & EOD settlement)
-    - cron: '45 10 * * 1-5'
   workflow_dispatch:
 
 concurrency:
