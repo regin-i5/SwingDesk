@@ -113,11 +113,11 @@ class TestPaperTrader(unittest.TestCase):
                 ("2026-12-14 09:35:00", 101.0, 102.0, 99.5, 101.5),
                 # 10:15 hourly close >= 106 triggers Entry 2 & SL trail
                 ("2026-12-14 10:15:00", 105.0, 107.0, 104.5, 106.5),
-                # 11:20 hits Target 2 (High >= 120)
-                ("2026-12-14 11:20:00", 118.0, 121.0, 117.5, 119.5),
+                # Next day 11:20 hits Target 2 (High >= 120) -> Delivery charges apply
+                ("2026-12-15 11:20:00", 118.0, 121.0, 117.5, 119.5),
             ])
             provider = MockMarketDataProvider({"TESTA.NS": df})
-            now = datetime(2026, 12, 14, 11, 35, tzinfo=IST)
+            now = datetime(2026, 12, 15, 11, 35, tzinfo=IST)
             port = pt.run_paper_trader(*paths, provider=provider, now_ist=now, **self._log_kwargs(tmp))
 
             actions = [o["action"] for o in port["order_history"]]
@@ -127,6 +127,8 @@ class TestPaperTrader(unittest.TestCase):
             )
             self.assertEqual(len(port["closed_trades"]), 1)
             trade = port["closed_trades"][0]
+            self.assertEqual(trade["trade_type"], "DELIVERY")
+            self.assertEqual(trade["hold_days"], 1)
             self.assertEqual(trade["qty"], 80)
             self.assertGreater(trade["charges_inr"], 15.34)
             self.assertGreater(trade["net_pnl_inr"], 0.0)
@@ -331,6 +333,178 @@ class TestPaperTrader(unittest.TestCase):
             self.assertEqual(after_crash["runs"][0]["error_detail"]["type"], "JSONDecodeError")
             self.assertIn("Traceback", (log_kw["logs_dir"] / "2026-12-14.log").read_text(encoding="utf-8"))
             self.assertIn("FAILED", step_summary_path.read_text(encoding="utf-8"))
+
+    def test_1_stale_queue_pruning_and_level_refresh(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            # Initial plan queues WIPRO (dropped later) and TECHM (refreshed later) plus MOTHERSON (opened)
+            stocks_day1 = [
+                _sample_stock("WIPRO", e1=195.9, e2=205.95, sl1=190.05, sl2=195.0, t2=226.95, q1=30, q2=20),
+                _sample_stock("TECHM", e1=940.0, e2=978.0, sl1=909.0, sl2=940.0, t2=1062.0, q1=5, q2=5),
+                _sample_stock("MOTHERSON", e1=168.0, e2=175.0, sl1=161.0, sl2=168.0, t2=192.0, q1=29, q2=29),
+            ]
+            paths = self._setup_workspace(tmp, stocks_day1)
+            log_kw = self._log_kwargs(tmp)
+            provider = MockMarketDataProvider(
+                {
+                    "WIPRO.NS": _make_5m_df([("2026-12-14 09:35:00", 198.0, 199.0, 197.0, 198.0)]),
+                    "TECHM.NS": _make_5m_df([("2026-12-14 09:35:00", 960.0, 965.0, 955.0, 962.0)]),
+                    "MOTHERSON.NS": _make_5m_df([("2026-12-14 09:35:00", 168.5, 169.5, 167.8, 168.9)]),  # Enters OPEN_T1
+                }
+            )
+            pt.run_paper_trader(*paths, provider=provider, now_ist=datetime(2026, 12, 14, 10, 35, tzinfo=IST), **log_kw)
+
+            # Day 2 plan drops WIPRO & MOTHERSON, refreshes TECHM entry_1 -> 952.00
+            paths[0].write_text(
+                json.dumps(
+                    {
+                        "meta": {"signal_date": "2026-12-15", "generated_at_ist": "15 Dec 2026, 04:20 PM IST"},
+                        "stocks": [_sample_stock("TECHM", e1=952.0, e2=985.0, sl1=920.0, sl2=950.0, t2=1070.0, q1=6, q2=4)],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            port2 = pt.run_paper_trader(*paths, provider=provider, now_ist=datetime(2026, 12, 15, 9, 35, tzinfo=IST), **log_kw)
+            bucket_by_sym = {b["symbol"]: b for b in port2["monitoring_bucket"]}
+            self.assertNotIn("WIPRO", bucket_by_sym)  # Stale WIPRO pruned
+            self.assertIn("MOTHERSON", bucket_by_sym)  # Open MOTHERSON preserved untouched
+            self.assertEqual(bucket_by_sym["MOTHERSON"]["status"], "OPEN_T1")
+            self.assertEqual(bucket_by_sym["TECHM"]["entry_1"], 952.0)  # Levels refreshed
+            self.assertEqual(bucket_by_sym["TECHM"]["qty_1"], 6)
+            self.assertIn("PLAN_PRUNED", [o["action"] for o in port2["order_history"]])
+
+    def test_2_chronological_replay_prevents_lt_time_travel_backfill(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            # 4 slots filled at 09:30; WIPRO hits SL1 at 12:15; LT dipped at 09:30 (rejected) & must NOT backfill at 12:35!
+            # Also HDFCLIFE triggers at 12:15 (exact exit bar -> blocked) vs 12:20 (strictly after exit -> allowed).
+            stocks = [
+                _sample_stock("MOTHERSON", e1=169.0, e2=175.0, sl1=161.0, sl2=168.0, t2=192.0, q1=10, q2=10),
+                _sample_stock("EICHERMOT", e1=960.0, e2=990.0, sl1=928.0, sl2=957.0, t2=1070.0, q1=5, q2=5),
+                _sample_stock("CIPLA", e1=1160.0, e2=1260.0, sl1=1095.0, sl2=1164.0, t2=1470.0, q1=4, q2=4),
+                _sample_stock("WIPRO", e1=195.9, e2=205.95, sl1=190.05, sl2=195.0, t2=226.95, q1=20, q2=10),
+                _sample_stock("LT", e1=4133.25, e2=4279.05, sl1=3988.85, sl2=4133.25, t2=4599.8, q1=1, q2=0, setup="BREAKOUT"),
+                _sample_stock("HDFCLIFE", e1=600.0, e2=615.0, sl1=575.0, sl2=595.0, t2=660.0, q1=8, q2=8),
+            ]
+            paths = self._setup_workspace(tmp, stocks, initial_funds=60000, max_parallel=4)
+            log_kw = self._log_kwargs(tmp)
+
+            df_m = _make_5m_df([("2026-12-16 09:30:00", 168.9, 169.5, 168.5, 169.1), ("2026-12-16 12:15:00", 169.5, 170.0, 169.0, 169.8), ("2026-12-16 12:20:00", 169.8, 170.2, 169.4, 170.0)])
+            df_t = _make_5m_df([("2026-12-16 09:30:00", 959.0, 962.0, 958.0, 960.5), ("2026-12-16 12:15:00", 960.0, 962.0, 959.0, 961.0), ("2026-12-16 12:20:00", 961.0, 963.0, 960.0, 962.0)])
+            df_i = _make_5m_df([("2026-12-16 09:30:00", 1159.0, 1162.0, 1158.0, 1160.5), ("2026-12-16 12:15:00", 1160.0, 1163.0, 1159.0, 1161.0), ("2026-12-16 12:20:00", 1161.0, 1164.0, 1160.0, 1162.0)])
+            df_w = _make_5m_df([("2026-12-16 09:30:00", 195.8, 196.2, 195.5, 195.9), ("2026-12-16 12:15:00", 190.5, 190.6, 189.8, 189.9), ("2026-12-16 12:20:00", 189.9, 190.0, 189.5, 189.6)])
+            df_lt = _make_5m_df([("2026-12-16 09:30:00", 4280.0, 4295.0, 4278.0, 4294.1), ("2026-12-16 12:15:00", 4300.0, 4310.0, 4298.0, 4305.0), ("2026-12-16 12:20:00", 4305.0, 4315.0, 4302.0, 4310.0)])
+            df_h = _make_5m_df([("2026-12-16 09:30:00", 605.0, 608.0, 604.0, 606.0), ("2026-12-16 12:15:00", 603.0, 604.0, 601.5, 602.0), ("2026-12-16 12:20:00", 601.0, 602.0, 599.0, 600.5)])
+
+            provider = MockMarketDataProvider({
+                "MOTHERSON.NS": df_m, "EICHERMOT.NS": df_t, "CIPLA.NS": df_i,
+                "WIPRO.NS": df_w, "LT.NS": df_lt, "HDFCLIFE.NS": df_h,
+            })
+
+            # Run 1 at 09:35 IST: 4 slots fill, LT is REJECTED for max slots
+            port_935 = pt.run_paper_trader(*paths, provider=provider, now_ist=datetime(2026, 12, 16, 9, 35, tzinfo=IST), **log_kw)
+            self.assertEqual(port_935["funds_summary"]["open_positions_count"], 4)
+            self.assertEqual(port_935["session_rejections"]["LT"]["reason"], "MAX_PARALLEL_TRADES")
+
+            # Run 2 at 12:35 IST: WIPRO closes at 12:15 IST; LT MUST remain REJECTED (no 09:30 backfill);
+            # HDFCLIFE enters at 12:20 IST (strictly after 12:15 exit), NOT at 12:15 IST!
+            port_1235 = pt.run_paper_trader(*paths, provider=provider, now_ist=datetime(2026, 12, 16, 12, 35, tzinfo=IST), **log_kw)
+            buy_orders = [o for o in port_1235["order_history"] if o["action"] == "BUY_T1"]
+            self.assertNotIn("LT", [o["symbol"] for o in buy_orders])
+            hdfc_buy = [o for o in buy_orders if o["symbol"] == "HDFCLIFE"]
+            self.assertEqual(len(hdfc_buy), 1)
+            self.assertEqual(hdfc_buy[0]["timestamp_ist"], "2026-12-16T12:20:00+05:30")
+
+    def test_3_gap_down_guard_blocks_falling_knife(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            # WIPRO case: entry_1=195.90, sl_1=190.05 -> Open=192.85 (-1.56% gap) MUST be skipped
+            stocks = [_sample_stock("WIPRO", e1=195.90, e2=205.95, sl1=190.05, sl2=195.0, t2=226.95, q1=30, q2=20)]
+            paths = self._setup_workspace(tmp, stocks)
+            log_kw = self._log_kwargs(tmp)
+            df = _make_5m_df([
+                ("2026-12-16 09:30:00", 192.85, 193.06, 192.43, 192.80),
+                ("2026-12-16 12:15:00", 190.51, 190.54, 189.83, 189.89),
+            ])
+            port = pt.run_paper_trader(
+                *paths,
+                provider=MockMarketDataProvider({"WIPRO.NS": df}),
+                now_ist=datetime(2026, 12, 16, 12, 35, tzinfo=IST),
+                **log_kw,
+            )
+            self.assertEqual(port["funds_summary"]["open_positions_count"], 0)
+            self.assertEqual(len(port["closed_trades"]), 0)
+            self.assertEqual(port["monitoring_bucket"][0]["status"], "WAITING_FOR_ENTRY")
+            actions = [o["action"] for o in port["order_history"]]
+            self.assertIn("ENTRY_SKIPPED_GAP_DOWN", actions)
+            self.assertNotIn("BUY_T1", actions)
+
+            logs = json.loads(log_kw["execution_logs_path"].read_text(encoding="utf-8"))
+            ev = logs["runs"][0]["stock_evaluations"][0]
+            self.assertEqual(ev["outcome"], "ENTRY_SKIPPED_GAP_DOWN")
+            self.assertEqual(ev["fill_reason"], "GAP_DOWN_GUARD")
+            self.assertEqual(ev["trigger_ohlc"]["open"], 192.85)
+
+    def test_4_sector_cap_blocks_third_it_allows_other_sector(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            stocks = [
+                _sample_stock("TECHM", e1=960.0, e2=990.0, sl1=928.0, sl2=957.0, t2=1070.0, q1=5, q2=5),
+                _sample_stock("WIPRO", e1=195.0, e2=205.0, sl1=190.0, sl2=195.0, t2=225.0, q1=25, q2=10),
+                _sample_stock("INFY", e1=1160.0, e2=1260.0, sl1=1095.0, sl2=1164.0, t2=1470.0, q1=4, q2=4),
+                _sample_stock("ICICIBANK", e1=1660.0, e2=1720.0, sl1=1600.0, sl2=1660.0, t2=1820.0, q1=3, q2=3),
+            ]
+            paths = self._setup_workspace(tmp, stocks, initial_funds=40000, max_parallel=4)
+            funds_cfg = json.loads(paths[2].read_text(encoding="utf-8"))
+            funds_cfg["max_per_sector"] = 2
+            paths[2].write_text(json.dumps(funds_cfg), encoding="utf-8")
+            log_kw = self._log_kwargs(tmp)
+
+            df_t = _make_5m_df([("2026-12-16 09:30:00", 959.0, 962.0, 958.0, 960.5)])
+            df_w = _make_5m_df([("2026-12-16 09:35:00", 194.8, 195.5, 194.2, 195.1)])
+            df_i = _make_5m_df([("2026-12-16 09:40:00", 1159.0, 1162.0, 1158.0, 1160.5)])
+            df_b = _make_5m_df([("2026-12-16 09:45:00", 1659.0, 1662.0, 1658.0, 1661.0)])
+
+            port = pt.run_paper_trader(
+                *paths,
+                provider=MockMarketDataProvider({"TECHM.NS": df_t, "WIPRO.NS": df_w, "INFY.NS": df_i, "ICICIBANK.NS": df_b}),
+                now_ist=datetime(2026, 12, 16, 10, 35, tzinfo=IST),
+                **log_kw,
+            )
+            open_syms = {p["symbol"] for p in port["monitoring_bucket"] if p["status"] == "OPEN_T1"}
+            self.assertEqual(open_syms, {"TECHM", "WIPRO", "ICICIBANK"})
+            actions = {o["symbol"]: o["action"] for o in port["order_history"] if o["action"] != "QUEUED_READY_NOW"}
+            self.assertEqual(actions["INFY"], "REJECTED_SECTOR_CAP")
+            logs = json.loads(log_kw["execution_logs_path"].read_text(encoding="utf-8"))
+            infy_ev = [e for e in logs["runs"][0]["stock_evaluations"] if e["symbol"] == "INFY"][0]
+            self.assertEqual(infy_ev["miss_reason"], "MISSED_SECTOR_CAP")
+            self.assertIn("IT 2/2", infy_ev["detail_note"])
+
+    def test_5_intraday_exit_zero_dp_charges_and_zero_hold_days(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            stocks = [_sample_stock("WIPRO", e1=195.90, e2=205.95, sl1=190.05, sl2=195.0, t2=226.95, q1=30, q2=20)]
+            paths = self._setup_workspace(tmp, stocks, broker="Zerodha")
+            log_kw = self._log_kwargs(tmp)
+            df = _make_5m_df([
+                # Normal open (within gap-down guard: 195.90 - 0.35*5.85 = 193.85; 195.00 > 193.85)
+                ("2026-12-16 09:30:00", 195.50, 196.10, 195.20, 195.80),
+                ("2026-12-16 12:15:00", 190.50, 190.60, 189.83, 189.89),
+            ])
+            port = pt.run_paper_trader(
+                *paths,
+                provider=MockMarketDataProvider({"WIPRO.NS": df}),
+                now_ist=datetime(2026, 12, 16, 12, 35, tzinfo=IST),
+                **log_kw,
+            )
+            self.assertEqual(len(port["closed_trades"]), 1)
+            tr = port["closed_trades"][0]
+            self.assertEqual(tr["trade_type"], "INTRADAY")
+            self.assertEqual(tr["hold_days"], 0)
+            self.assertEqual(tr["sessions_held"], 0)
+            self.assertEqual(tr["charges_breakdown"]["dp_charge"], 0.0)
+            # Intraday STT = 0.025% of sell value (30 * 190.05 = 5701.50 -> 1.43)
+            self.assertAlmostEqual(tr["charges_breakdown"]["stt"], round(0.00025 * (30 * 190.05), 2), delta=0.02)
+
+            log_txt = (log_kw["logs_dir"] / "2026-12-16.log").read_text(encoding="utf-8")
+            self.assertIn("Slots=0/4", log_txt)
+            self.assertIn("Setup=RETEST (IT)", log_txt)
+            self.assertIn("Reason=SL_WICK", log_txt)
 
 
 if __name__ == "__main__":

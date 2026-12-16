@@ -14,7 +14,7 @@ import argparse
 import copy
 import json
 import sys
-from datetime import datetime, time as dt_time, timedelta
+from datetime import date, datetime, time as dt_time, timedelta
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -39,8 +39,58 @@ DEFAULT_DOCS_FUNDS_PATH = ROOT_DIR / "docs" / "data" / "paper_funds.json"
 DEFAULT_PORTFOLIO_PATH = ROOT_DIR / "docs" / "data" / "paper_portfolio.json"
 
 BROKER_FEE_CONFIG: dict[str, dict[str, float]] = {
-    "Zerodha": {"brokerage_per_order": 0.0, "dp_per_sell_day": 15.34},
-    "Upstox": {"brokerage_per_order": 20.0, "dp_per_sell_day": 23.60},
+    "Zerodha": {"brokerage_per_order": 0.0, "dp_per_sell_day": 15.34, "intraday_pct": 0.0003},
+    "Upstox": {"brokerage_per_order": 20.0, "dp_per_sell_day": 23.60, "intraday_pct": 0.0005},
+}
+
+# Clean Nifty 100 symbol -> normalized sector buckets (used for max_per_sector = 2 gating)
+NIFTY100_SECTOR_MAP: dict[str, str] = {
+    # IT
+    "HCLTECH": "IT", "INFY": "IT", "LTM": "IT", "TCS": "IT", "TECHM": "IT", "WIPRO": "IT",
+    # AUTO
+    "BAJAJ-AUTO": "AUTO", "BOSCHLTD": "AUTO", "EICHERMOT": "AUTO", "HYUNDAI": "AUTO",
+    "M&M": "AUTO", "MARUTI": "AUTO", "MOTHERSON": "AUTO", "TMCV": "AUTO", "TMPV": "AUTO", "TVSMOTOR": "AUTO",
+    # BANKING
+    "AXISBANK": "BANKING", "BANKBARODA": "BANKING", "CANBK": "BANKING", "HDFCBANK": "BANKING",
+    "ICICIBANK": "BANKING", "KOTAKBANK": "BANKING", "PNB": "BANKING", "SBIN": "BANKING", "UNIONBANK": "BANKING",
+    # FINANCIAL_SERVICES
+    "BAJAJFINSV": "FINANCIAL_SERVICES", "BAJAJHLDNG": "FINANCIAL_SERVICES", "BAJFINANCE": "FINANCIAL_SERVICES",
+    "BSE": "FINANCIAL_SERVICES", "CHOLAFIN": "FINANCIAL_SERVICES", "HDFCAMC": "FINANCIAL_SERVICES",
+    "HDFCLIFE": "FINANCIAL_SERVICES", "IRFC": "FINANCIAL_SERVICES", "JIOFIN": "FINANCIAL_SERVICES",
+    "MUTHOOTFIN": "FINANCIAL_SERVICES", "PFC": "FINANCIAL_SERVICES", "SBILIFE": "FINANCIAL_SERVICES",
+    "SHRIRAMFIN": "FINANCIAL_SERVICES", "TATACAP": "FINANCIAL_SERVICES",
+    # INFRA_CAPITAL_GOODS
+    "ABB": "INFRA_CAPITAL_GOODS", "BEL": "INFRA_CAPITAL_GOODS", "CGPOWER": "INFRA_CAPITAL_GOODS",
+    "CUMMINSIND": "INFRA_CAPITAL_GOODS", "DLF": "INFRA_CAPITAL_GOODS", "ENRIN": "INFRA_CAPITAL_GOODS",
+    "HAL": "INFRA_CAPITAL_GOODS", "LT": "INFRA_CAPITAL_GOODS", "MAZDOCK": "INFRA_CAPITAL_GOODS",
+    "POLYCAB": "INFRA_CAPITAL_GOODS", "POWERINDIA": "INFRA_CAPITAL_GOODS", "SIEMENS": "INFRA_CAPITAL_GOODS",
+    # OIL_GAS_ENERGY
+    "BPCL": "OIL_GAS_ENERGY", "COALINDIA": "OIL_GAS_ENERGY", "GAIL": "OIL_GAS_ENERGY",
+    "IOC": "OIL_GAS_ENERGY", "ONGC": "OIL_GAS_ENERGY", "RELIANCE": "OIL_GAS_ENERGY",
+    # PHARMA_HEALTHCARE
+    "APOLLOHOSP": "PHARMA_HEALTHCARE", "CIPLA": "PHARMA_HEALTHCARE", "DIVISLAB": "PHARMA_HEALTHCARE",
+    "DRREDDY": "PHARMA_HEALTHCARE", "MAXHEALTH": "PHARMA_HEALTHCARE", "SUNPHARMA": "PHARMA_HEALTHCARE",
+    "TORNTPHARM": "PHARMA_HEALTHCARE", "ZYDUSLIFE": "PHARMA_HEALTHCARE",
+    # FMCG
+    "BRITANNIA": "FMCG", "GODREJCP": "FMCG", "HINDUNILVR": "FMCG", "ITC": "FMCG",
+    "NESTLEIND": "FMCG", "TATACONSUM": "FMCG", "VBL": "FMCG",
+    # METALS
+    "ADANIENT": "METALS", "HINDALCO": "METALS", "HINDZINC": "METALS", "JINDALSTEL": "METALS",
+    "JSWSTEEL": "METALS", "TATASTEEL": "METALS", "VAML": "METALS", "VEDL": "METALS",
+    # CHEMICALS
+    "PIDILITIND": "CHEMICALS", "SOLARINDS": "CHEMICALS",
+    # AVIATION_SERVICES
+    "ADANIPORTS": "AVIATION_SERVICES", "DMART": "AVIATION_SERVICES", "ETERNAL": "AVIATION_SERVICES",
+    "INDIGO": "AVIATION_SERVICES", "TRENT": "AVIATION_SERVICES",
+    # CONSUMER_DURABLES
+    "ASIANPAINT": "CONSUMER_DURABLES", "TITAN": "CONSUMER_DURABLES",
+    # TELECOM
+    "BHARTIARTL": "TELECOM", "IDEA": "TELECOM",
+    # POWER
+    "ADANIENSOL": "POWER", "ADANIGREEN": "POWER", "ADANIPOWER": "POWER",
+    "NTPC": "POWER", "POWERGRID": "POWER", "TATAPOWER": "POWER",
+    # CEMENT
+    "AMBUJACEM": "CEMENT", "GRASIM": "CEMENT", "ULTRACEMCO": "CEMENT",
 }
 
 EXECUTED_ACTIONS = {
@@ -55,8 +105,43 @@ EXECUTED_ACTIONS = {
 REJECTED_ACTIONS = {
     "REJECTED_INSUFFICIENT_FUNDS",
     "REJECTED_MAX_PARALLEL_TRADES",
+    "REJECTED_SECTOR_CAP",
     "REJECTED_T2_INSUFFICIENT_FUNDS",
 }
+
+
+def get_symbol_sector(symbol: str, industry_hint: str | None = None) -> str:
+    """Resolve normalized sector bucket for a stock symbol."""
+    clean = str(symbol).replace(".NS", "").strip().upper()
+    if clean in NIFTY100_SECTOR_MAP:
+        return NIFTY100_SECTOR_MAP[clean]
+    if industry_hint:
+        low = industry_hint.lower()
+        if "information tech" in low or "software" in low:
+            return "IT"
+        if "bank" in low:
+            return "BANKING"
+        if "financial" in low or "insurance" in low:
+            return "FINANCIAL_SERVICES"
+        if "auto" in low:
+            return "AUTO"
+        if "capital goods" in low or "construction" in low or "realty" in low:
+            return "INFRA_CAPITAL_GOODS"
+        if "oil" in low or "gas" in low or "fuel" in low:
+            return "OIL_GAS_ENERGY"
+        if "health" in low or "pharma" in low:
+            return "PHARMA_HEALTHCARE"
+        if "fmcg" in low or "consumer goods" in low:
+            return "FMCG"
+        if "metal" in low or "mining" in low:
+            return "METALS"
+        if "chemical" in low:
+            return "CHEMICALS"
+        if "power" in low:
+            return "POWER"
+        if "telecom" in low:
+            return "TELECOM"
+    return "OTHER"
 
 
 def round_tick(price: float, tick: float = NSE_TICK_SIZE) -> float:
@@ -116,6 +201,51 @@ def calculate_delivery_charges(
     }
 
 
+def calculate_intraday_charges(
+    buy_orders: list[tuple[int, float]],
+    sell_orders: list[tuple[int, float]],
+    broker: str,
+) -> dict[str, float]:
+    """Indian NSE equity intraday statutory charges (0% DP, 0.025% sell STT, 0.003% buy stamp duty)."""
+    broker_norm = normalize_broker(broker)
+    fee_cfg = BROKER_FEE_CONFIG[broker_norm]
+    active_buys = [(int(q), float(p)) for q, p in buy_orders if q > 0 and p > 0]
+    active_sells = [(int(q), float(p)) for q, p in sell_orders if q > 0 and p > 0]
+
+    buy_value = sum(q * p for q, p in active_buys)
+    sell_value = sum(q * p for q, p in active_sells)
+    turnover = buy_value + sell_value
+    if turnover <= 0:
+        return {
+            "brokerage": 0.0,
+            "stt": 0.0,
+            "stamp_duty": 0.0,
+            "exchange_sebi": 0.0,
+            "gst": 0.0,
+            "dp_charge": 0.0,
+            "total_charges": 0.0,
+        }
+
+    pct = fee_cfg.get("intraday_pct", 0.0003)
+    brokerage = sum(min(20.0, pct * (q * p)) for q, p in [*active_buys, *active_sells])
+    stt = 0.00025 * sell_value
+    stamp_duty = 0.00003 * buy_value
+    exchange_sebi = (0.0000297 + 0.000001) * turnover
+    gst = 0.18 * (brokerage + exchange_sebi)
+    dp_charge = 0.0
+    total = brokerage + stt + stamp_duty + exchange_sebi + gst
+
+    return {
+        "brokerage": round(brokerage, 2),
+        "stt": round(stt, 2),
+        "stamp_duty": round(stamp_duty, 2),
+        "exchange_sebi": round(exchange_sebi, 2),
+        "gst": round(gst, 2),
+        "dp_charge": 0.0,
+        "total_charges": round(total, 2),
+    }
+
+
 def load_json_safe(path: Path, default: Any = None) -> Any:
     if not path.is_file():
         return default
@@ -136,6 +266,7 @@ def _init_empty_portfolio() -> dict[str, Any]:
         "monitoring_bucket": [],
         "closed_trades": [],
         "order_history": [],
+        "session_rejections": {},
         "strategy_stats": {},
     }
 
@@ -156,20 +287,31 @@ def _log_order(
     charges_inr: float = 0.0,
     pnl_inr: float | None = None,
     notes: str = "",
+    ohlc: dict[str, Any] | None = None,
+    fill_reason: str | None = None,
+    plan_date: str | None = None,
+    plan_generated_at: str | None = None,
 ) -> None:
-    portfolio["order_history"].append(
-        {
-            "order_id": _next_order_id(portfolio),
-            "timestamp_ist": timestamp_ist,
-            "symbol": symbol,
-            "action": action,
-            "qty": int(qty),
-            "price": round(float(price), 2),
-            "charges_inr": round(float(charges_inr), 2),
-            "pnl_inr": round(float(pnl_inr), 2) if pnl_inr is not None else None,
-            "notes": notes,
-        }
-    )
+    entry: dict[str, Any] = {
+        "order_id": _next_order_id(portfolio),
+        "timestamp_ist": timestamp_ist,
+        "symbol": symbol,
+        "action": action,
+        "qty": int(qty),
+        "price": round(float(price), 2),
+        "charges_inr": round(float(charges_inr), 2),
+        "pnl_inr": round(float(pnl_inr), 2) if pnl_inr is not None else None,
+        "notes": notes,
+    }
+    if ohlc is not None:
+        entry["trigger_ohlc"] = ohlc
+    if fill_reason is not None:
+        entry["fill_reason"] = fill_reason
+    if plan_date is not None:
+        entry["plan_date"] = plan_date
+    if plan_generated_at is not None:
+        entry["plan_generated_at"] = plan_generated_at
+    portfolio["order_history"].append(entry)
 
 
 def _compute_profits_summary(portfolio: dict[str, Any], funds_cfg: dict[str, Any]) -> dict[str, Any]:
@@ -212,6 +354,11 @@ def _compute_available_funds(portfolio: dict[str, Any], funds_cfg: dict[str, Any
     effective_total = initial + (realized_net if reinvest else min(0.0, realized_net))
     available = round(effective_total - blocked_margin, 2)
 
+    sector_counts: dict[str, int] = {}
+    for p in open_positions:
+        sec = p.get("sector") or get_symbol_sector(p["symbol"])
+        sector_counts[sec] = sector_counts.get(sec, 0) + 1
+
     return {
         "initial_funds_inr": round(initial, 2),
         "total_capital_inr": round(effective_total, 2),
@@ -222,34 +369,51 @@ def _compute_available_funds(portfolio: dict[str, Any], funds_cfg: dict[str, Any
         "unrealized_pnl_inr": round(unrealized_pnl, 2),
         "open_positions_count": len(open_positions),
         "max_parallel_trades": int(funds_cfg.get("max_parallel_trades", 4)),
+        "max_per_sector": int(funds_cfg.get("max_per_sector", 2)),
+        "sector_counts": sector_counts,
         "reinvest_realized_pnl": reinvest,
     }
+
+
+def _count_trading_weekdays(start_date_str: str | None, end_date: date) -> int:
+    """Count weekdays strictly after signal_date up through end_date."""
+    if not start_date_str:
+        return 0
+    try:
+        start_dt = datetime.strptime(start_date_str, "%Y-%m-%d").date()
+    except ValueError:
+        return 0
+    if end_date <= start_dt:
+        return 0
+    days = (end_date - start_dt).days
+    return sum(1 for offset in range(1, days + 1) if (start_dt + timedelta(days=offset)).weekday() < 5)
 
 
 def _sync_ready_now_bucket(
     portfolio: dict[str, Any],
     swing_plan: dict[str, Any],
     now_ist: datetime,
+    run_logger: TradeRunLogger | None = None,
 ) -> None:
-    """Add any new READY NOW stock from swing_plan.json into monitoring_bucket."""
+    """Reconcile WAITING_FOR_ENTRY against latest swing_plan.json, expire >5d setups, and sync READY NOW."""
     meta = swing_plan.get("meta", {})
     signal_date = str(meta.get("signal_date") or now_ist.strftime("%Y-%m-%d"))
+    plan_generated_at = str(meta.get("generated_at_ist") or meta.get("generated_at_iso") or signal_date)
+    today_str = now_ist.strftime("%Y-%m-%d")
+    today_date = now_ist.date()
+
     bucket: list[dict[str, Any]] = portfolio["monitoring_bucket"]
+    session_rej: dict[str, Any] = portfolio.setdefault("session_rejections", {})
+    # Reset session-level rejections from prior trading days cleanly at next day's reconciliation
+    for sym in [k for k, v in session_rej.items() if not isinstance(v, dict) or v.get("date") != today_str]:
+        del session_rej[sym]
 
-    active_by_symbol = {
-        item["symbol"]: item
-        for item in bucket
-        if item["status"] in ("WAITING_FOR_ENTRY", "OPEN_T1", "OPEN_T1_T2")
-    }
-
+    ready_by_symbol: dict[str, dict[str, Any]] = {}
     for stock in swing_plan.get("stocks", []):
         ai = stock.get("ai_analysis", {})
         verdict = str(ai.get("verdict") or ai.get("readiness_verdict") or "").upper()
         if verdict != "READY NOW":
             continue
-
-        symbol = str(stock["symbol"])
-        ticker = str(stock.get("ticker") or f"{symbol}.NS")
         levels = stock["levels"]
         tt = stock["sizing"]["two_tranche"]
         bo = stock["sizing"].get("pure_breakout", {})
@@ -258,7 +422,115 @@ def _sync_ready_now_bucket(
         bo_qty = int(bo.get("qty", 0))
         if qty_1 <= 0 and bo_qty <= 0:
             continue
+        sym = str(stock["symbol"])
+        ready_by_symbol[sym] = {
+            "stock": stock,
+            "levels": levels,
+            "qty_1": qty_1,
+            "qty_2": qty_2,
+            "bo_qty": bo_qty,
+        }
 
+    # 1. Reconcile existing WAITING_FOR_ENTRY & same-day REJECTED items (never touch OPEN_T1 / OPEN_T1_T2)
+    for item in bucket:
+        sym = item["symbol"]
+        if not item.get("sector"):
+            item["sector"] = get_symbol_sector(sym)
+        if item["status"] in ("OPEN_T1", "OPEN_T1_T2"):
+            continue
+        if item["status"] == "REJECTED":
+            # Keep same-day REJECTED entries locked out; prior-day REJECTED are pruned next
+            if item.get("rejected_date") != today_str:
+                item["status"] = "PLAN_PRUNED"
+            continue
+        if item["status"] != "WAITING_FOR_ENTRY":
+            continue
+
+        age_sessions = _count_trading_weekdays(item.get("signal_date"), today_date)
+        if age_sessions > 5:
+            item["status"] = "EXPIRED"
+            note = f"Expired waiting setup after {age_sessions} trading sessions (signal {item.get('signal_date')})."
+            _log_order(
+                portfolio=portfolio,
+                timestamp_ist=now_ist.isoformat(timespec="seconds"),
+                symbol=sym,
+                action="PLAN_EXPIRED",
+                qty=0,
+                price=float(item.get("ltp") or item.get("entry_1") or 0.0),
+                notes=note,
+                plan_date=item.get("signal_date"),
+                plan_generated_at=item.get("plan_generated_at"),
+            )
+            if run_logger is not None:
+                run_logger.add_plan_event({"action": "PLAN_EXPIRED", "symbol": sym, "plan_date": item.get("signal_date"), "note": note})
+            continue
+
+        latest_info = ready_by_symbol.get(sym)
+        if latest_info is None:
+            item["status"] = "PLAN_PRUNED"
+            note = (
+                f"Pruned stale WAITING_FOR_ENTRY (signal {item.get('signal_date')}): "
+                f"no longer READY NOW in {signal_date} plan ({plan_generated_at})."
+            )
+            _log_order(
+                portfolio=portfolio,
+                timestamp_ist=now_ist.isoformat(timespec="seconds"),
+                symbol=sym,
+                action="PLAN_PRUNED",
+                qty=0,
+                price=float(item.get("ltp") or item.get("entry_1") or 0.0),
+                notes=note,
+                plan_date=item.get("signal_date"),
+                plan_generated_at=item.get("plan_generated_at"),
+            )
+            if run_logger is not None:
+                run_logger.add_plan_event({"action": "PLAN_PRUNED", "symbol": sym, "plan_date": item.get("signal_date"), "note": note})
+            continue
+
+        # Refresh WAITING_FOR_ENTRY parameters from latest READY NOW plan
+        stock = latest_info["stock"]
+        levels = latest_info["levels"]
+        setup_type = str(stock.get("primary_setup", "RETEST"))
+        item.update(
+            {
+                "signal_date": signal_date,
+                "plan_generated_at": plan_generated_at,
+                "primary_setup": setup_type,
+                "setup_type": setup_type,
+                "sector": get_symbol_sector(sym, stock.get("industry")),
+                "entry_1": float(levels["entry_1"]),
+                "entry_2": float(levels["entry_2"]),
+                "sl_1": float(levels["sl_1"]),
+                "sl_2": float(levels["sl_2"]),
+                "active_sl": float(levels["sl_1"]),
+                "target_1": float(levels["target_1"]),
+                "target_2": float(levels["target_2"]),
+                "qty_1": latest_info["qty_1"],
+                "qty_2": latest_info["qty_2"],
+                "pure_breakout_qty": latest_info["bo_qty"],
+            }
+        )
+
+    active_by_symbol = {
+        item["symbol"]: item
+        for item in bucket
+        if item["status"] in ("WAITING_FOR_ENTRY", "OPEN_T1", "OPEN_T1_T2")
+        or (item["status"] == "REJECTED" and item.get("rejected_date") == today_str)
+    }
+
+    # 2. Enqueue new READY NOW stocks not already active or rejected today
+    for sym, info in ready_by_symbol.items():
+        if sym in active_by_symbol or sym in session_rej:
+            continue
+
+        stock = info["stock"]
+        ticker = str(stock.get("ticker") or f"{sym}.NS")
+        levels = info["levels"]
+        qty_1 = info["qty_1"]
+        qty_2 = info["qty_2"]
+        bo_qty = info["bo_qty"]
+        setup_type = str(stock.get("primary_setup", "RETEST"))
+        sector = get_symbol_sector(sym, stock.get("industry"))
         planned_e1 = float(levels["entry_1"])
         planned_e2 = float(levels["entry_2"])
         planned_sl1 = float(levels["sl_1"])
@@ -266,37 +538,19 @@ def _sync_ready_now_bucket(
         planned_t1 = float(levels["target_1"])
         planned_t2 = float(levels["target_2"])
         last_close = float(stock["indicators"]["last_close"])
-
-        existing = active_by_symbol.get(symbol)
-        if existing is not None:
-            # Refresh waiting setup levels if a newer daily scan arrived
-            if existing["status"] == "WAITING_FOR_ENTRY" and existing.get("signal_date") != signal_date:
-                existing.update(
-                    {
-                        "signal_date": signal_date,
-                        "primary_setup": stock.get("primary_setup", "RETEST"),
-                        "entry_1": planned_e1,
-                        "entry_2": planned_e2,
-                        "sl_1": planned_sl1,
-                        "sl_2": planned_sl2,
-                        "target_1": planned_t1,
-                        "target_2": planned_t2,
-                        "qty_1": qty_1,
-                        "qty_2": qty_2,
-                        "pure_breakout_qty": bo_qty,
-                        "ltp": last_close,
-                    }
-                )
-            continue
+        init_watermark = f"{signal_date}T15:30:00+05:30"
 
         new_entry = {
-            "symbol": symbol,
+            "symbol": sym,
             "ticker": ticker,
-            "name": stock.get("name", symbol),
+            "name": stock.get("name", sym),
+            "sector": sector,
             "signal_date": signal_date,
+            "plan_generated_at": plan_generated_at,
             "queued_at_ist": now_ist.isoformat(timespec="seconds"),
             "status": "WAITING_FOR_ENTRY",
-            "primary_setup": stock.get("primary_setup", "RETEST"),
+            "primary_setup": setup_type,
+            "setup_type": setup_type,
             "entry_1": planned_e1,
             "entry_2": planned_e2,
             "sl_1": planned_sl1,
@@ -319,23 +573,38 @@ def _sync_ready_now_bucket(
             "unrealized_pnl_pct": 0.0,
             "entry_date": None,
             "entry_timestamp_ist": None,
-            "last_checked_ist": f"{signal_date}T15:30:00+05:30",
+            "last_checked_ist": init_watermark,
+            "last_evaluated_ts": init_watermark,
+            "rejected_date": None,
+            "gap_down_paused_date": None,
             "t2_rejected_date": None,
             "sessions_held": 0,
             "trading_dates_seen": [],
         }
         bucket.append(new_entry)
-        active_by_symbol[symbol] = new_entry
+        active_by_symbol[sym] = new_entry
 
         _log_order(
             portfolio=portfolio,
             timestamp_ist=now_ist.isoformat(timespec="seconds"),
-            symbol=symbol,
+            symbol=sym,
             action="QUEUED_READY_NOW",
             qty=qty_1 if qty_1 > 0 else bo_qty,
             price=planned_e1 if qty_1 > 0 else planned_e2,
-            notes=f"Auto-queued from {signal_date} scan ({new_entry['primary_setup']}).",
+            notes=f"Auto-queued from {signal_date} scan ({setup_type}, {sector}, plan {plan_generated_at}).",
+            plan_date=signal_date,
+            plan_generated_at=plan_generated_at,
         )
+
+
+def _row_ohlc(row: pd.Series) -> dict[str, Any]:
+    return {
+        "open": round(float(row["Open"]), 2),
+        "high": round(float(row["High"]), 2),
+        "low": round(float(row["Low"]), 2),
+        "close": round(float(row["Close"]), 2),
+        "volume": int(float(row.get("Volume", 0) or 0)),
+    }
 
 
 def _close_position(
@@ -346,8 +615,10 @@ def _close_position(
     exit_ts: pd.Timestamp,
     broker: str,
     notes: str,
+    ohlc: dict[str, Any] | None = None,
+    fill_reason: str | None = None,
 ) -> None:
-    """Close an open position, compute exact delivery charges, and record in closed_trades."""
+    """Close an open position with intraday vs delivery charges and record in closed_trades."""
     buys: list[tuple[int, float]] = []
     if item["filled_qty_1"] > 0:
         buys.append((item["filled_qty_1"], item["entry_1_fill_price"]))
@@ -356,15 +627,29 @@ def _close_position(
 
     total_qty = int(item["total_open_qty"])
     sells = [(total_qty, exit_price)]
-    charges = calculate_delivery_charges(buys, sells, broker, sell_days=1)
+
+    entry_dt = datetime.strptime(item["entry_date"], "%Y-%m-%d").date() if item.get("entry_date") else exit_ts.date()
+    exit_dt = exit_ts.date()
+    is_intraday = entry_dt == exit_dt
+
+    if is_intraday:
+        trade_type = "INTRADAY"
+        hold_days = 0
+        sessions_held = 0
+        item["sessions_held"] = 0
+        charges = calculate_intraday_charges(buys, sells, broker)
+    else:
+        trade_type = "DELIVERY"
+        hold_days = max(1, (exit_dt - entry_dt).days)
+        sessions_held = max(1, int(item.get("sessions_held", 0)))
+        charges = calculate_delivery_charges(buys, sells, broker, sell_days=1)
 
     buy_val = sum(q * p for q, p in buys)
     sell_val = total_qty * exit_price
     gross_pnl = round(sell_val - buy_val, 2)
     net_pnl = round(gross_pnl - charges["total_charges"], 2)
 
-    entry_dt = datetime.strptime(item["entry_date"], "%Y-%m-%d").date() if item.get("entry_date") else exit_ts.date()
-    hold_days = max(1, (exit_ts.date() - entry_dt).days or 1)
+    # Consistent fill-based risk formula: total_qty * abs(avg_entry_price - sl_1)
     planned_risk = max(1.0, total_qty * abs(item["avg_entry_price"] - item["sl_1"]))
     achieved_rr = round(net_pnl / planned_risk, 2)
 
@@ -378,17 +663,24 @@ def _close_position(
         charges_inr=charges["total_charges"],
         pnl_inr=net_pnl,
         notes=notes,
+        ohlc=ohlc,
+        fill_reason=fill_reason,
+        plan_date=item.get("signal_date"),
+        plan_generated_at=item.get("plan_generated_at"),
     )
 
     portfolio["closed_trades"].append(
         {
             "symbol": item["symbol"],
             "ticker": item["ticker"],
+            "sector": item.get("sector") or get_symbol_sector(item["symbol"]),
+            "trade_type": trade_type,
             "signal_date": item["signal_date"],
             "entry_date": item.get("entry_date"),
             "exit_date": exit_ts.strftime("%Y-%m-%d"),
             "exit_timestamp_ist": exit_ts.isoformat(timespec="seconds"),
             "exit_reason": exit_action,
+            "fill_reason": fill_reason,
             "qty": total_qty,
             "avg_entry_price": round(item["avg_entry_price"], 2),
             "exit_price": round(exit_price, 2),
@@ -396,9 +688,11 @@ def _close_position(
             "charges_inr": charges["total_charges"],
             "charges_breakdown": charges,
             "net_pnl_inr": net_pnl,
+            "planned_risk_inr": round(planned_risk, 2),
             "achieved_rr": achieved_rr,
+            "rr_formula": "net_pnl / (qty * abs(avg_entry_price - sl_1))",
             "hold_days": hold_days,
-            "sessions_held": int(item.get("sessions_held", 0)),
+            "sessions_held": sessions_held,
         }
     )
 
@@ -419,6 +713,407 @@ def _is_hourly_close_candle(ts: pd.Timestamp, is_last_candle: bool) -> bool:
     return is_last_candle
 
 
+def _record_session_rejection(
+    portfolio: dict[str, Any],
+    item: dict[str, Any],
+    ts: pd.Timestamp,
+    action: str,
+    reason_code: str,
+    qty: int,
+    price: float,
+    notes: str,
+    ohlc: dict[str, Any],
+    fill_reason: str,
+) -> None:
+    ts_iso = ts.isoformat(timespec="seconds")
+    today_str = ts.strftime("%Y-%m-%d")
+    _log_order(
+        portfolio=portfolio,
+        timestamp_ist=ts_iso,
+        symbol=item["symbol"],
+        action=action,
+        qty=qty,
+        price=price,
+        notes=notes,
+        ohlc=ohlc,
+        fill_reason=fill_reason,
+        plan_date=item.get("signal_date"),
+        plan_generated_at=item.get("plan_generated_at"),
+    )
+    item["status"] = "REJECTED"
+    item["rejection_reason"] = reason_code
+    item["rejected_date"] = today_str
+    item["last_evaluated_ts"] = ts_iso
+    portfolio.setdefault("session_rejections", {})[item["symbol"]] = {
+        "date": today_str,
+        "reason": reason_code,
+        "last_evaluated_ts": ts_iso,
+    }
+
+
+def _step_waiting_entry_candle(
+    portfolio: dict[str, Any],
+    item: dict[str, Any],
+    ts: pd.Timestamp,
+    row: pd.Series,
+    funds_cfg: dict[str, Any],
+    blocked_slots_at_ts: int = 0,
+    blocked_sector_at_ts: dict[str, int] | None = None,
+    funds_cap_at_ts: float | None = None,
+    per_sym_gap_events: dict[str, dict[str, Any]] | None = None,
+) -> None:
+    """Process a single 5m candle for a WAITING_FOR_ENTRY item."""
+    if item["status"] != "WAITING_FOR_ENTRY":
+        return
+
+    ohlc = _row_ohlc(row)
+    c_open = ohlc["open"]
+    c_low = ohlc["low"]
+    c_close = ohlc["close"]
+    c_date = ts.strftime("%Y-%m-%d")
+    ts_iso = ts.isoformat(timespec="seconds")
+
+    item["ltp"] = c_close
+    item["last_checked_ist"] = ts_iso
+    item["last_evaluated_ts"] = ts_iso
+
+    if ts.time() < dt_time(9, 30):
+        return
+
+    triggered_dip = item["qty_1"] > 0 and c_low <= item["entry_1"]
+    is_breakout_setup = item.get("primary_setup") == "BREAKOUT" or item["qty_1"] == 0
+    triggered_bo = (not triggered_dip) and is_breakout_setup and item["pure_breakout_qty"] > 0 and c_close >= item["entry_2"]
+
+    if not (triggered_dip or triggered_bo):
+        return
+
+    if triggered_dip:
+        risk_per_share = item["entry_1"] - item["sl_1"]
+        gap_pct = round(((c_open - item["entry_1"]) / item["entry_1"]) * 100.0, 2) if item["entry_1"] > 0 else 0.0
+        is_gap_down = (
+            (risk_per_share > 0 and c_open < item["entry_1"] - 0.35 * risk_per_share)
+            or (c_open < item["entry_1"] * 0.99)
+        )
+        reclaim_level = item["entry_1"] - 0.20 * risk_per_share
+
+        if item.get("gap_down_paused_date") == c_date:
+            if (not is_gap_down) and c_close >= reclaim_level and c_close > c_open:
+                item["gap_down_paused_date"] = None
+                qty_to_buy = int(item["qty_1"])
+                fill_price = round_tick(c_close)
+                new_sl = item["sl_1"]
+                fill_reason = "DIP_RECLAIM"
+                trigger_note = (
+                    f"Dip Entry 1 filled after gap-down reclaim "
+                    f"(Green close ₹{c_close:,.2f} >= ₹{reclaim_level:,.2f})."
+                )
+            else:
+                if per_sym_gap_events is not None and item["symbol"] not in per_sym_gap_events:
+                    per_sym_gap_events[item["symbol"]] = {
+                        "trigger_time_ist": ts_iso,
+                        "trigger_ohlc": ohlc,
+                        "gap_pct": gap_pct,
+                        "c_open": c_open,
+                        "entry_1": item["entry_1"],
+                    }
+                return
+        elif is_gap_down:
+            item["gap_down_paused_date"] = c_date
+            skip_note = (
+                f"Skipped dip Entry 1 on gap-down: Open ₹{c_open:,.2f} ({gap_pct:+.2f}% vs E1 ₹{item['entry_1']:,.2f}); "
+                f"waiting for green reclaim >= ₹{reclaim_level:,.2f}."
+            )
+            _log_order(
+                portfolio=portfolio,
+                timestamp_ist=ts_iso,
+                symbol=item["symbol"],
+                action="ENTRY_SKIPPED_GAP_DOWN",
+                qty=int(item["qty_1"]),
+                price=c_open,
+                notes=skip_note,
+                ohlc=ohlc,
+                fill_reason="GAP_DOWN_GUARD",
+                plan_date=item.get("signal_date"),
+                plan_generated_at=item.get("plan_generated_at"),
+            )
+            if per_sym_gap_events is not None:
+                per_sym_gap_events[item["symbol"]] = {
+                    "trigger_time_ist": ts_iso,
+                    "trigger_ohlc": ohlc,
+                    "gap_pct": gap_pct,
+                    "c_open": c_open,
+                    "entry_1": item["entry_1"],
+                    "note": skip_note,
+                }
+            return
+        else:
+            qty_to_buy = int(item["qty_1"])
+            fill_price = round_tick(min(item["entry_1"], c_open)) if c_open <= item["entry_1"] else item["entry_1"]
+            new_sl = item["sl_1"]
+            fill_reason = "DIP_GAP_OPEN" if c_open < item["entry_1"] else "DIP_LIMIT"
+            trigger_note = f"Dip Entry 1 filled (Low ₹{c_low:,.2f} <= ₹{item['entry_1']:,.2f})."
+    else:
+        qty_to_buy = int(item["pure_breakout_qty"])
+        fill_price = round_tick(c_close)
+        new_sl = item["sl_2"]
+        item["qty_2"] = 0
+        fill_reason = "BREAKOUT_CLOSE"
+        trigger_note = f"Breakout Entry triggered (Close ₹{c_close:,.2f} >= ₹{item['entry_2']:,.2f})."
+
+    funds_snap = _compute_available_funds(portfolio, funds_cfg)
+    req_cap = round(qty_to_buy * fill_price, 2)
+    eff_open_slots = funds_snap["open_positions_count"] + blocked_slots_at_ts
+    sector = item.get("sector") or get_symbol_sector(item["symbol"])
+    sec_exit_pen = (blocked_sector_at_ts or {}).get(sector, 0)
+    eff_sector_count = funds_snap["sector_counts"].get(sector, 0) + sec_exit_pen
+    eff_avail = funds_snap["available_funds_inr"]
+    if funds_cap_at_ts is not None:
+        eff_avail = min(eff_avail, funds_cap_at_ts)
+
+    if eff_open_slots >= funds_snap["max_parallel_trades"]:
+        _record_session_rejection(
+            portfolio=portfolio,
+            item=item,
+            ts=ts,
+            action="REJECTED_MAX_PARALLEL_TRADES",
+            reason_code="MAX_PARALLEL_TRADES",
+            qty=qty_to_buy,
+            price=fill_price,
+            notes=(
+                f"Max parallel trades reached ({eff_open_slots}/{funds_snap['max_parallel_trades']}). "
+                f"Required ₹{req_cap:,.2f}."
+            ),
+            ohlc=ohlc,
+            fill_reason="MAX_SLOTS",
+        )
+        return
+
+    if eff_sector_count >= funds_snap["max_per_sector"]:
+        _record_session_rejection(
+            portfolio=portfolio,
+            item=item,
+            ts=ts,
+            action="REJECTED_SECTOR_CAP",
+            reason_code="SECTOR_CAP",
+            qty=qty_to_buy,
+            price=fill_price,
+            notes=(
+                f"Sector Cap: {sector} {eff_sector_count}/{funds_snap['max_per_sector']}. "
+                f"Required ₹{req_cap:,.2f}."
+            ),
+            ohlc=ohlc,
+            fill_reason="SECTOR_CAP",
+        )
+        return
+
+    if eff_avail < req_cap:
+        _record_session_rejection(
+            portfolio=portfolio,
+            item=item,
+            ts=ts,
+            action="REJECTED_INSUFFICIENT_FUNDS",
+            reason_code="INSUFFICIENT_FUNDS",
+            qty=qty_to_buy,
+            price=fill_price,
+            notes=f"Insufficient margin: required ₹{req_cap:,.2f}, available ₹{eff_avail:,.2f}.",
+            ohlc=ohlc,
+            fill_reason="INSUFFICIENT_FUNDS",
+        )
+        return
+
+    # Execute BUY_T1
+    item["status"] = "OPEN_T1"
+    item["sector"] = sector
+    item["filled_qty_1"] = qty_to_buy
+    item["entry_1_fill_price"] = fill_price
+    item["avg_entry_price"] = fill_price
+    item["total_open_qty"] = qty_to_buy
+    item["blocked_capital_inr"] = req_cap
+    item["active_sl"] = new_sl
+    item["entry_date"] = c_date
+    item["entry_timestamp_ist"] = ts_iso
+    item["trading_dates_seen"] = []
+    item["sessions_held"] = 0
+
+    _log_order(
+        portfolio=portfolio,
+        timestamp_ist=ts_iso,
+        symbol=item["symbol"],
+        action="BUY_T1",
+        qty=qty_to_buy,
+        price=fill_price,
+        notes=trigger_note,
+        ohlc=ohlc,
+        fill_reason=fill_reason,
+        plan_date=item.get("signal_date"),
+        plan_generated_at=item.get("plan_generated_at"),
+    )
+
+
+def _step_open_position_candle(
+    portfolio: dict[str, Any],
+    item: dict[str, Any],
+    ts: pd.Timestamp,
+    row: pd.Series,
+    funds_cfg: dict[str, Any],
+    broker: str,
+    is_last_candle: bool,
+) -> bool:
+    """Process one 5m candle for OPEN_T1 / OPEN_T1_T2. Returns True if position closed on this candle."""
+    if item["status"] not in ("OPEN_T1", "OPEN_T1_T2"):
+        return False
+
+    ohlc = _row_ohlc(row)
+    c_open = ohlc["open"]
+    c_high = ohlc["high"]
+    c_low = ohlc["low"]
+    c_close = ohlc["close"]
+    c_date = ts.strftime("%Y-%m-%d")
+    ts_iso = ts.isoformat(timespec="seconds")
+
+    item["ltp"] = c_close
+    item["last_checked_ist"] = ts_iso
+    item["last_evaluated_ts"] = ts_iso
+
+    if item.get("entry_date"):
+        seen_dates: list[str] = item.setdefault("trading_dates_seen", [])
+        if c_date > item["entry_date"] and c_date not in seen_dates:
+            seen_dates.append(c_date)
+            item["sessions_held"] = len(seen_dates)
+
+    if item["status"] == "OPEN_T1":
+        if c_low <= item["active_sl"]:
+            is_gap = c_open < item["active_sl"]
+            exit_px = round_tick(min(item["active_sl"], c_open)) if is_gap else item["active_sl"]
+            _close_position(
+                portfolio=portfolio,
+                item=item,
+                exit_action="SELL_SL1",
+                exit_price=exit_px,
+                exit_ts=ts,
+                broker=broker,
+                notes=f"SL 1 hit (Low ₹{c_low:,.2f} <= ₹{item['active_sl']:,.2f}).",
+                ohlc=ohlc,
+                fill_reason="SL_GAP_OPEN" if is_gap else "SL_WICK",
+            )
+            return True
+
+        if item["qty_2"] == 0 and c_high >= item["target_2"]:
+            _close_position(
+                portfolio=portfolio,
+                item=item,
+                exit_action="SELL_TARGET2",
+                exit_price=item["target_2"],
+                exit_ts=ts,
+                broker=broker,
+                notes=f"Target 2 hit (High ₹{c_high:,.2f} >= ₹{item['target_2']:,.2f}).",
+                ohlc=ohlc,
+                fill_reason="TARGET2_HIT",
+            )
+            return True
+
+        if item["qty_2"] > 0 and _is_hourly_close_candle(ts, is_last_candle) and c_close >= item["entry_2"]:
+            if item.get("t2_rejected_date") != c_date:
+                t2_qty = int(item["qty_2"])
+                t2_price = round_tick(c_close)
+                req_t2 = round(t2_qty * t2_price, 2)
+                funds_snap = _compute_available_funds(portfolio, funds_cfg)
+                if funds_snap["available_funds_inr"] >= req_t2:
+                    item["filled_qty_2"] = t2_qty
+                    item["entry_2_fill_price"] = t2_price
+                    item["total_open_qty"] = item["filled_qty_1"] + t2_qty
+                    item["blocked_capital_inr"] = round(item["blocked_capital_inr"] + req_t2, 2)
+                    item["avg_entry_price"] = round(item["blocked_capital_inr"] / item["total_open_qty"], 2)
+                    item["active_sl"] = item["sl_2"]
+                    item["status"] = "OPEN_T1_T2"
+
+                    _log_order(
+                        portfolio=portfolio,
+                        timestamp_ist=ts_iso,
+                        symbol=item["symbol"],
+                        action="BUY_T2",
+                        qty=t2_qty,
+                        price=t2_price,
+                        notes=f"Breakout Entry 2 filled on hourly close ₹{c_close:,.2f} >= ₹{item['entry_2']:,.2f}.",
+                        ohlc=ohlc,
+                        fill_reason="BREAKOUT_CLOSE",
+                        plan_date=item.get("signal_date"),
+                        plan_generated_at=item.get("plan_generated_at"),
+                    )
+                    _log_order(
+                        portfolio=portfolio,
+                        timestamp_ist=ts_iso,
+                        symbol=item["symbol"],
+                        action="MODIFY_SL_TO_SL2",
+                        qty=item["total_open_qty"],
+                        price=item["sl_2"],
+                        notes=f"Trailed stop from SL 1 (₹{item['sl_1']:,.2f}) to SL 2 (₹{item['sl_2']:,.2f}).",
+                    )
+                    return False
+                else:
+                    item["t2_rejected_date"] = c_date
+                    _log_order(
+                        portfolio=portfolio,
+                        timestamp_ist=ts_iso,
+                        symbol=item["symbol"],
+                        action="REJECTED_T2_INSUFFICIENT_FUNDS",
+                        qty=t2_qty,
+                        price=t2_price,
+                        notes=(
+                            f"Entry 2 rejected: required ₹{req_t2:,.2f}, available "
+                            f"₹{funds_snap['available_funds_inr']:,.2f}. Keeping T1 with SL 1."
+                        ),
+                        ohlc=ohlc,
+                        fill_reason="INSUFFICIENT_FUNDS",
+                    )
+
+        if item.get("sessions_held", 0) >= 7 and (ts.time() >= dt_time(15, 15) or is_last_candle):
+            _close_position(
+                portfolio=portfolio,
+                item=item,
+                exit_action="SELL_TIMESTOP",
+                exit_price=round_tick(c_close),
+                exit_ts=ts,
+                broker=broker,
+                notes=f"7-session time-stop triggered ({item['sessions_held']} sessions without Entry 2).",
+                ohlc=ohlc,
+                fill_reason="TIMESTOP_CLOSE",
+            )
+            return True
+
+    elif item["status"] == "OPEN_T1_T2":
+        if c_low <= item["sl_2"]:
+            is_gap = c_open < item["sl_2"]
+            exit_px = round_tick(min(item["sl_2"], c_open)) if is_gap else item["sl_2"]
+            _close_position(
+                portfolio=portfolio,
+                item=item,
+                exit_action="SELL_SL2",
+                exit_price=exit_px,
+                exit_ts=ts,
+                broker=broker,
+                notes=f"Trailing SL 2 hit (Low ₹{c_low:,.2f} <= ₹{item['sl_2']:,.2f}).",
+                ohlc=ohlc,
+                fill_reason="SL_GAP_OPEN" if is_gap else "SL_WICK",
+            )
+            return True
+        if c_high >= item["target_2"]:
+            _close_position(
+                portfolio=portfolio,
+                item=item,
+                exit_action="SELL_TARGET2",
+                exit_price=item["target_2"],
+                exit_ts=ts,
+                broker=broker,
+                notes=f"Target 2 achieved (High ₹{c_high:,.2f} >= ₹{item['target_2']:,.2f}).",
+                ohlc=ohlc,
+                fill_reason="TARGET2_HIT",
+            )
+            return True
+
+    return False
+
+
 def _replay_symbol_candles(
     portfolio: dict[str, Any],
     item: dict[str, Any],
@@ -427,265 +1122,27 @@ def _replay_symbol_candles(
     broker: str,
     now_ist: datetime,
 ) -> None:
-    """Replay completed 5m candles strictly after last_checked_ist for one symbol."""
+    """Single-symbol replay helper preserved for compatibility."""
     if df_5m.empty:
         return
-
-    # Only process completed 5m candles (at least 5 mins before now_ist during live hours)
     cutoff_complete = pd.Timestamp(now_ist - timedelta(minutes=5))
     df_completed = df_5m[df_5m.index <= cutoff_complete]
     if df_completed.empty:
         return
-
-    # Always refresh LTP from latest completed candle even if no new replay candles exist
     latest_close = round(float(df_completed["Close"].iloc[-1]), 2)
     item["ltp"] = latest_close
-
     last_checked_ts = pd.Timestamp(item["last_checked_ist"])
-    if last_checked_ts.tzinfo is None:
-        last_checked_ts = last_checked_ts.tz_localize(IST)
-    else:
-        last_checked_ts = last_checked_ts.tz_convert(IST)
-
+    last_checked_ts = last_checked_ts.tz_localize(IST) if last_checked_ts.tzinfo is None else last_checked_ts.tz_convert(IST)
     new_candles = df_completed[df_completed.index > last_checked_ts]
-    if new_candles.empty:
-        if item["status"] in ("OPEN_T1", "OPEN_T1_T2") and item["total_open_qty"] > 0:
-            item["unrealized_pnl_inr"] = round((latest_close - item["avg_entry_price"]) * item["total_open_qty"], 2)
-            item["unrealized_pnl_pct"] = round(
-                ((latest_close - item["avg_entry_price"]) / item["avg_entry_price"]) * 100.0, 2
-            )
-        return
-
     n_new = len(new_candles)
     for idx, (ts, row) in enumerate(new_candles.iterrows()):
-        if item["status"] not in ("WAITING_FOR_ENTRY", "OPEN_T1", "OPEN_T1_T2"):
-            break
-
-        c_open = float(row["Open"])
-        c_high = float(row["High"])
-        c_low = float(row["Low"])
-        c_close = float(row["Close"])
-        c_date = ts.strftime("%Y-%m-%d")
-        item["ltp"] = round(c_close, 2)
-        item["last_checked_ist"] = ts.isoformat(timespec="seconds")
-
-        # Track distinct NSE trading sessions since entry
-        if item["status"] in ("OPEN_T1", "OPEN_T1_T2") and item.get("entry_date"):
-            seen_dates: list[str] = item.setdefault("trading_dates_seen", [])
-            if c_date > item["entry_date"] and c_date not in seen_dates:
-                seen_dates.append(c_date)
-                item["sessions_held"] = len(seen_dates)
-
-        # 1. WAITING_FOR_ENTRY -> OPEN_T1 (ignore candles before 09:30 IST on entry day)
         if item["status"] == "WAITING_FOR_ENTRY":
-            if ts.time() < dt_time(9, 30):
-                continue
-
-            triggered_dip = item["qty_1"] > 0 and c_low <= item["entry_1"]
-            is_breakout_setup = item.get("primary_setup") == "BREAKOUT" or item["qty_1"] == 0
-            triggered_bo = (not triggered_dip) and is_breakout_setup and item["pure_breakout_qty"] > 0 and c_close >= item["entry_2"]
-
-            if not (triggered_dip or triggered_bo):
-                continue
-
-            if triggered_dip:
-                qty_to_buy = int(item["qty_1"])
-                fill_price = round_tick(min(item["entry_1"], c_open)) if c_open <= item["entry_1"] else item["entry_1"]
-                new_sl = item["sl_1"]
-                trigger_note = f"Dip Entry 1 filled (Low ₹{c_low:,.2f} <= ₹{item['entry_1']:,.2f})."
-            else:
-                qty_to_buy = int(item["pure_breakout_qty"])
-                fill_price = round_tick(c_close)
-                new_sl = item["sl_2"]
-                item["qty_2"] = 0
-                trigger_note = f"Breakout Entry triggered (Close ₹{c_close:,.2f} >= ₹{item['entry_2']:,.2f})."
-
-            funds_snap = _compute_available_funds(portfolio, funds_cfg)
-            req_cap = round(qty_to_buy * fill_price, 2)
-
-            if funds_snap["open_positions_count"] >= funds_snap["max_parallel_trades"]:
-                _log_order(
-                    portfolio=portfolio,
-                    timestamp_ist=ts.isoformat(timespec="seconds"),
-                    symbol=item["symbol"],
-                    action="REJECTED_MAX_PARALLEL_TRADES",
-                    qty=qty_to_buy,
-                    price=fill_price,
-                    notes=(
-                        f"Max parallel trades reached ({funds_snap['open_positions_count']}/"
-                        f"{funds_snap['max_parallel_trades']}). Required ₹{req_cap:,.2f}."
-                    ),
-                )
-                item["status"] = "REJECTED"
-                item["rejection_reason"] = "MAX_PARALLEL_TRADES"
-                break
-
-            if funds_snap["available_funds_inr"] < req_cap:
-                _log_order(
-                    portfolio=portfolio,
-                    timestamp_ist=ts.isoformat(timespec="seconds"),
-                    symbol=item["symbol"],
-                    action="REJECTED_INSUFFICIENT_FUNDS",
-                    qty=qty_to_buy,
-                    price=fill_price,
-                    notes=(
-                        f"Insufficient margin: required ₹{req_cap:,.2f}, "
-                        f"available ₹{funds_snap['available_funds_inr']:,.2f}."
-                    ),
-                )
-                item["status"] = "REJECTED"
-                item["rejection_reason"] = "INSUFFICIENT_FUNDS"
-                break
-
-            # Execute BUY_T1
-            item["status"] = "OPEN_T1"
-            item["filled_qty_1"] = qty_to_buy
-            item["entry_1_fill_price"] = fill_price
-            item["avg_entry_price"] = fill_price
-            item["total_open_qty"] = qty_to_buy
-            item["blocked_capital_inr"] = req_cap
-            item["active_sl"] = new_sl
-            item["entry_date"] = c_date
-            item["entry_timestamp_ist"] = ts.isoformat(timespec="seconds")
-            item["trading_dates_seen"] = []
-            item["sessions_held"] = 0
-
-            _log_order(
-                portfolio=portfolio,
-                timestamp_ist=ts.isoformat(timespec="seconds"),
-                symbol=item["symbol"],
-                action="BUY_T1",
-                qty=qty_to_buy,
-                price=fill_price,
-                notes=trigger_note,
-            )
-            continue
-
-        # 2. OPEN_T1: SL1 -> T2 (if qty_2 == 0) -> Entry 2 scale-in -> 7-Session Time-Stop
-        if item["status"] == "OPEN_T1":
-            # Conservative SL check first
-            if c_low <= item["active_sl"]:
-                exit_px = round_tick(min(item["active_sl"], c_open)) if c_open < item["active_sl"] else item["active_sl"]
-                _close_position(
-                    portfolio=portfolio,
-                    item=item,
-                    exit_action="SELL_SL1",
-                    exit_price=exit_px,
-                    exit_ts=ts,
-                    broker=broker,
-                    notes=f"SL 1 hit (Low ₹{c_low:,.2f} <= ₹{item['active_sl']:,.2f}).",
-                )
-                break
-
-            # Single-tranche Target 2 check if qty_2 == 0
-            if item["qty_2"] == 0 and c_high >= item["target_2"]:
-                _close_position(
-                    portfolio=portfolio,
-                    item=item,
-                    exit_action="SELL_TARGET2",
-                    exit_price=item["target_2"],
-                    exit_ts=ts,
-                    broker=broker,
-                    notes=f"Target 2 hit (High ₹{c_high:,.2f} >= ₹{item['target_2']:,.2f}).",
-                )
-                break
-
-            # Tranche 2 Entry on hourly close >= Entry 2
-            is_last = idx == (n_new - 1)
-            if item["qty_2"] > 0 and _is_hourly_close_candle(ts, is_last) and c_close >= item["entry_2"]:
-                if item.get("t2_rejected_date") != c_date:
-                    t2_qty = int(item["qty_2"])
-                    t2_price = round_tick(c_close)
-                    req_t2 = round(t2_qty * t2_price, 2)
-                    funds_snap = _compute_available_funds(portfolio, funds_cfg)
-                    if funds_snap["available_funds_inr"] >= req_t2:
-                        item["filled_qty_2"] = t2_qty
-                        item["entry_2_fill_price"] = t2_price
-                        item["total_open_qty"] = item["filled_qty_1"] + t2_qty
-                        item["blocked_capital_inr"] = round(item["blocked_capital_inr"] + req_t2, 2)
-                        item["avg_entry_price"] = round(item["blocked_capital_inr"] / item["total_open_qty"], 2)
-                        item["active_sl"] = item["sl_2"]
-                        item["status"] = "OPEN_T1_T2"
-
-                        _log_order(
-                            portfolio=portfolio,
-                            timestamp_ist=ts.isoformat(timespec="seconds"),
-                            symbol=item["symbol"],
-                            action="BUY_T2",
-                            qty=t2_qty,
-                            price=t2_price,
-                            notes=f"Breakout Entry 2 filled on hourly close ₹{c_close:,.2f} >= ₹{item['entry_2']:,.2f}.",
-                        )
-                        _log_order(
-                            portfolio=portfolio,
-                            timestamp_ist=ts.isoformat(timespec="seconds"),
-                            symbol=item["symbol"],
-                            action="MODIFY_SL_TO_SL2",
-                            qty=item["total_open_qty"],
-                            price=item["sl_2"],
-                            notes=f"Trailed stop from SL 1 (₹{item['sl_1']:,.2f}) to SL 2 (₹{item['sl_2']:,.2f}).",
-                        )
-                        continue
-                    else:
-                        item["t2_rejected_date"] = c_date
-                        _log_order(
-                            portfolio=portfolio,
-                            timestamp_ist=ts.isoformat(timespec="seconds"),
-                            symbol=item["symbol"],
-                            action="REJECTED_T2_INSUFFICIENT_FUNDS",
-                            qty=t2_qty,
-                            price=t2_price,
-                            notes=(
-                                f"Entry 2 rejected: required ₹{req_t2:,.2f}, available "
-                                f"₹{funds_snap['available_funds_inr']:,.2f}. Keeping T1 with SL 1."
-                            ),
-                        )
-
-            # 7-Session Time-Stop if 7 trading days pass without Entry 2
-            if item.get("sessions_held", 0) >= 7 and (ts.time() >= dt_time(15, 15) or idx == n_new - 1):
-                _close_position(
-                    portfolio=portfolio,
-                    item=item,
-                    exit_action="SELL_TIMESTOP",
-                    exit_price=round_tick(c_close),
-                    exit_ts=ts,
-                    broker=broker,
-                    notes=f"7-session time-stop triggered ({item['sessions_held']} sessions without Entry 2).",
-                )
-                break
-
-        # 3. OPEN_T1_T2: Conservative SL2-first tie-breaker vs Target 2
-        elif item["status"] == "OPEN_T1_T2":
-            if c_low <= item["sl_2"]:
-                exit_px = round_tick(min(item["sl_2"], c_open)) if c_open < item["sl_2"] else item["sl_2"]
-                _close_position(
-                    portfolio=portfolio,
-                    item=item,
-                    exit_action="SELL_SL2",
-                    exit_price=exit_px,
-                    exit_ts=ts,
-                    broker=broker,
-                    notes=f"Trailing SL 2 hit (Low ₹{c_low:,.2f} <= ₹{item['sl_2']:,.2f}).",
-                )
-                break
-            if c_high >= item["target_2"]:
-                _close_position(
-                    portfolio=portfolio,
-                    item=item,
-                    exit_action="SELL_TARGET2",
-                    exit_price=item["target_2"],
-                    exit_ts=ts,
-                    broker=broker,
-                    notes=f"Target 2 achieved (High ₹{c_high:,.2f} >= ₹{item['target_2']:,.2f}).",
-                )
-                break
-
-    # Final unrealized P&L refresh if still open
+            _step_waiting_entry_candle(portfolio, item, ts, row, funds_cfg)
+        elif item["status"] in ("OPEN_T1", "OPEN_T1_T2"):
+            _step_open_position_candle(portfolio, item, ts, row, funds_cfg, broker, is_last_candle=(idx == n_new - 1))
     if item["status"] in ("OPEN_T1", "OPEN_T1_T2") and item["total_open_qty"] > 0:
         item["unrealized_pnl_inr"] = round((item["ltp"] - item["avg_entry_price"]) * item["total_open_qty"], 2)
-        item["unrealized_pnl_pct"] = round(
-            ((item["ltp"] - item["avg_entry_price"]) / item["avg_entry_price"]) * 100.0, 2
-        )
+        item["unrealized_pnl_pct"] = round(((item["ltp"] - item["avg_entry_price"]) / item["avg_entry_price"]) * 100.0, 2)
 
 
 def _compute_strategy_stats(portfolio: dict[str, Any], funds_summary: dict[str, float]) -> dict[str, Any]:
@@ -824,10 +1281,12 @@ def _build_stock_evaluation(
     window_info: dict[str, Any],
     emitted_orders: list[dict[str, Any]],
 ) -> dict[str, Any]:
-    """Create a structured per-stock audit record for execution_logs.json."""
+    """Create an enriched per-stock audit record for execution_logs.json."""
     new_state = item["status"]
     ltp = item.get("ltp")
     is_bo_only = item.get("qty_1", 0) == 0 and item.get("pure_breakout_qty", 0) > 0
+    setup_type = item.get("setup_type") or item.get("primary_setup") or "RETEST"
+    sector = item.get("sector") or get_symbol_sector(item["symbol"])
     target_entry = item["entry_2"] if is_bo_only else (
         item["entry_2"] if prev_state == "OPEN_T1" and item.get("qty_2", 0) > 0 else item["entry_1"]
     )
@@ -852,6 +1311,12 @@ def _build_stock_evaluation(
 
     base: dict[str, Any] = {
         "symbol": item["symbol"],
+        "sector": sector,
+        "setup_type": setup_type,
+        "plan_date": item.get("signal_date"),
+        "plan_generated_at": item.get("plan_generated_at"),
+        "entry_1": item.get("entry_1"),
+        "entry_2": item.get("entry_2"),
         "prev_state": prev_state,
         "new_state": new_state,
         "candles_checked": candles_checked,
@@ -874,6 +1339,9 @@ def _build_stock_evaluation(
             base["exit_action"] = exit_act
             base["pnl_inr"] = eo.get("pnl_inr")
             base["charges_inr"] = eo.get("charges_inr")
+            base["trigger_time_ist"] = eo.get("timestamp_ist")
+            base["trigger_ohlc"] = eo.get("trigger_ohlc")
+            base["fill_reason"] = eo.get("fill_reason")
             base["detail_note"] = (
                 f"{exit_act}: Sold {eo['qty']} @ ₹{eo['price']:,.2f} | "
                 f"Net P&L ₹{eo.get('pnl_inr', 0):+,.2f} (Charges ₹{eo.get('charges_inr', 0):,.2f})."
@@ -885,23 +1353,29 @@ def _build_stock_evaluation(
         bo = actions_map["BUY_T1"]
         base["outcome"] = "ENTRY_HIT"
         base["fill_timestamp_ist"] = bo["timestamp_ist"]
+        base["trigger_time_ist"] = bo["timestamp_ist"]
+        base["trigger_ohlc"] = bo.get("trigger_ohlc")
+        base["fill_reason"] = bo.get("fill_reason")
         base["fill_price"] = bo["price"]
         base["qty"] = bo["qty"]
         base["blocked_capital_inr"] = item.get("blocked_capital_inr")
         fill_hhmm = bo["timestamp_ist"][11:16] if len(bo["timestamp_ist"]) >= 16 else bo["timestamp_ist"]
         base["detail_note"] = (
-            f"ENTRY_HIT: Bought {bo['qty']} @ ₹{bo['price']:,.2f} at {fill_hhmm} IST "
+            f"ENTRY_HIT ({bo.get('fill_reason', 'FILL')}): Bought {bo['qty']} @ ₹{bo['price']:,.2f} at {fill_hhmm} IST "
             f"(Blocked ₹{item.get('blocked_capital_inr', 0):,.2f})."
         )
         return base
 
-    # Priority 3: Rejected Entry 1 (Funds / Max Slots)
+    # Priority 3: Rejected Entry 1 (Funds / Max Slots / Sector Cap)
     if "REJECTED_INSUFFICIENT_FUNDS" in actions_map:
         ro = actions_map["REJECTED_INSUFFICIENT_FUNDS"]
         base["outcome"] = "ENTRY_MISSED"
         base["miss_reason"] = "MISSED_INSUFFICIENT_FUNDS"
+        base["fill_reason"] = ro.get("fill_reason", "INSUFFICIENT_FUNDS")
         base["missed_price"] = ro["price"]
         base["missed_timestamp_ist"] = ro["timestamp_ist"]
+        base["trigger_time_ist"] = ro["timestamp_ist"]
+        base["trigger_ohlc"] = ro.get("trigger_ohlc")
         base["detail_note"] = f"MISSED (Funds): {ro['notes']}"
         return base
 
@@ -909,9 +1383,36 @@ def _build_stock_evaluation(
         ro = actions_map["REJECTED_MAX_PARALLEL_TRADES"]
         base["outcome"] = "ENTRY_MISSED"
         base["miss_reason"] = "MISSED_MAX_SLOTS"
+        base["fill_reason"] = ro.get("fill_reason", "MAX_SLOTS")
         base["missed_price"] = ro["price"]
         base["missed_timestamp_ist"] = ro["timestamp_ist"]
+        base["trigger_time_ist"] = ro["timestamp_ist"]
+        base["trigger_ohlc"] = ro.get("trigger_ohlc")
         base["detail_note"] = f"MISSED (Max Slots): {ro['notes']}"
+        return base
+
+    if "REJECTED_SECTOR_CAP" in actions_map:
+        ro = actions_map["REJECTED_SECTOR_CAP"]
+        base["outcome"] = "ENTRY_MISSED"
+        base["miss_reason"] = "MISSED_SECTOR_CAP"
+        base["fill_reason"] = ro.get("fill_reason", "SECTOR_CAP")
+        base["missed_price"] = ro["price"]
+        base["missed_timestamp_ist"] = ro["timestamp_ist"]
+        base["trigger_time_ist"] = ro["timestamp_ist"]
+        base["trigger_ohlc"] = ro.get("trigger_ohlc")
+        base["detail_note"] = f"MISSED ({ro['notes']})"
+        return base
+
+    if "ENTRY_SKIPPED_GAP_DOWN" in actions_map:
+        go = actions_map["ENTRY_SKIPPED_GAP_DOWN"]
+        base["outcome"] = "ENTRY_SKIPPED_GAP_DOWN"
+        base["miss_reason"] = "GAP_DOWN_GUARD"
+        base["fill_reason"] = "GAP_DOWN_GUARD"
+        base["missed_price"] = go["price"]
+        base["missed_timestamp_ist"] = go["timestamp_ist"]
+        base["trigger_time_ist"] = go["timestamp_ist"]
+        base["trigger_ohlc"] = go.get("trigger_ohlc")
+        base["detail_note"] = go["notes"]
         return base
 
     # Priority 4: T2 Hit / T2 Missed
@@ -919,6 +1420,9 @@ def _build_stock_evaluation(
         t2o = actions_map["BUY_T2"]
         base["outcome"] = "T2_HIT"
         base["fill_timestamp_ist"] = t2o["timestamp_ist"]
+        base["trigger_time_ist"] = t2o["timestamp_ist"]
+        base["trigger_ohlc"] = t2o.get("trigger_ohlc")
+        base["fill_reason"] = t2o.get("fill_reason", "BREAKOUT_CLOSE")
         base["fill_price"] = t2o["price"]
         base["qty"] = t2o["qty"]
         base["detail_note"] = (
@@ -930,8 +1434,11 @@ def _build_stock_evaluation(
         ro = actions_map["REJECTED_T2_INSUFFICIENT_FUNDS"]
         base["outcome"] = "T2_MISSED"
         base["miss_reason"] = "MISSED_INSUFFICIENT_FUNDS"
+        base["fill_reason"] = ro.get("fill_reason", "INSUFFICIENT_FUNDS")
         base["missed_price"] = ro["price"]
         base["missed_timestamp_ist"] = ro["timestamp_ist"]
+        base["trigger_time_ist"] = ro["timestamp_ist"]
+        base["trigger_ohlc"] = ro.get("trigger_ohlc")
         base["detail_note"] = f"T2_MISSED: {ro['notes']}"
         return base
 
@@ -941,8 +1448,10 @@ def _build_stock_evaluation(
             m_ts, m_px = window_info["pre930_hit"]
             base["outcome"] = "ENTRY_MISSED"
             base["miss_reason"] = "MISSED_PRE_930_FILTER"
+            base["fill_reason"] = "PRE_0930_FILTER"
             base["missed_price"] = m_px
             base["missed_timestamp_ist"] = m_ts.isoformat(timespec="seconds")
+            base["trigger_time_ist"] = m_ts.isoformat(timespec="seconds")
             base["detail_note"] = (
                 f"MISSED: Low ₹{m_px:,.2f} hit at {m_ts.strftime('%H:%M')} IST "
                 f"(blocked by 09:30 AM entry filter)."
@@ -953,8 +1462,10 @@ def _build_stock_evaluation(
             g_ts, g_px = window_info["gap_through_hit"]
             base["outcome"] = "ENTRY_MISSED"
             base["miss_reason"] = "MISSED_GAP_THROUGH"
+            base["fill_reason"] = "GAP_THROUGH"
             base["missed_price"] = g_px
             base["missed_timestamp_ist"] = g_ts.isoformat(timespec="seconds")
+            base["trigger_time_ist"] = g_ts.isoformat(timespec="seconds")
             base["detail_note"] = (
                 f"MISSED: Gapped through to ₹{g_px:,.2f} at {g_ts.strftime('%H:%M')} IST "
                 f"without touching Entry (₹{target_entry:,.2f})."
@@ -995,6 +1506,161 @@ def _build_stock_evaluation(
     return base
 
 
+def _replay_portfolio_chronologically(
+    portfolio: dict[str, Any],
+    funds_cfg: dict[str, Any],
+    broker: str,
+    active_provider: MarketDataProvider,
+    now_ist: datetime,
+    run_logger: TradeRunLogger,
+) -> None:
+    """Fetch 5m candles for active/waiting symbols and replay in unified chronological order."""
+    cutoff_complete = pd.Timestamp(now_ist - timedelta(minutes=5))
+    eval_contexts: list[dict[str, Any]] = []
+    candles_by_symbol: dict[str, pd.DataFrame] = {}
+
+    for item in portfolio["monitoring_bucket"]:
+        if item["status"] not in ("WAITING_FOR_ENTRY", "OPEN_T1", "OPEN_T1_T2"):
+            continue
+        prev_state = item["status"]
+        sym = item["symbol"]
+        try:
+            df_5m = active_provider.get_intraday_5m(item["ticker"], lookback_days=5)
+            window_info = _inspect_candle_window(item, df_5m, now_ist)
+
+            new_candles = pd.DataFrame()
+            if not df_5m.empty:
+                df_completed = df_5m[df_5m.index <= cutoff_complete]
+                if not df_completed.empty:
+                    item["ltp"] = round(float(df_completed["Close"].iloc[-1]), 2)
+                    last_checked_ts = pd.Timestamp(item["last_checked_ist"])
+                    last_checked_ts = (
+                        last_checked_ts.tz_localize(IST)
+                        if last_checked_ts.tzinfo is None
+                        else last_checked_ts.tz_convert(IST)
+                    )
+                    new_candles = df_completed[df_completed.index > last_checked_ts]
+
+            candles_by_symbol[sym] = new_candles
+            eval_contexts.append(
+                {
+                    "item": item,
+                    "prev_state": prev_state,
+                    "window_info": window_info,
+                    "last_ts": new_candles.index[-1] if not new_candles.empty else None,
+                    "emitted": [],
+                }
+            )
+        except Exception as exc:
+            print(f"[WARN] Market data/evaluation error for {sym}: {exc}", file=sys.stderr)
+            run_logger.add_evaluation(
+                {
+                    "symbol": sym,
+                    "sector": item.get("sector") or get_symbol_sector(sym),
+                    "setup_type": item.get("setup_type") or item.get("primary_setup"),
+                    "plan_date": item.get("signal_date"),
+                    "plan_generated_at": item.get("plan_generated_at"),
+                    "entry_1": item.get("entry_1"),
+                    "entry_2": item.get("entry_2"),
+                    "prev_state": prev_state,
+                    "new_state": item["status"],
+                    "candles_checked": {"count": 0, "range_ist": None, "first_candle_ist": None, "last_candle_ist": None},
+                    "ltp": item.get("ltp"),
+                    "window_low": None,
+                    "window_high": None,
+                    "target_entry": item.get("entry_1"),
+                    "active_sl": item.get("active_sl", item.get("sl_1")),
+                    "target_price": item.get("target_2"),
+                    "distance_to_entry_pct": None,
+                    "outcome": "DATA_FETCH_FAILED",
+                    "miss_reason": "MISSED_DATA_ERROR",
+                    "detail_note": f"{type(exc).__name__}: {exc}",
+                }
+            )
+
+    all_timestamps = sorted({ts for df in candles_by_symbol.values() for ts in df.index})
+    ctx_by_sym = {ctx["item"]["symbol"]: ctx for ctx in eval_contexts}
+    gap_events_by_sym: dict[str, dict[str, Any]] = {}
+
+    for ts in all_timestamps:
+        # Capture available margin BEFORE evaluating OPEN exits at `ts` so freed slots/cash only open on > ts
+        pre_exit_funds = _compute_available_funds(portfolio, funds_cfg)
+        avail_cap_for_ts = pre_exit_funds["available_funds_inr"]
+        exited_at_ts = 0
+        sector_exited_at_ts: dict[str, int] = {}
+
+        # Step A: Process OPEN positions at `ts`
+        for ctx in eval_contexts:
+            item = ctx["item"]
+            sym = item["symbol"]
+            df_c = candles_by_symbol.get(sym)
+            if df_c is None or ts not in df_c.index:
+                continue
+            if item["status"] in ("OPEN_T1", "OPEN_T1_T2"):
+                row = df_c.loc[ts]
+                if isinstance(row, pd.DataFrame):
+                    row = row.iloc[-1]
+                ord_start = len(portfolio["order_history"])
+                is_last = bool(ctx["last_ts"] is not None and ts == ctx["last_ts"])
+                closed = _step_open_position_candle(portfolio, item, ts, row, funds_cfg, broker, is_last_candle=is_last)
+                ctx["emitted"].extend(o for o in portfolio["order_history"][ord_start:] if o["symbol"] == sym)
+                if closed:
+                    exited_at_ts += 1
+                    sec = item.get("sector") or get_symbol_sector(sym)
+                    sector_exited_at_ts[sec] = sector_exited_at_ts.get(sec, 0) + 1
+
+        # Step B: Process WAITING_FOR_ENTRY items at `ts` (strictly respecting slots freed at earlier timestamps < ts)
+        for ctx in eval_contexts:
+            item = ctx["item"]
+            sym = item["symbol"]
+            df_c = candles_by_symbol.get(sym)
+            if df_c is None or ts not in df_c.index:
+                continue
+            if item["status"] == "WAITING_FOR_ENTRY":
+                row = df_c.loc[ts]
+                if isinstance(row, pd.DataFrame):
+                    row = row.iloc[-1]
+                ord_start = len(portfolio["order_history"])
+                before_blocked = float(item.get("blocked_capital_inr", 0.0))
+                _step_waiting_entry_candle(
+                    portfolio=portfolio,
+                    item=item,
+                    ts=ts,
+                    row=row,
+                    funds_cfg=funds_cfg,
+                    blocked_slots_at_ts=exited_at_ts,
+                    blocked_sector_at_ts=sector_exited_at_ts,
+                    funds_cap_at_ts=avail_cap_for_ts,
+                    per_sym_gap_events=gap_events_by_sym,
+                )
+                newly_blocked = max(0.0, float(item.get("blocked_capital_inr", 0.0)) - before_blocked)
+                avail_cap_for_ts = max(0.0, avail_cap_for_ts - newly_blocked)
+                ctx["emitted"].extend(o for o in portfolio["order_history"][ord_start:] if o["symbol"] == sym)
+
+    # Refresh final unrealized P&L and emit structured evaluations
+    for ctx in eval_contexts:
+        item = ctx["item"]
+        sym = item["symbol"]
+        if item["status"] in ("OPEN_T1", "OPEN_T1_T2") and item["total_open_qty"] > 0:
+            item["unrealized_pnl_inr"] = round((item["ltp"] - item["avg_entry_price"]) * item["total_open_qty"], 2)
+            item["unrealized_pnl_pct"] = round(
+                ((item["ltp"] - item["avg_entry_price"]) / item["avg_entry_price"]) * 100.0, 2
+            )
+        ev = _build_stock_evaluation(item, ctx["prev_state"], ctx["window_info"], ctx["emitted"])
+        if ev.get("outcome") == "ENTRY_NOT_HIT" and sym in gap_events_by_sym:
+            ge = gap_events_by_sym[sym]
+            ev["outcome"] = "ENTRY_SKIPPED_GAP_DOWN"
+            ev["miss_reason"] = "GAP_DOWN_GUARD"
+            ev["fill_reason"] = "GAP_DOWN_GUARD"
+            ev["trigger_time_ist"] = ge["trigger_time_ist"]
+            ev["trigger_ohlc"] = ge["trigger_ohlc"]
+            ev["detail_note"] = ge.get("note") or (
+                f"Skipped dip Entry 1 on gap-down ({ge['gap_pct']:+.2f}%): "
+                f"Open ₹{ge['c_open']:,.2f} vs E1 ₹{ge['entry_1']:,.2f}."
+            )
+        run_logger.add_evaluation(ev)
+
+
 def run_paper_trader(
     swing_plan_path: Path = DEFAULT_SWING_PLAN_PATH,
     config_path: Path = DEFAULT_CONFIG_PATH,
@@ -1030,6 +1696,7 @@ def run_paper_trader(
             {
                 "initial_funds_inr": 40000,
                 "max_parallel_trades": 4,
+                "max_per_sector": 2,
                 "data_provider": "yfinance",
                 "reinvest_realized_pnl": False,
             },
@@ -1040,53 +1707,31 @@ def run_paper_trader(
 
         existing = load_json_safe(portfolio_path)
         portfolio = copy.deepcopy(existing) if existing else _init_empty_portfolio()
+        today_str = now.strftime("%Y-%m-%d")
 
-        # Step 1: Auto-bucket sync of READY NOW setups
-        _sync_ready_now_bucket(portfolio, swing_plan, now)
+        # Step 1: Reconcile WAITING_FOR_ENTRY & queue READY NOW setups
+        _sync_ready_now_bucket(portfolio, swing_plan, now, run_logger=run_logger)
 
-        # Step 2: Replay 5m candles for every WAITING_FOR_ENTRY, OPEN_T1, OPEN_T1_T2 item
-        for item in portfolio["monitoring_bucket"]:
-            if item["status"] not in ("WAITING_FOR_ENTRY", "OPEN_T1", "OPEN_T1_T2"):
-                continue
+        # Step 2: Replay 5m candles in unified chronological order
+        _replay_portfolio_chronologically(
+            portfolio=portfolio,
+            funds_cfg=funds_cfg,
+            broker=broker,
+            active_provider=active_provider,
+            now_ist=now,
+            run_logger=run_logger,
+        )
 
-            prev_state = item["status"]
-            order_idx_start = len(portfolio["order_history"])
-            try:
-                df_5m = active_provider.get_intraday_5m(item["ticker"], lookback_days=5)
-                window_info = _inspect_candle_window(item, df_5m, now)
-                _replay_symbol_candles(portfolio, item, df_5m, funds_cfg, broker, now)
-                emitted = [
-                    o for o in portfolio["order_history"][order_idx_start:] if o["symbol"] == item["symbol"]
-                ]
-                run_logger.add_evaluation(_build_stock_evaluation(item, prev_state, window_info, emitted))
-            except Exception as exc:
-                print(f"[WARN] Market data/evaluation error for {item['symbol']}: {exc}", file=sys.stderr)
-                run_logger.add_evaluation(
-                    {
-                        "symbol": item["symbol"],
-                        "prev_state": prev_state,
-                        "new_state": item["status"],
-                        "candles_checked": {"count": 0, "range_ist": None, "first_candle_ist": None, "last_candle_ist": None},
-                        "ltp": item.get("ltp"),
-                        "window_low": None,
-                        "window_high": None,
-                        "target_entry": item.get("entry_1"),
-                        "active_sl": item.get("active_sl", item.get("sl_1")),
-                        "target_price": item.get("target_2"),
-                        "distance_to_entry_pct": None,
-                        "outcome": "DATA_FETCH_FAILED",
-                        "miss_reason": "MISSED_DATA_ERROR",
-                        "detail_note": f"{type(exc).__name__}: {exc}",
-                    }
-                )
-                continue
-
-        # Prune closed/rejected items from active monitoring_bucket
+        # Keep same-day REJECTED entries so they are not re-queued mid-day; prune closed/pruned/expired
         portfolio["monitoring_bucket"] = [
-            item for item in portfolio["monitoring_bucket"] if item["status"] in ("WAITING_FOR_ENTRY", "OPEN_T1", "OPEN_T1_T2")
+            item
+            for item in portfolio["monitoring_bucket"]
+            if item["status"] in ("WAITING_FOR_ENTRY", "OPEN_T1", "OPEN_T1_T2")
+            or (item["status"] == "REJECTED" and item.get("rejected_date") == today_str)
         ]
 
         funds_summary = _compute_available_funds(portfolio, funds_cfg)
+        run_logger.set_funds_snapshot(funds_summary)
         profits_summary = _compute_profits_summary(portfolio, funds_cfg)
         strategy_stats = _compute_strategy_stats(portfolio, funds_summary)
 

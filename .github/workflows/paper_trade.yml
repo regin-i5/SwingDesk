@@ -2,8 +2,8 @@ name: Hourly NSE Paper Trade Engine
 
 on:
   schedule:
-    # 9:35, 10:35, 11:35, 12:35, 13:35, 14:35, 15:35 IST (Mon-Fri)
-    - cron: '5 4-10 * * 1-5'
+    # 9:35, 10:35, 11:35, 12:35, 13:35, 14:35, 15:35 IST (Mon-Fri = 04:05..10:05 UTC)
+    - cron: '5 4,5,6,7,8,9,10 * * 1-5'
   workflow_dispatch:
 
 concurrency:
@@ -21,25 +21,47 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Guard scheduled runs to NSE market hours (09:30-16:00 IST)
+        id: market_guard
+        run: |
+          python3 - <<'PY'
+          import os
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+
+          evt = os.environ.get("GITHUB_EVENT_NAME", "")
+          now = datetime.now(ZoneInfo("Asia/Kolkata"))
+          in_window = now.weekday() < 5 and (9, 30) <= (now.hour, now.minute) <= (16, 0)
+          should_run = (evt != "schedule") or in_window
+          out_path = os.environ.get("GITHUB_OUTPUT")
+          if out_path:
+              with open(out_path, "a", encoding="utf-8") as fh:
+                  fh.write(f"should_run={'true' if should_run else 'false'}\n")
+          print(f"event={evt} ist={now.isoformat(timespec='seconds')} should_run={should_run}")
+          PY
+
       - name: Set up Python 3.12
+        if: ${{ steps.market_guard.outputs.should_run == 'true' }}
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
           cache: 'pip'
 
       - name: Install Python dependencies
+        if: ${{ steps.market_guard.outputs.should_run == 'true' }}
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
       - name: Run hourly paper trading engine
         id: run_trader
+        if: ${{ steps.market_guard.outputs.should_run == 'true' }}
         continue-on-error: true
         run: |
           python scripts/paper_trader.py
 
       - name: Commit and push updated paper portfolio, funds & logs
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.market_guard.outputs.should_run == 'true' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -1,6 +1,7 @@
 {
   "initial_funds_inr": 40000,
   "max_parallel_trades": 4,
+  "max_per_sector": 2,
   "data_provider": "yfinance",
   "reinvest_realized_pnl": false
 }

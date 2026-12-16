@@ -67,8 +67,22 @@ class TradeRunLogger:
         self.scheduled_slot_ist, self.cron_lag_mins = compute_nearest_scheduled_slot(self.started_at)
 
         self.evaluations: list[dict[str, Any]] = []
+        self.plan_events: list[dict[str, Any]] = []
+        self.funds_snapshot: dict[str, Any] = {}
         self.error_detail: dict[str, str] | None = None
         self.note: str | None = None
+
+    def set_funds_snapshot(self, funds_summary: dict[str, Any]) -> None:
+        self.funds_snapshot = {
+            "slots_open": int(funds_summary.get("open_positions_count", 0)),
+            "slots_max": int(funds_summary.get("max_parallel_trades", 4)),
+            "max_per_sector": int(funds_summary.get("max_per_sector", 2)),
+            "available_funds_inr": round(float(funds_summary.get("available_funds_inr", 0.0)), 2),
+            "blocked_margin_inr": round(float(funds_summary.get("blocked_margin_inr", 0.0)), 2),
+        }
+
+    def add_plan_event(self, event: dict[str, Any]) -> None:
+        self.plan_events.append(event)
 
     def add_evaluation(self, evaluation: dict[str, Any]) -> None:
         self.evaluations.append(evaluation)
@@ -94,8 +108,10 @@ class TradeRunLogger:
             "entries_hit": 0,
             "entries_not_hit": 0,
             "entries_missed": 0,
+            "entries_skipped_gap_down": 0,
             "exits_hit": 0,
             "data_errors": 0,
+            "plan_pruned": len(self.plan_events),
         }
         for ev in self.evaluations:
             outcome = ev.get("outcome", "")
@@ -105,6 +121,8 @@ class TradeRunLogger:
                 counts["entries_not_hit"] += 1
             elif outcome in ("ENTRY_MISSED", "T2_MISSED"):
                 counts["entries_missed"] += 1
+            elif outcome == "ENTRY_SKIPPED_GAP_DOWN":
+                counts["entries_skipped_gap_down"] += 1
             elif outcome == "EXIT_HIT":
                 counts["exits_hit"] += 1
             elif outcome == "DATA_FETCH_FAILED":
@@ -132,7 +150,9 @@ class TradeRunLogger:
             "scheduled_slot_ist": self.scheduled_slot_ist,
             "cron_lag_mins": self.cron_lag_mins,
             "status": status,
+            "funds_snapshot": self.funds_snapshot,
             "summary_counts": counts,
+            "plan_events": self.plan_events,
             "note": note,
             "error_detail": self.error_detail,
             "stock_evaluations": self.evaluations,
@@ -178,24 +198,48 @@ class TradeRunLogger:
         self.logs_dir.mkdir(parents=True, exist_ok=True)
         log_path = self.logs_dir / f"{record['date_ist']}.log"
         c = record["summary_counts"]
+        fs = record.get("funds_snapshot") or {}
         lag_str = f"{record['cron_lag_mins']:+.1f}m"
+        slots_str = f"{fs.get('slots_open', 0)}/{fs.get('slots_max', 4)}" if fs else "—/—"
+        avail_str = f"₹{float(fs.get('available_funds_inr', 0.0)):,.2f}" if fs else "—"
+        blocked_str = f"₹{float(fs.get('blocked_margin_inr', 0.0)):,.2f}" if fs else "—"
         lines = [
             "=" * 78,
             f"[{record['started_at_display']}] RUN={record['run_id']} | TRIGGER={record['trigger']} | STATUS={record['status']}",
             f"Slot={record['scheduled_slot_ist']} (lag {lag_str}) | Duration={record['duration_sec']}s | "
+            f"Slots={slots_str} | Avail={avail_str} | Blocked={blocked_str} | "
             f"Scanned={c['scanned']} Hits={c['entries_hit']} NotHit={c['entries_not_hit']} "
-            f"Missed={c['entries_missed']} Exits={c['exits_hit']} Errors={c['data_errors']}",
+            f"Missed={c['entries_missed']} GapSkip={c.get('entries_skipped_gap_down', 0)} "
+            f"Exits={c['exits_hit']} Errors={c['data_errors']}",
         ]
         if record.get("note"):
             lines.append(f"Note: {record['note']}")
+        for pe in record.get("plan_events", []):
+            lines.append(
+                f"  * [{pe.get('action', 'PLAN')}] {pe.get('symbol')} (Plan {pe.get('plan_date', '—')}): {pe.get('note', '')}"
+            )
 
         for ev in record["stock_evaluations"]:
             cc = ev.get("candles_checked", {})
             c_range = cc.get("range_ist") or "none"
+            setup = ev.get("setup_type") or "—"
+            sector = ev.get("sector") or "—"
+            e1 = ev.get("entry_1")
+            e2 = ev.get("entry_2")
+            plan_dt = ev.get("plan_date") or "—"
+            extra = []
+            if ev.get("fill_reason"):
+                extra.append(f"Reason={ev['fill_reason']}")
+            if ev.get("trigger_time_ist"):
+                extra.append(f"At={ev['trigger_time_ist'][11:19]}")
+            if ev.get("trigger_ohlc"):
+                oh = ev["trigger_ohlc"]
+                extra.append(f"OHLC=({oh.get('open')}/{oh.get('high')}/{oh.get('low')}/{oh.get('close')})")
+            extra_str = (" | " + " ".join(extra)) if extra else ""
             lines.append(
                 f"  - {ev['symbol']:<12} [{ev['outcome']}] {ev['prev_state']} -> {ev['new_state']} | "
-                f"LTP={ev.get('ltp')} TargetEntry={ev.get('target_entry')} Candles={cc.get('count', 0)} ({c_range}) | "
-                f"{ev.get('detail_note', '')}"
+                f"Setup={setup} ({sector}) Plan={plan_dt} E1={e1} E2={e2} LTP={ev.get('ltp')} "
+                f"Candles={cc.get('count', 0)} ({c_range}){extra_str} | {ev.get('detail_note', '')}"
             )
 
         if record.get("error_detail"):
@@ -224,25 +268,32 @@ class TradeRunLogger:
         if not summary_path_str:
             return
         c = record["summary_counts"]
+        fs = record.get("funds_snapshot") or {}
         lag_str = f"{record['cron_lag_mins']:+.1f}m"
+        slots_str = f"{fs.get('slots_open', 0)}/{fs.get('slots_max', 4)}" if fs else "—/—"
+        avail_str = f"₹{float(fs.get('available_funds_inr', 0.0)):,.2f}" if fs else "—"
+        blocked_str = f"₹{float(fs.get('blocked_margin_inr', 0.0)):,.2f}" if fs else "—"
         md = [
             f"### Paper Trade Run — `{record['status']}`",
             "",
             f"- **Run ID:** `{record['run_id']}` | **Trigger:** `{record['trigger']}`",
             f"- **Time (IST):** {record['started_at_display']} (Slot `{record['scheduled_slot_ist']}`, Lag `{lag_str}`, Duration `{record['duration_sec']}s`)",
-            f"- **Summary:** Scanned `{c['scanned']}` | Entries Hit `{c['entries_hit']}` | Not Hit `{c['entries_not_hit']}` | Missed `{c['entries_missed']}` | Exits `{c['exits_hit']}` | Errors `{c['data_errors']}`",
+            f"- **Portfolio:** Slots `{slots_str}` | Avail `{avail_str}` | Blocked `{blocked_str}`",
+            f"- **Summary:** Scanned `{c['scanned']}` | Entries Hit `{c['entries_hit']}` | Not Hit `{c['entries_not_hit']}` | Missed `{c['entries_missed']}` | GapSkip `{c.get('entries_skipped_gap_down', 0)}` | Exits `{c['exits_hit']}` | Errors `{c['data_errors']}`",
             "",
         ]
         if record.get("note"):
             md.append(f"> {record['note']}\n")
 
         if record["stock_evaluations"]:
-            md.append("| Symbol | Transition | Outcome | LTP | Target Entry | Note |")
-            md.append("|---|---|---|---:|---:|---|")
+            md.append("| Symbol | Setup (Sector) | Transition | Outcome | LTP | E1 / E2 | Note |")
+            md.append("|---|---|---|---|---:|---:|---|")
             for ev in record["stock_evaluations"]:
+                e1_e2 = f"{ev.get('entry_1', '—')} / {ev.get('entry_2', '—')}"
                 md.append(
-                    f"| {ev['symbol']} | `{ev['prev_state']}` → `{ev['new_state']}` | "
-                    f"**{ev['outcome']}** | {ev.get('ltp', '—')} | {ev.get('target_entry', '—')} | "
+                    f"| {ev['symbol']} | {ev.get('setup_type', '—')} ({ev.get('sector', '—')}) | "
+                    f"`{ev['prev_state']}` → `{ev['new_state']}` | **{ev['outcome']}** | "
+                    f"{ev.get('ltp', '—')} | {e1_e2} | "
                     f"{str(ev.get('detail_note', '')).replace('|', '/')} |"
                 )
             md.append("")
