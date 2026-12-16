@@ -1,8 +1,8 @@
 {
   "meta": {
-    "last_refreshed_ist": "16 Dec 2026, 02:35 PM IST",
-    "last_refreshed_iso": "2026-12-16T14:35:45+05:30",
-    "next_order_seq": 24
+    "last_refreshed_ist": "16 Dec 2026, 03:35 PM IST",
+    "last_refreshed_iso": "2026-12-16T15:35:47+05:30",
+    "next_order_seq": 26
   },
   "funds_summary": {
     "initial_funds_inr": 40000.0,
@@ -11,7 +11,7 @@
     "available_to_trade_inr": 17110.09,
     "blocked_margin_inr": 22777.8,
     "realized_pnl_net_inr": -112.11,
-    "unrealized_pnl_inr": -11.9,
+    "unrealized_pnl_inr": -129.0,
     "open_positions_count": 4,
     "max_parallel_trades": 4,
     "reinvest_realized_pnl": false
@@ -48,12 +48,12 @@
       "total_open_qty": 0,
       "blocked_capital_inr": 0.0,
       "active_sl": 5463.35,
-      "ltp": 5807.5,
+      "ltp": 5792.5,
       "unrealized_pnl_inr": 0.0,
       "unrealized_pnl_pct": 0.0,
       "entry_date": null,
       "entry_timestamp_ist": null,
-      "last_checked_ist": "2026-12-16T14:30:00+05:30",
+      "last_checked_ist": "2026-12-16T15:25:00+05:30",
       "t2_rejected_date": null,
       "sessions_held": 0,
       "trading_dates_seen": []
@@ -83,12 +83,12 @@
       "total_open_qty": 29,
       "blocked_capital_inr": 4896.65,
       "active_sl": 161.85,
-      "ltp": 171.15,
-      "unrealized_pnl_inr": 66.7,
-      "unrealized_pnl_pct": 1.36,
+      "ltp": 168.0,
+      "unrealized_pnl_inr": -24.65,
+      "unrealized_pnl_pct": -0.5,
       "entry_date": "2026-12-14",
       "entry_timestamp_ist": "2026-12-14T09:30:00+05:30",
-      "last_checked_ist": "2026-12-16T14:30:00+05:30",
+      "last_checked_ist": "2026-12-16T15:25:00+05:30",
       "t2_rejected_date": null,
       "sessions_held": 2,
       "trading_dates_seen": [
@@ -121,12 +121,12 @@
       "total_open_qty": 0,
       "blocked_capital_inr": 0.0,
       "active_sl": 1534.6,
-      "ltp": 1634.6,
+      "ltp": 1635.0,
       "unrealized_pnl_inr": 0.0,
       "unrealized_pnl_pct": 0.0,
       "entry_date": null,
       "entry_timestamp_ist": null,
-      "last_checked_ist": "2026-12-16T14:30:00+05:30",
+      "last_checked_ist": "2026-12-16T15:25:00+05:30",
       "t2_rejected_date": null,
       "sessions_held": 0,
       "trading_dates_seen": []
@@ -156,12 +156,12 @@
       "total_open_qty": 5,
       "blocked_capital_inr": 4719.75,
       "active_sl": 928.55,
-      "ltp": 943.95,
-      "unrealized_pnl_inr": 0.0,
-      "unrealized_pnl_pct": 0.0,
+      "ltp": 945.0,
+      "unrealized_pnl_inr": 5.25,
+      "unrealized_pnl_pct": 0.11,
       "entry_date": "2026-12-16",
       "entry_timestamp_ist": "2026-12-16T09:30:00+05:30",
-      "last_checked_ist": "2026-12-16T14:30:00+05:30",
+      "last_checked_ist": "2026-12-16T15:25:00+05:30",
       "t2_rejected_date": null,
       "sessions_held": 0,
       "trading_dates_seen": []
@@ -191,12 +191,12 @@
       "total_open_qty": 4,
       "blocked_capital_inr": 4573.2,
       "active_sl": 1095.65,
-      "ltp": 1120.7,
-      "unrealized_pnl_inr": -90.4,
-      "unrealized_pnl_pct": -1.98,
+      "ltp": 1123.0,
+      "unrealized_pnl_inr": -81.2,
+      "unrealized_pnl_pct": -1.78,
       "entry_date": "2026-12-16",
       "entry_timestamp_ist": "2026-12-16T09:30:00+05:30",
-      "last_checked_ist": "2026-12-16T14:30:00+05:30",
+      "last_checked_ist": "2026-12-16T15:25:00+05:30",
       "t2_rejected_date": null,
       "sessions_held": 0,
       "trading_dates_seen": []
@@ -226,12 +226,12 @@
       "total_open_qty": 2,
       "blocked_capital_inr": 8588.2,
       "active_sl": 4133.25,
-      "ltp": 4300.0,
-      "unrealized_pnl_inr": 11.8,
-      "unrealized_pnl_pct": 0.14,
+      "ltp": 4279.9,
+      "unrealized_pnl_inr": -28.4,
+      "unrealized_pnl_pct": -0.33,
       "entry_date": "2026-12-16",
       "entry_timestamp_ist": "2026-12-16T09:30:00+05:30",
-      "last_checked_ist": "2026-12-16T14:30:00+05:30",
+      "last_checked_ist": "2026-12-16T15:25:00+05:30",
       "t2_rejected_date": null,
       "sessions_held": 0,
       "trading_dates_seen": []
@@ -519,6 +519,28 @@
       "charges_inr": 0.0,
       "pnl_inr": null,
       "notes": "Max parallel trades reached (4/4). Required ₹9,820.00."
+    },
+    {
+      "order_id": "PT-00024",
+      "timestamp_ist": "2026-12-16T15:35:47+05:30",
+      "symbol": "HDFCLIFE",
+      "action": "QUEUED_READY_NOW",
+      "qty": 8,
+      "price": 584.85,
+      "charges_inr": 0.0,
+      "pnl_inr": null,
+      "notes": "Auto-queued from 2026-12-15 scan (BREAKOUT)."
+    },
+    {
+      "order_id": "PT-00025",
+      "timestamp_ist": "2026-12-16T13:35:00+05:30",
+      "symbol": "HDFCLIFE",
+      "action": "REJECTED_MAX_PARALLEL_TRADES",
+      "qty": 16,
+      "price": 613.75,
+      "charges_inr": 0.0,
+      "pnl_inr": null,
+      "notes": "Max parallel trades reached (4/4). Required ₹9,820.00."
     }
   ],
   "strategy_stats": {
@@ -527,13 +549,13 @@
     "losing_trades": 1,
     "win_rate_pct": 0.0,
     "realized_pnl_net_inr": -112.11,
-    "unrealized_pnl_inr": -11.9,
+    "unrealized_pnl_inr": -129.0,
     "avg_rr_achieved": -1.33,
     "profit_factor": 0.0,
     "avg_hold_days": 1.0,
     "total_charges_paid_inr": 28.11,
     "executed_orders_count": 6,
-    "rejected_orders_count": 5
+    "rejected_orders_count": 6
   },
   "profits_summary": {
     "gross_profits_inr": 0,
