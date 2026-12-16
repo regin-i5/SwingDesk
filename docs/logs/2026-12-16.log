@@ -61,3 +61,14 @@ Slot=12:35 IST (lag +0.8m) | Duration=2.25s | Scanned=8 Hits=1 NotHit=3 Missed=0
   - HDFCLIFE     [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=606.5 TargetEntry=584.85 Candles=12 (11:35..12:30) | Low ₹606.30 at 12:30 IST stayed +3.67% above Entry (₹584.85).
   - LT           [ENTRY_HIT] WAITING_FOR_ENTRY -> OPEN_T1 | LTP=4344.3 TargetEntry=4133.25 Candles=40 (09:15..12:30) | ENTRY_HIT: Bought 2 @ ₹4,294.10 at 09:30 IST (Blocked ₹8,588.20).
 
+==============================================================================
+[16 Dec 2026, 01:35 PM IST] RUN=49749743272 | TRIGGER=workflow_dispatch | STATUS=SUCCESS
+Slot=13:35 IST (lag +0.8m) | Duration=1.65s | Scanned=7 Hits=0 NotHit=3 Missed=0 Exits=0 Errors=0
+  - INDIGO       [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=5797.0 TargetEntry=5617.2 Candles=12 (12:35..13:30) | Low ₹5,791.00 at 12:50 IST stayed +3.09% above Entry (₹5,617.20).
+  - MOTHERSON    [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | LTP=171.12 TargetEntry=174.85 Candles=12 (12:35..13:30) | Holding 29 qty: LTP ₹171.12 | Unrl P&L ₹+65.83 (+1.34%) | SL ₹161.85 | T2 ₹192.55.
+  - PIDILITIND   [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=1634.8 TargetEntry=1614.6 Candles=12 (12:35..13:30) | Low ₹1,630.20 at 12:35 IST stayed +0.97% above Entry (₹1,614.60).
+  - TECHM        [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | LTP=944.55 TargetEntry=991.4 Candles=12 (12:35..13:30) | Holding 5 qty: LTP ₹944.55 | Unrl P&L ₹+3.00 (+0.06%) | SL ₹928.55 | T2 ₹1,073.60.
+  - INFY         [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | LTP=1120.0 TargetEntry=1261.55 Candles=12 (12:35..13:30) | Holding 4 qty: LTP ₹1,120.00 | Unrl P&L ₹-93.20 (-2.04%) | SL ₹1,095.65 | T2 ₹1,474.50.
+  - HDFCLIFE     [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=610.95 TargetEntry=584.85 Candles=12 (12:35..13:30) | Low ₹606.50 at 12:35 IST stayed +3.70% above Entry (₹584.85).
+  - LT           [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | LTP=4305.6 TargetEntry=4133.25 Candles=12 (12:35..13:30) | Holding 2 qty: LTP ₹4,305.60 | Unrl P&L ₹+23.00 (+0.27%) | SL ₹4,133.25 | T2 ₹4,599.80.
+
