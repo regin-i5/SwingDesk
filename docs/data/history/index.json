@@ -1,6 +1,27 @@
 {
   "dates": [
     {
+      "date": "2026-12-16",
+      "generated_at_ist": "16 Dec 2026, 04:20 PM IST",
+      "summary_text": "Scanned 100 stocks → 6 Shortlisted → 4 READY NOW",
+      "ready_now_count": 4,
+      "shortlisted_count": 6,
+      "ready_symbols": [
+        "MOTHERSON",
+        "LT",
+        "KOTAKBANK",
+        "AXISBANK"
+      ],
+      "all_symbols": [
+        "MOTHERSON",
+        "LT",
+        "KOTAKBANK",
+        "AXISBANK",
+        "VAML",
+        "HCLTECH"
+      ]
+    },
+    {
       "date": "2026-12-15",
       "generated_at_ist": "15 Dec 2026, 11:13 PM IST",
       "summary_text": "Scanned 100 stocks → 6 Shortlisted → 4 READY NOW",
