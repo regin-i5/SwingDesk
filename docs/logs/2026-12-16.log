@@ -1,0 +1,13 @@
+==============================================================================
+[16 Dec 2026, 05:42 AM IST] RUN=49681077624 | TRIGGER=schedule | STATUS=SUCCESS
+Slot=09:35 IST (lag -232.5m) | Duration=1.06s | Scanned=9 Hits=0 NotHit=8 Missed=0 Exits=0 Errors=0
+  - INDIGO       [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=5785.0 TargetEntry=5617.2 Candles=0 (none) | No new completed 5m candles since last check; LTP ₹5,785.00 (+2.76%) vs Entry ₹5,617.20.
+  - MOTHERSON    [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | LTP=169.0 TargetEntry=174.85 Candles=0 (none) | Holding 29 qty: LTP ₹169.00 | Unrl P&L ₹+4.35 (+0.09%) | SL ₹161.85 | T2 ₹192.55.
+  - PIDILITIND   [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=1638.0 TargetEntry=1614.6 Candles=0 (none) | No new completed 5m candles since last check; LTP ₹1,638.00 (+1.45%) vs Entry ₹1,614.60.
+  - GAIL         [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=188.25 TargetEntry=186.6 Candles=0 (none) | No new completed 5m candles since last check; LTP ₹188.25 (+0.80%) vs Entry ₹186.60.
+  - TECHM        [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=964.5 TargetEntry=964.0 Candles=0 (none) | No new completed 5m candles since last check; LTP ₹964.50 (-0.19%) vs Entry ₹964.00.
+  - WIPRO        [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=195.69 TargetEntry=195.9 Candles=0 (none) | No new completed 5m candles since last check; LTP ₹195.69 (-0.11%) vs Entry ₹195.90.
+  - INFY         [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=1167.6 TargetEntry=1164.75 Candles=0 (none) | No new completed 5m candles since last check; LTP ₹1,167.60 (+0.17%) vs Entry ₹1,164.75.
+  - LT           [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=4267.0 TargetEntry=4133.25 Candles=0 (none) | No new completed 5m candles since last check; LTP ₹4,267.00 (+3.17%) vs Entry ₹4,133.25.
+  - HDFCLIFE     [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=612.05 TargetEntry=584.85 Candles=0 (none) | No new completed 5m candles since last check; LTP ₹612.05 (+4.57%) vs Entry ₹584.85.
+
