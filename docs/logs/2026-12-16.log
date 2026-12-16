@@ -72,3 +72,14 @@ Slot=13:35 IST (lag +0.8m) | Duration=1.65s | Scanned=7 Hits=0 NotHit=3 Missed=0
   - HDFCLIFE     [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=610.95 TargetEntry=584.85 Candles=12 (12:35..13:30) | Low ₹606.50 at 12:35 IST stayed +3.70% above Entry (₹584.85).
   - LT           [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | LTP=4305.6 TargetEntry=4133.25 Candles=12 (12:35..13:30) | Holding 2 qty: LTP ₹4,305.60 | Unrl P&L ₹+23.00 (+0.27%) | SL ₹4,133.25 | T2 ₹4,599.80.
 
+==============================================================================
+[16 Dec 2026, 02:35 PM IST] RUN=49759912512 | TRIGGER=workflow_dispatch | STATUS=SUCCESS
+Slot=14:35 IST (lag +0.8m) | Duration=2.07s | Scanned=7 Hits=0 NotHit=2 Missed=1 Exits=0 Errors=0
+  - INDIGO       [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=5807.5 TargetEntry=5617.2 Candles=12 (13:35..14:30) | Low ₹5,795.00 at 13:35 IST stayed +3.17% above Entry (₹5,617.20).
+  - MOTHERSON    [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | LTP=171.15 TargetEntry=174.85 Candles=12 (13:35..14:30) | Holding 29 qty: LTP ₹171.15 | Unrl P&L ₹+66.70 (+1.36%) | SL ₹161.85 | T2 ₹192.55.
+  - PIDILITIND   [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | LTP=1634.6 TargetEntry=1614.6 Candles=12 (13:35..14:30) | Low ₹1,632.20 at 14:15 IST stayed +1.09% above Entry (₹1,614.60).
+  - TECHM        [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | LTP=943.95 TargetEntry=991.4 Candles=12 (13:35..14:30) | Holding 5 qty: LTP ₹943.95 | Unrl P&L ₹+0.00 (+0.00%) | SL ₹928.55 | T2 ₹1,073.60.
+  - INFY         [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | LTP=1120.7 TargetEntry=1261.55 Candles=12 (13:35..14:30) | Holding 4 qty: LTP ₹1,120.70 | Unrl P&L ₹-90.40 (-1.98%) | SL ₹1,095.65 | T2 ₹1,474.50.
+  - HDFCLIFE     [ENTRY_MISSED] WAITING_FOR_ENTRY -> REJECTED | LTP=613.75 TargetEntry=584.85 Candles=12 (13:35..14:30) | MISSED (Max Slots): Max parallel trades reached (4/4). Required ₹9,820.00.
+  - LT           [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | LTP=4300.0 TargetEntry=4133.25 Candles=12 (13:35..14:30) | Holding 2 qty: LTP ₹4,300.00 | Unrl P&L ₹+11.80 (+0.14%) | SL ₹4,133.25 | T2 ₹4,599.80.
+
