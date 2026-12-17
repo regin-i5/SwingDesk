@@ -1,10 +1,152 @@
 {
   "meta": {
-    "updated_at_ist": "2026-12-17T11:35:48+05:30",
+    "updated_at_ist": "2026-12-17T12:35:51+05:30",
     "max_runs": 50,
-    "total_runs_stored": 17
+    "total_runs_stored": 18
   },
   "runs": [
+    {
+      "run_id": "49997519814",
+      "started_at_ist": "2026-12-17T12:35:50+05:30",
+      "finished_at_ist": "2026-12-17T12:35:51+05:30",
+      "started_at_display": "17 Dec 2026, 12:35 PM IST",
+      "date_ist": "2026-12-17",
+      "duration_sec": 0.67,
+      "trigger": "workflow_dispatch",
+      "scheduled_slot_ist": "12:35 IST",
+      "cron_lag_mins": 0.8,
+      "status": "SUCCESS",
+      "funds_snapshot": {
+        "slots_open": 1,
+        "slots_max": 4,
+        "max_per_sector": 2,
+        "available_funds_inr": 34624.13,
+        "blocked_margin_inr": 4896.65
+      },
+      "summary_counts": {
+        "scanned": 4,
+        "entries_hit": 0,
+        "entries_not_hit": 3,
+        "entries_missed": 0,
+        "entries_skipped_gap_down": 0,
+        "exits_hit": 0,
+        "data_errors": 0,
+        "plan_pruned": 0
+      },
+      "plan_events": [],
+      "note": null,
+      "error_detail": null,
+      "stock_evaluations": [
+        {
+          "symbol": "MOTHERSON",
+          "sector": "AUTO",
+          "setup_type": "RETEST",
+          "plan_date": "2026-12-11",
+          "plan_generated_at": null,
+          "entry_1": 168.95,
+          "entry_2": 174.85,
+          "prev_state": "OPEN_T1",
+          "new_state": "OPEN_T1",
+          "candles_checked": {
+            "count": 12,
+            "range_ist": "11:35..12:30",
+            "first_candle_ist": "2026-12-17T11:35:00+05:30",
+            "last_candle_ist": "2026-12-17T12:30:00+05:30"
+          },
+          "ltp": 170.55,
+          "window_low": 169.98,
+          "window_high": 172.2,
+          "target_entry": 174.85,
+          "active_sl": 161.85,
+          "target_price": 192.55,
+          "distance_to_entry_pct": -2.46,
+          "outcome": "HOLDING_MONITORED",
+          "unrealized_pnl_inr": 49.3,
+          "unrealized_pnl_pct": 1.01,
+          "distance_to_sl_pct": 5.1,
+          "distance_to_target_pct": 12.9,
+          "detail_note": "Holding 29 qty: LTP ₹170.55 | Unrl P&L ₹+49.30 (+1.01%) | SL ₹161.85 | T2 ₹192.55."
+        },
+        {
+          "symbol": "LT",
+          "sector": "INFRA_CAPITAL_GOODS",
+          "setup_type": "BREAKOUT",
+          "plan_date": "2026-12-16",
+          "plan_generated_at": "16 Dec 2026, 04:20 PM IST",
+          "entry_1": 4148.15,
+          "entry_2": 4308.5,
+          "prev_state": "WAITING_FOR_ENTRY",
+          "new_state": "WAITING_FOR_ENTRY",
+          "candles_checked": {
+            "count": 12,
+            "range_ist": "11:35..12:30",
+            "first_candle_ist": "2026-12-17T11:35:00+05:30",
+            "last_candle_ist": "2026-12-17T12:30:00+05:30"
+          },
+          "ltp": 4286.4,
+          "window_low": 4256.6,
+          "window_high": 4289.1,
+          "target_entry": 4148.15,
+          "active_sl": 4000.25,
+          "target_price": 4777.9,
+          "distance_to_entry_pct": 2.61,
+          "outcome": "ENTRY_NOT_HIT",
+          "detail_note": "Low ₹4,256.60 at 11:35 IST stayed +2.61% above Entry (₹4,148.15)."
+        },
+        {
+          "symbol": "KOTAKBANK",
+          "sector": "BANKING",
+          "setup_type": "RETEST",
+          "plan_date": "2026-12-16",
+          "plan_generated_at": "16 Dec 2026, 04:20 PM IST",
+          "entry_1": 510.0,
+          "entry_2": 543.4,
+          "prev_state": "WAITING_FOR_ENTRY",
+          "new_state": "WAITING_FOR_ENTRY",
+          "candles_checked": {
+            "count": 12,
+            "range_ist": "11:35..12:30",
+            "first_candle_ist": "2026-12-17T11:35:00+05:30",
+            "last_candle_ist": "2026-12-17T12:30:00+05:30"
+          },
+          "ltp": 515.3,
+          "window_low": 514.95,
+          "window_high": 516.5,
+          "target_entry": 510.0,
+          "active_sl": 486.95,
+          "target_price": 616.9,
+          "distance_to_entry_pct": 0.97,
+          "outcome": "ENTRY_NOT_HIT",
+          "detail_note": "Low ₹514.95 at 11:45 IST stayed +0.97% above Entry (₹510.00)."
+        },
+        {
+          "symbol": "AXISBANK",
+          "sector": "BANKING",
+          "setup_type": "RETEST",
+          "plan_date": "2026-12-16",
+          "plan_generated_at": "16 Dec 2026, 04:20 PM IST",
+          "entry_1": 1412.45,
+          "entry_2": 1481.05,
+          "prev_state": "WAITING_FOR_ENTRY",
+          "new_state": "WAITING_FOR_ENTRY",
+          "candles_checked": {
+            "count": 12,
+            "range_ist": "11:35..12:30",
+            "first_candle_ist": "2026-12-17T11:35:00+05:30",
+            "last_candle_ist": "2026-12-17T12:30:00+05:30"
+          },
+          "ltp": 1429.5,
+          "window_low": 1429.4,
+          "window_high": 1435.6,
+          "target_entry": 1412.45,
+          "active_sl": 1347.3,
+          "target_price": 1631.95,
+          "distance_to_entry_pct": 1.2,
+          "outcome": "ENTRY_NOT_HIT",
+          "detail_note": "Low ₹1,429.40 at 12:30 IST stayed +1.20% above Entry (₹1,412.45)."
+        }
+      ]
+    },
     {
       "run_id": "49988922904",
       "started_at_ist": "2026-12-17T11:35:47+05:30",
