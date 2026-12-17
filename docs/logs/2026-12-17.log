@@ -1,0 +1,12 @@
+==============================================================================
+[17 Dec 2026, 09:35 AM IST] RUN=49972821165 | TRIGGER=workflow_dispatch | STATUS=SUCCESS
+Slot=09:35 IST (lag +0.8m) | Duration=1.44s | Slots=1/4 | Avail=₹34,624.13 | Blocked=₹4,896.65 | Scanned=6 Hits=0 NotHit=3 Missed=0 GapSkip=0 Exits=2 Errors=0
+  * [PLAN_PRUNED] INDIGO (Plan 2026-12-11): Pruned stale WAITING_FOR_ENTRY (signal 2026-12-11): no longer READY NOW in 2026-12-16 plan (16 Dec 2026, 04:20 PM IST).
+  * [PLAN_PRUNED] PIDILITIND (Plan 2026-12-11): Pruned stale WAITING_FOR_ENTRY (signal 2026-12-11): no longer READY NOW in 2026-12-16 plan (16 Dec 2026, 04:20 PM IST).
+  - MOTHERSON    [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=RETEST (AUTO) Plan=2026-12-11 E1=168.95 E2=174.85 LTP=169.5 Candles=4 (09:15..09:30) | Holding 29 qty: LTP ₹169.50 | Unrl P&L ₹+18.85 (+0.38%) | SL ₹161.85 | T2 ₹192.55.
+  - TECHM        [EXIT_HIT] OPEN_T1 -> CLOSED | Setup=RETEST (IT) Plan=2026-12-15 E1=964.0 E2=991.4 LTP=918.85 Candles=4 (09:15..09:30) | Reason=SL_GAP_OPEN At=09:15:00 OHLC=(918.85/937.0/918.85/933.35) | SELL_SL1: Sold 5 @ ₹918.85 | Net P&L ₹-151.20 (Charges ₹25.70).
+  - INFY         [EXIT_HIT] OPEN_T1 -> CLOSED | Setup=RETEST (IT) Plan=2026-12-15 E1=1164.75 E2=1261.55 LTP=1095.65 Candles=4 (09:15..09:30) | Reason=SL_WICK At=09:15:00 OHLC=(1105.0/1106.3/1094.1/1105.5) | SELL_SL1: Sold 4 @ ₹1,095.65 | Net P&L ₹-215.91 (Charges ₹25.31).
+  - LT           [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=BREAKOUT (INFRA_CAPITAL_GOODS) Plan=2026-12-16 E1=4148.15 E2=4308.5 LTP=4247.2 Candles=4 (09:15..09:30) | Low ₹4,243.00 at 09:30 IST stayed +2.29% above Entry (₹4,148.15).
+  - KOTAKBANK    [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (BANKING) Plan=2026-12-16 E1=510.0 E2=543.4 LTP=517.4 Candles=4 (09:15..09:30) | Low ₹517.10 at 09:15 IST stayed +1.39% above Entry (₹510.00).
+  - AXISBANK     [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (BANKING) Plan=2026-12-16 E1=1412.45 E2=1481.05 LTP=1427.7 Candles=4 (09:15..09:30) | Low ₹1,426.10 at 09:15 IST stayed +0.97% above Entry (₹1,412.45).
+

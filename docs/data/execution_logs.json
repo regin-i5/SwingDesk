@@ -1,10 +1,241 @@
 {
   "meta": {
-    "updated_at_ist": "2026-12-16T15:35:48+05:30",
+    "updated_at_ist": "2026-12-17T09:35:51+05:30",
     "max_runs": 50,
-    "total_runs_stored": 14
+    "total_runs_stored": 15
   },
   "runs": [
+    {
+      "run_id": "49972821165",
+      "started_at_ist": "2026-12-17T09:35:49+05:30",
+      "finished_at_ist": "2026-12-17T09:35:51+05:30",
+      "started_at_display": "17 Dec 2026, 09:35 AM IST",
+      "date_ist": "2026-12-17",
+      "duration_sec": 1.44,
+      "trigger": "workflow_dispatch",
+      "scheduled_slot_ist": "09:35 IST",
+      "cron_lag_mins": 0.8,
+      "status": "SUCCESS",
+      "funds_snapshot": {
+        "slots_open": 1,
+        "slots_max": 4,
+        "max_per_sector": 2,
+        "available_funds_inr": 34624.13,
+        "blocked_margin_inr": 4896.65
+      },
+      "summary_counts": {
+        "scanned": 6,
+        "entries_hit": 0,
+        "entries_not_hit": 3,
+        "entries_missed": 0,
+        "entries_skipped_gap_down": 0,
+        "exits_hit": 2,
+        "data_errors": 0,
+        "plan_pruned": 2
+      },
+      "plan_events": [
+        {
+          "action": "PLAN_PRUNED",
+          "symbol": "INDIGO",
+          "plan_date": "2026-12-11",
+          "note": "Pruned stale WAITING_FOR_ENTRY (signal 2026-12-11): no longer READY NOW in 2026-12-16 plan (16 Dec 2026, 04:20 PM IST)."
+        },
+        {
+          "action": "PLAN_PRUNED",
+          "symbol": "PIDILITIND",
+          "plan_date": "2026-12-11",
+          "note": "Pruned stale WAITING_FOR_ENTRY (signal 2026-12-11): no longer READY NOW in 2026-12-16 plan (16 Dec 2026, 04:20 PM IST)."
+        }
+      ],
+      "note": null,
+      "error_detail": null,
+      "stock_evaluations": [
+        {
+          "symbol": "MOTHERSON",
+          "sector": "AUTO",
+          "setup_type": "RETEST",
+          "plan_date": "2026-12-11",
+          "plan_generated_at": null,
+          "entry_1": 168.95,
+          "entry_2": 174.85,
+          "prev_state": "OPEN_T1",
+          "new_state": "OPEN_T1",
+          "candles_checked": {
+            "count": 4,
+            "range_ist": "09:15..09:30",
+            "first_candle_ist": "2026-12-17T09:15:00+05:30",
+            "last_candle_ist": "2026-12-17T09:30:00+05:30"
+          },
+          "ltp": 169.5,
+          "window_low": 168.11,
+          "window_high": 170.5,
+          "target_entry": 174.85,
+          "active_sl": 161.85,
+          "target_price": 192.55,
+          "distance_to_entry_pct": -3.06,
+          "outcome": "HOLDING_MONITORED",
+          "unrealized_pnl_inr": 18.85,
+          "unrealized_pnl_pct": 0.38,
+          "distance_to_sl_pct": 4.51,
+          "distance_to_target_pct": 13.6,
+          "detail_note": "Holding 29 qty: LTP ₹169.50 | Unrl P&L ₹+18.85 (+0.38%) | SL ₹161.85 | T2 ₹192.55."
+        },
+        {
+          "symbol": "TECHM",
+          "sector": "IT",
+          "setup_type": "RETEST",
+          "plan_date": "2026-12-15",
+          "plan_generated_at": null,
+          "entry_1": 964.0,
+          "entry_2": 991.4,
+          "prev_state": "OPEN_T1",
+          "new_state": "CLOSED",
+          "candles_checked": {
+            "count": 4,
+            "range_ist": "09:15..09:30",
+            "first_candle_ist": "2026-12-17T09:15:00+05:30",
+            "last_candle_ist": "2026-12-17T09:30:00+05:30"
+          },
+          "ltp": 918.85,
+          "window_low": 918.85,
+          "window_high": 943.65,
+          "target_entry": 991.4,
+          "active_sl": 928.55,
+          "target_price": 1073.6,
+          "distance_to_entry_pct": -7.32,
+          "outcome": "EXIT_HIT",
+          "exit_action": "SELL_SL1",
+          "pnl_inr": -151.2,
+          "charges_inr": 25.7,
+          "trigger_time_ist": "2026-12-17T09:15:00+05:30",
+          "trigger_ohlc": {
+            "open": 918.85,
+            "high": 937.0,
+            "low": 918.85,
+            "close": 933.35,
+            "volume": 137899
+          },
+          "fill_reason": "SL_GAP_OPEN",
+          "detail_note": "SELL_SL1: Sold 5 @ ₹918.85 | Net P&L ₹-151.20 (Charges ₹25.70)."
+        },
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "setup_type": "RETEST",
+          "plan_date": "2026-12-15",
+          "plan_generated_at": null,
+          "entry_1": 1164.75,
+          "entry_2": 1261.55,
+          "prev_state": "OPEN_T1",
+          "new_state": "CLOSED",
+          "candles_checked": {
+            "count": 4,
+            "range_ist": "09:15..09:30",
+            "first_candle_ist": "2026-12-17T09:15:00+05:30",
+            "last_candle_ist": "2026-12-17T09:30:00+05:30"
+          },
+          "ltp": 1095.65,
+          "window_low": 1094.1,
+          "window_high": 1115.4,
+          "target_entry": 1261.55,
+          "active_sl": 1095.65,
+          "target_price": 1474.5,
+          "distance_to_entry_pct": -13.15,
+          "outcome": "EXIT_HIT",
+          "exit_action": "SELL_SL1",
+          "pnl_inr": -215.91,
+          "charges_inr": 25.31,
+          "trigger_time_ist": "2026-12-17T09:15:00+05:30",
+          "trigger_ohlc": {
+            "open": 1105.0,
+            "high": 1106.3,
+            "low": 1094.1,
+            "close": 1105.5,
+            "volume": 401635
+          },
+          "fill_reason": "SL_WICK",
+          "detail_note": "SELL_SL1: Sold 4 @ ₹1,095.65 | Net P&L ₹-215.91 (Charges ₹25.31)."
+        },
+        {
+          "symbol": "LT",
+          "sector": "INFRA_CAPITAL_GOODS",
+          "setup_type": "BREAKOUT",
+          "plan_date": "2026-12-16",
+          "plan_generated_at": "16 Dec 2026, 04:20 PM IST",
+          "entry_1": 4148.15,
+          "entry_2": 4308.5,
+          "prev_state": "WAITING_FOR_ENTRY",
+          "new_state": "WAITING_FOR_ENTRY",
+          "candles_checked": {
+            "count": 4,
+            "range_ist": "09:15..09:30",
+            "first_candle_ist": "2026-12-17T09:15:00+05:30",
+            "last_candle_ist": "2026-12-17T09:30:00+05:30"
+          },
+          "ltp": 4247.2,
+          "window_low": 4243.0,
+          "window_high": 4288.3,
+          "target_entry": 4148.15,
+          "active_sl": 4000.25,
+          "target_price": 4777.9,
+          "distance_to_entry_pct": 2.29,
+          "outcome": "ENTRY_NOT_HIT",
+          "detail_note": "Low ₹4,243.00 at 09:30 IST stayed +2.29% above Entry (₹4,148.15)."
+        },
+        {
+          "symbol": "KOTAKBANK",
+          "sector": "BANKING",
+          "setup_type": "RETEST",
+          "plan_date": "2026-12-16",
+          "plan_generated_at": "16 Dec 2026, 04:20 PM IST",
+          "entry_1": 510.0,
+          "entry_2": 543.4,
+          "prev_state": "WAITING_FOR_ENTRY",
+          "new_state": "WAITING_FOR_ENTRY",
+          "candles_checked": {
+            "count": 4,
+            "range_ist": "09:15..09:30",
+            "first_candle_ist": "2026-12-17T09:15:00+05:30",
+            "last_candle_ist": "2026-12-17T09:30:00+05:30"
+          },
+          "ltp": 517.4,
+          "window_low": 517.1,
+          "window_high": 520.0,
+          "target_entry": 510.0,
+          "active_sl": 486.95,
+          "target_price": 616.9,
+          "distance_to_entry_pct": 1.39,
+          "outcome": "ENTRY_NOT_HIT",
+          "detail_note": "Low ₹517.10 at 09:15 IST stayed +1.39% above Entry (₹510.00)."
+        },
+        {
+          "symbol": "AXISBANK",
+          "sector": "BANKING",
+          "setup_type": "RETEST",
+          "plan_date": "2026-12-16",
+          "plan_generated_at": "16 Dec 2026, 04:20 PM IST",
+          "entry_1": 1412.45,
+          "entry_2": 1481.05,
+          "prev_state": "WAITING_FOR_ENTRY",
+          "new_state": "WAITING_FOR_ENTRY",
+          "candles_checked": {
+            "count": 4,
+            "range_ist": "09:15..09:30",
+            "first_candle_ist": "2026-12-17T09:15:00+05:30",
+            "last_candle_ist": "2026-12-17T09:30:00+05:30"
+          },
+          "ltp": 1427.7,
+          "window_low": 1426.1,
+          "window_high": 1439.8,
+          "target_entry": 1412.45,
+          "active_sl": 1347.3,
+          "target_price": 1631.95,
+          "distance_to_entry_pct": 0.97,
+          "outcome": "ENTRY_NOT_HIT",
+          "detail_note": "Low ₹1,426.10 at 09:15 IST stayed +0.97% above Entry (₹1,412.45)."
+        }
+      ]
+    },
     {
       "run_id": "49770911206",
       "started_at_ist": "2026-12-16T15:35:47+05:30",
