@@ -10,3 +10,11 @@ Slot=09:35 IST (lag +0.8m) | Duration=1.44s | Slots=1/4 | Avail=₹34,624.13 | B
   - KOTAKBANK    [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (BANKING) Plan=2026-12-16 E1=510.0 E2=543.4 LTP=517.4 Candles=4 (09:15..09:30) | Low ₹517.10 at 09:15 IST stayed +1.39% above Entry (₹510.00).
   - AXISBANK     [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (BANKING) Plan=2026-12-16 E1=1412.45 E2=1481.05 LTP=1427.7 Candles=4 (09:15..09:30) | Low ₹1,426.10 at 09:15 IST stayed +0.97% above Entry (₹1,412.45).
 
+==============================================================================
+[17 Dec 2026, 10:35 AM IST] RUN=49980765894 | TRIGGER=workflow_dispatch | STATUS=SUCCESS
+Slot=10:35 IST (lag +0.9m) | Duration=0.61s | Slots=1/4 | Avail=₹34,624.13 | Blocked=₹4,896.65 | Scanned=4 Hits=0 NotHit=3 Missed=0 GapSkip=0 Exits=0 Errors=0
+  - MOTHERSON    [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=RETEST (AUTO) Plan=2026-12-11 E1=168.95 E2=174.85 LTP=170.7 Candles=12 (09:35..10:30) | Holding 29 qty: LTP ₹170.70 | Unrl P&L ₹+53.65 (+1.10%) | SL ₹161.85 | T2 ₹192.55.
+  - LT           [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=BREAKOUT (INFRA_CAPITAL_GOODS) Plan=2026-12-16 E1=4148.15 E2=4308.5 LTP=4258.0 Candles=12 (09:35..10:30) | Low ₹4,237.40 at 09:35 IST stayed +2.15% above Entry (₹4,148.15).
+  - KOTAKBANK    [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (BANKING) Plan=2026-12-16 E1=510.0 E2=543.4 LTP=520.4 Candles=12 (09:35..10:30) | Low ₹517.40 at 09:35 IST stayed +1.45% above Entry (₹510.00).
+  - AXISBANK     [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (BANKING) Plan=2026-12-16 E1=1412.45 E2=1481.05 LTP=1434.4 Candles=12 (09:35..10:30) | Low ₹1,425.10 at 09:35 IST stayed +0.90% above Entry (₹1,412.45).
+
