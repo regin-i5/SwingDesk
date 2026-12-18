@@ -49,3 +49,13 @@ Slot=13:35 IST (lag +0.7m) | Duration=1.52s | Slots=3/4 | Avail=₹26,248.13 | B
   - DRREDDY      [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=RETEST (PHARMA_HEALTHCARE) Plan=2026-12-17 E1=1381.05 E2=1452.35 LTP=1377.7 Candles=12 (12:35..13:30) | Holding 3 qty: LTP ₹1,377.70 | Unrl P&L ₹-0.90 (-0.02%) | SL ₹1,318.55 | T2 ₹1,609.20.
   - INDIGO       [ENTRY_SKIPPED_GAP_DOWN] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (AVIATION_SERVICES) Plan=2026-12-17 E1=5658.05 E2=5822.05 LTP=5585.0 Candles=12 (12:35..13:30) | Reason=GAP_DOWN_GUARD At=12:35:00 OHLC=(5571.5/5577.0/5569.5/5573.5) | Skipped dip Entry 1 on gap-down (-1.53%): Open ₹5,571.50 vs E1 ₹5,658.05.
 
+==============================================================================
+[18 Dec 2026, 02:35 PM IST] RUN=50262706986 | TRIGGER=workflow_dispatch | STATUS=SUCCESS
+Slot=14:35 IST (lag +0.9m) | Duration=1.1s | Slots=3/4 | Avail=₹26,248.13 | Blocked=₹13,272.65 | Scanned=6 Hits=0 NotHit=2 Missed=0 GapSkip=1 Exits=0 Errors=0
+  - MOTHERSON    [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=RETEST (AUTO) Plan=2026-12-11 E1=168.95 E2=174.85 LTP=167.05 Candles=12 (13:35..14:30) | Holding 29 qty: LTP ₹167.05 | Unrl P&L ₹-52.20 (-1.07%) | SL ₹161.85 | T2 ₹192.55.
+  - KOTAKBANK    [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (BANKING) Plan=2026-12-17 E1=510.85 E2=544.45 LTP=525.0 Candles=12 (13:35..14:30) | Low ₹524.15 at 13:35 IST stayed +2.60% above Entry (₹510.85).
+  - AXISBANK     [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=RETEST (BANKING) Plan=2026-12-17 E1=1414.0 E2=1481.05 LTP=1419.5 Candles=12 (13:35..14:30) | Holding 3 qty: LTP ₹1,419.50 | Unrl P&L ₹+16.50 (+0.39%) | SL ₹1,350.70 | T2 ₹1,628.55.
+  - VBL          [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (FMCG) Plan=2026-12-17 E1=426.5 E2=447.45 LTP=435.25 Candles=12 (13:35..14:30) | Low ₹434.70 at 13:35 IST stayed +1.92% above Entry (₹426.50).
+  - DRREDDY      [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=RETEST (PHARMA_HEALTHCARE) Plan=2026-12-17 E1=1381.05 E2=1452.35 LTP=1379.2 Candles=12 (13:35..14:30) | Holding 3 qty: LTP ₹1,379.20 | Unrl P&L ₹+3.60 (+0.09%) | SL ₹1,318.55 | T2 ₹1,609.20.
+  - INDIGO       [ENTRY_SKIPPED_GAP_DOWN] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (AVIATION_SERVICES) Plan=2026-12-17 E1=5658.05 E2=5822.05 LTP=5597.0 Candles=12 (13:35..14:30) | Reason=GAP_DOWN_GUARD At=13:35:00 OHLC=(5585.0/5594.0/5583.5/5593.5) | Skipped dip Entry 1 on gap-down (-1.29%): Open ₹5,585.00 vs E1 ₹5,658.05.
+
