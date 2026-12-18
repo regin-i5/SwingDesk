@@ -1,0 +1,11 @@
+==============================================================================
+[18 Dec 2026, 09:36 AM IST] RUN=50221974381 | TRIGGER=workflow_dispatch | STATUS=SUCCESS
+Slot=09:35 IST (lag +1.1m) | Duration=0.82s | Slots=2/4 | Avail=₹30,490.13 | Blocked=₹9,030.65 | Scanned=6 Hits=1 NotHit=3 Missed=0 GapSkip=1 Exits=0 Errors=0
+  * [PLAN_PRUNED] LT (Plan 2026-12-16): Pruned stale WAITING_FOR_ENTRY (signal 2026-12-16): no longer READY NOW in 2026-12-17 plan (17 Dec 2026, 04:18 PM IST).
+  - MOTHERSON    [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=RETEST (AUTO) Plan=2026-12-11 E1=168.95 E2=174.85 LTP=167.66 Candles=4 (09:15..09:30) | Holding 29 qty: LTP ₹167.66 | Unrl P&L ₹-34.51 (-0.70%) | SL ₹161.85 | T2 ₹192.55.
+  - KOTAKBANK    [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (BANKING) Plan=2026-12-17 E1=510.85 E2=544.45 LTP=518.75 Candles=4 (09:15..09:30) | Low ₹517.45 at 09:15 IST stayed +1.29% above Entry (₹510.85).
+  - AXISBANK     [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (BANKING) Plan=2026-12-17 E1=1414.0 E2=1481.05 LTP=1423.4 Candles=4 (09:15..09:30) | Low ₹1,418.30 at 09:15 IST stayed +0.30% above Entry (₹1,414.00).
+  - VBL          [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (FMCG) Plan=2026-12-17 E1=426.5 E2=447.45 LTP=430.85 Candles=4 (09:15..09:30) | Low ₹429.80 at 09:15 IST stayed +0.77% above Entry (₹426.50).
+  - DRREDDY      [ENTRY_HIT] WAITING_FOR_ENTRY -> OPEN_T1 | Setup=RETEST (PHARMA_HEALTHCARE) Plan=2026-12-17 E1=1381.05 E2=1452.35 LTP=1380.6 Candles=4 (09:15..09:30) | Reason=DIP_GAP_OPEN At=09:30:00 OHLC=(1378.0/1380.8/1377.1/1380.6) | ENTRY_HIT (DIP_GAP_OPEN): Bought 3 @ ₹1,378.00 at 09:30 IST (Blocked ₹4,134.00).
+  - INDIGO       [ENTRY_SKIPPED_GAP_DOWN] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (AVIATION_SERVICES) Plan=2026-12-17 E1=5658.05 E2=5822.05 LTP=5489.0 Candles=4 (09:15..09:30) | Reason=GAP_DOWN_GUARD At=09:30:00 OHLC=(5500.5/5509.0/5485.0/5489.0) | Skipped dip Entry 1 on gap-down: Open ₹5,500.50 (-2.78% vs E1 ₹5,658.05); waiting for green reclaim >= ₹5,628.19.
+
