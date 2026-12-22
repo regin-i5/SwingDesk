@@ -1,6 +1,28 @@
 {
   "dates": [
     {
+      "date": "2026-12-22",
+      "generated_at_ist": "22 Dec 2026, 04:19 PM IST",
+      "summary_text": "Scanned 100 stocks → 6 Shortlisted → 5 READY NOW",
+      "ready_now_count": 5,
+      "shortlisted_count": 6,
+      "ready_symbols": [
+        "KOTAKBANK",
+        "ETERNAL",
+        "LT",
+        "TECHM",
+        "AXISBANK"
+      ],
+      "all_symbols": [
+        "KOTAKBANK",
+        "ETERNAL",
+        "LT",
+        "TECHM",
+        "AXISBANK",
+        "ABB"
+      ]
+    },
+    {
       "date": "2026-12-21",
       "generated_at_ist": "21 Dec 2026, 04:20 PM IST",
       "summary_text": "Scanned 100 stocks → 6 Shortlisted → 6 READY NOW",

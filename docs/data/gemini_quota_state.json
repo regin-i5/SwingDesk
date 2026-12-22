@@ -1,7 +1,7 @@
 {
-  "hydrogen_exhausted_pt_date": "2026-12-18",
-  "exhausted_at_ist": "2026-12-18T16:19:32+05:30",
+  "hydrogen_exhausted_pt_date": "2026-12-22",
+  "exhausted_at_ist": "2026-12-22T16:19:26+05:30",
   "primary_model": "gemini-4-hydrogen",
   "fallback_model": "gemini-3.5-flash-lite",
-  "reason": "Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-4-hydrogen (limit: 20 requests per day on Free Tier). Please retry in 21h10m27s or upgrade your tier at https://aistudio.google.com/rate-limit.', 'code': 'too_man"
+  "reason": "Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-4-hydrogen (limit: 20 requests per day on Free Tier). Please retry in 21h10m33s or upgrade your tier at https://aistudio.google.com/rate-limit.', 'code': 'too_man"
 }
