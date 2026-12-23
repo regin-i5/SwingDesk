@@ -1,0 +1,13 @@
+==============================================================================
+[23 Dec 2026, 09:36 AM IST] RUN=51243600992 | TRIGGER=workflow_dispatch | STATUS=SUCCESS
+Slot=09:35 IST (lag +1.1m) | Duration=0.97s | Slots=3/4 | Avail=₹25,891.65 | Blocked=₹13,226.40 | Scanned=8 Hits=0 NotHit=3 Missed=1 GapSkip=0 Exits=1 Errors=0
+  * [PLAN_PRUNED] TITAN (Plan 2026-12-21): Pruned stale WAITING_FOR_ENTRY (signal 2026-12-21): no longer READY NOW in 2026-12-22 plan (22 Dec 2026, 04:19 PM IST).
+  - MOTHERSON    [EXIT_HIT] OPEN_T1 -> CLOSED | Setup=RETEST (AUTO) Plan=2026-12-11 E1=168.95 E2=174.85 LTP=162.85 Candles=4 (09:15..09:30) | Reason=TIMESTOP_CLOSE At=09:30:00 OHLC=(163.59/163.59/162.75/162.85) | SELL_TIMESTOP: Sold 29 @ ₹162.85 | Net P&L ₹-200.04 (Charges ₹26.04).
+  - AXISBANK     [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=RETEST (BANKING) Plan=2026-12-17 E1=1414.0 E2=1481.05 LTP=1401.7 Candles=4 (09:15..09:30) | Holding 3 qty: LTP ₹1,401.70 | Unrl P&L ₹-36.90 (-0.87%) | SL ₹1,350.70 | T2 ₹1,628.55.
+  - BSE          [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=BREAKOUT (FINANCIAL_SERVICES) Plan=2026-12-18 E1=4012.8 E2=4350.85 LTP=4262.8 Candles=4 (09:15..09:30) | Holding 1 qty: LTP ₹4,262.80 | Unrl P&L ₹-92.80 (-2.13%) | SL ₹4,012.80 | T2 ₹5,094.55.
+  - BANKBARODA   [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=BREAKOUT (BANKING) Plan=2026-12-18 E1=289.3 E2=305.05 LTP=290.4 Candles=4 (09:15..09:30) | Holding 16 qty: LTP ₹290.40 | Unrl P&L ₹+17.60 (+0.38%) | SL ₹279.90 | T2 ₹338.25.
+  - KOTAKBANK    [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (BANKING) Plan=2026-12-22 E1=510.2 E2=549.85 LTP=515.15 Candles=4 (09:15..09:30) | Low ₹513.55 at 09:15 IST stayed +0.66% above Entry (₹510.20).
+  - LT           [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (INFRA_CAPITAL_GOODS) Plan=2026-12-22 E1=4224.25 E2=4363.75 LTP=4242.5 Candles=4 (09:15..09:30) | Low ₹4,241.70 at 09:30 IST stayed +0.41% above Entry (₹4,224.25).
+  - ETERNAL      [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (AVIATION_SERVICES) Plan=2026-12-22 E1=391.5 E2=415.1 LTP=397.5 Candles=4 (09:15..09:30) | Low ₹396.00 at 09:15 IST stayed +1.15% above Entry (₹391.50).
+  - TECHM        [ENTRY_MISSED] WAITING_FOR_ENTRY -> REJECTED | Setup=SUPPORT_BOUNCE (IT) Plan=2026-12-22 E1=937.05 E2=978.95 LTP=928.15 Candles=4 (09:15..09:30) | Reason=MAX_SLOTS At=09:30:00 OHLC=(930.5/933.0/926.5/928.15) | MISSED (Max Slots): Max parallel trades reached (4/4). Required ₹4,652.50.
+
