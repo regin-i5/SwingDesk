@@ -316,6 +316,112 @@ class TestTrendlineScannerV2(unittest.TestCase):
             schema["properties"]["verdict"]["enum"],
             ["READY NOW", "WAIT FOR PULLBACK", "WAIT FOR BREAKOUT", "AVOID"],
         )
+        self.assertIn("Head & Shoulders", schema["properties"]["chart_pattern"]["enum"])
+        self.assertIn("Descending Triangle", schema["properties"]["chart_pattern"]["enum"])
+
+    def test_slope_patterns_atr_floor_regime_and_60_40_sizing(self) -> None:
+        # 1. Slope-based triangle & wedge classification
+        base_close = 1000.0
+        tag, delta = ts.classify_trendline_pattern(
+            {"daily_resistance": {"slope_per_day": 0.05, "y_today": 1020.0}, "daily_support": {"slope_per_day": 1.20, "y_today": 980.0}},
+            base_close,
+        )
+        self.assertEqual(tag, "ASCENDING_TRIANGLE")
+        self.assertEqual(delta, 4.0)
+
+        tag_fw, delta_fw = ts.classify_trendline_pattern(
+            {"daily_resistance": {"slope_per_day": -1.50, "y_today": 1020.0}, "daily_support": {"slope_per_day": -0.70, "y_today": 970.0}},
+            base_close,
+        )
+        self.assertEqual(tag_fw, "FALLING_WEDGE")
+        self.assertEqual(delta_fw, 4.0)
+
+        tag_dt, delta_dt = ts.classify_trendline_pattern(
+            {"daily_resistance": {"slope_per_day": -1.20, "y_today": 1020.0}, "daily_support": {"slope_per_day": 0.02, "y_today": 980.0}},
+            base_close,
+        )
+        self.assertEqual(tag_dt, "DESCENDING_TRIANGLE")
+        self.assertEqual(delta_dt, -10.0)
+
+        tag_rw, delta_rw = ts.classify_trendline_pattern(
+            {"daily_resistance": {"slope_per_day": 0.80, "y_today": 1030.0}, "daily_support": {"slope_per_day": 1.60, "y_today": 990.0}},
+            base_close,
+        )
+        self.assertEqual(tag_rw, "RISING_WEDGE")
+        self.assertEqual(delta_rw, -6.0)
+
+        # 2. Tiered Nifty 50 regime classification
+        self.assertEqual(ts.classify_nifty_regime(24500.0, 24200.0, 23900.0, 3), ("BULLISH", 3))
+        self.assertEqual(ts.classify_nifty_regime(24000.0, 24200.0, 23900.0, 3), ("PULLBACK", 2))
+        self.assertEqual(ts.classify_nifty_regime(23500.0, 24000.0, 23900.0, 3), ("BEARISH", 0))
+
+        # 3. Minimum 1.25x ATR(14) / 2.5% stop floor
+        ind = {
+            "last_close": 1000.0,
+            "prev_close": 995.0,
+            "is_green": True,
+            "ema_20": 990.0,
+            "ema_50": 970.0,
+            "ema_50_rising": True,
+            "sma_50": 970.0,
+            "sma_200": 920.0,
+            "rsi_14": 55.0,
+            "atr_14": 30.0,  # 1.25 * 30 = 37.5 > 2.5% (25.0)
+            "volume_vs_20d_avg": 1.4,
+            "return_10d_pct": 4.2,
+            "high_52w": 1060.0,
+            "low_52w": 850.0,
+            "swing_high_20d": 1030.0,
+            "swing_low_20d": 975.0,
+            "swing_high_60d": 1060.0,
+            "swing_low_60d": 950.0,
+        }
+        levels = ts.compute_trade_levels(ind, {}, [])
+        self.assertGreaterEqual(round(levels["entry_1"] - levels["sl_1"], 2), 37.5)
+
+        # 4. 60% T1 / 40% T2 tranche split + RS bonus
+        sizing = ts.compute_position_sizing(levels, capital_inr=13300, max_net_risk_inr=500, broker="Zerodha")
+        two = sizing["two_tranche"]
+        self.assertGreaterEqual(two["qty_1"], two["qty_2"])
+        self.assertLessEqual(two["worst_case_net_loss"], 500.0)
+
+        events = [{"setup_type": "RETEST", "timeframe": "Daily", "touches": 3}]
+        sc_no_rs, _ = ts.score_candidate(ind, sizing, events, pattern_score_delta=0.0, rs_outperforms=False)
+        sc_with_rs, _ = ts.score_candidate(ind, sizing, events, pattern_score_delta=0.0, rs_outperforms=True)
+        self.assertAlmostEqual(sc_with_rs - sc_no_rs, 3.0, delta=0.01)
+
+        # 5. RETEST requires rising 50 EMA and close > ema_50
+        dates = pd.date_range("2026-01-01", periods=30, freq="B")
+        closes_rt = [980.0] * 18 + [1010.0] * 10 + [1002.0, 1000.0]
+        df_dummy = pd.DataFrame(
+            {"Open": closes_rt, "High": [c + 5 for c in closes_rt], "Low": [c - 5 for c in closes_rt], "Close": closes_rt, "Volume": [1e6] * 30},
+            index=dates,
+        )
+        tl_retest = {
+            "monthly_resistance": None,
+            "monthly_support": None,
+            "weekly_resistance": None,
+            "weekly_support": None,
+            "daily_resistance": {
+                "kind": "resistance",
+                "timeframe": "Daily",
+                "y_today": 1002.0,
+                "slope_per_day": 0.0,
+                "intercept": 1002.0,
+                "origin_date": "2026-01-01",
+                "touches": 2,
+                "x1_date": "2026-01-02",
+                "x2_date": dates[-1].strftime("%Y-%m-%d"),
+                "y1": 1002.0,
+                "y2": 1002.0,
+            },
+            "daily_support": None,
+        }
+        evs_ok = ts.detect_setup_events(df_dummy, ind, tl_retest)
+        self.assertTrue(any(e["setup_type"] == "RETEST" for e in evs_ok))
+        ind_falling_ema = dict(ind, ema_50_rising=False)
+        evs_blocked = ts.detect_setup_events(df_dummy, ind_falling_ema, tl_retest)
+        self.assertEqual([e for e in evs_blocked if e["setup_type"] == "RETEST"], [])
 
 
 if __name__ == "__main__":

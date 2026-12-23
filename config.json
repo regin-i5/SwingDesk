@@ -1,5 +1,5 @@
 {
-  "capital_inr": 10000,
+  "capital_inr": 13300,
   "max_net_risk_inr": 500,
   "broker": "Zerodha",
   "max_ai_candidates": 6,

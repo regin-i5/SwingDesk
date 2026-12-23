@@ -29,6 +29,10 @@ class MarketDataProvider(ABC):
         ['Open', 'High', 'Low', 'Close', 'Volume'].
         """
 
+    def get_daily_ohlcv(self, symbol: str, period: str = "1y") -> pd.DataFrame | None:
+        """Optional daily OHLCV hook used to refresh index (^NSEI) regime."""
+        return None
+
 
 class YFinanceProvider(MarketDataProvider):
     """Yahoo Finance 5-minute intraday provider (default zero-cost feed)."""
@@ -83,6 +87,30 @@ class YFinanceProvider(MarketDataProvider):
                     time.sleep(1.5 * attempt)
 
         raise MarketDataError(f"YFinanceProvider failed for {ticker}: {last_err}")
+
+    def get_daily_ohlcv(self, symbol: str, period: str = "1y") -> pd.DataFrame | None:
+        """Fetch daily OHLCV for an index (e.g. ^NSEI) or NSE symbol via Yahoo Finance."""
+        clean = symbol.strip().upper()
+        ticker = clean if (clean.startswith("^") or clean.endswith(".NS") or clean.endswith(".BO")) else f"{clean}.NS"
+        for attempt in range(1, self.max_retries + 1):
+            try:
+                df = yf.Ticker(ticker).history(period=period, interval="1d", auto_adjust=True)
+                if df is None or df.empty:
+                    return None
+                if isinstance(df.columns, pd.MultiIndex):
+                    df.columns = df.columns.get_level_values(0)
+                idx = pd.to_datetime(df.index)
+                if idx.tz is None:
+                    idx = idx.tz_localize(IST)
+                else:
+                    idx = idx.tz_convert(IST)
+                out = df[["Open", "High", "Low", "Close", "Volume"]].dropna(subset=["Close"]).copy()
+                out.index = idx
+                return out.sort_index()
+            except Exception:
+                if attempt < self.max_retries:
+                    time.sleep(1.0 * attempt)
+        return None
 
 
 class UpstoxProvider(MarketDataProvider):

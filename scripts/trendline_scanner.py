@@ -73,7 +73,7 @@ def load_config(config_path: Path = DEFAULT_CONFIG_PATH) -> dict[str, Any]:
     with config_path.open("r", encoding="utf-8") as fh:
         cfg = json.load(fh)
 
-    capital_inr = float(cfg.get("capital_inr", 10000))
+    capital_inr = float(cfg.get("capital_inr", 13300))
     max_net_risk_inr = float(cfg.get("max_net_risk_inr", 500))
     if capital_inr <= 0 or max_net_risk_inr <= 0:
         raise ValueError("config.json 'capital_inr' and 'max_net_risk_inr' must be positive.")
@@ -241,8 +241,14 @@ def compute_indicators(df: pd.DataFrame) -> dict[str, Any]:
     low_52w = round(float(tail_1y_l.min()), 2)
 
     ema_20 = round(float(close.ewm(span=20, adjust=False).mean().iloc[-1]), 2)
+    ema_50_series = close.ewm(span=50, adjust=False).mean()
+    ema_50 = round(float(ema_50_series.iloc[-1]), 2)
+    ema_50_prev5 = round(float(ema_50_series.iloc[-5] if len(ema_50_series) >= 5 else ema_50_series.iloc[0]), 2)
+    ema_50_rising = bool(ema_50 >= ema_50_prev5)
     sma_50 = round(float(close.rolling(window=min(50, len(close))).mean().iloc[-1]), 2)
     sma_200 = round(float(close.rolling(window=200).mean().iloc[-1]), 2) if len(close) >= 200 else None
+    ref_10d = float(close.iloc[-11]) if len(close) >= 11 else float(close.iloc[0])
+    return_10d_pct = round(((last_close / ref_10d) - 1.0) * 100.0, 2) if ref_10d > 0 else 0.0
 
     rsi_14 = _wilder_rsi(close, period=14)
     atr_14 = _wilder_atr(high, low, close, period=14)
@@ -272,8 +278,12 @@ def compute_indicators(df: pd.DataFrame) -> dict[str, Any]:
         "high_52w": high_52w,
         "low_52w": low_52w,
         "ema_20": ema_20,
+        "ema_50": ema_50,
+        "ema_50_prev5": ema_50_prev5,
+        "ema_50_rising": ema_50_rising,
         "sma_50": sma_50,
         "sma_200": sma_200,
+        "return_10d_pct": return_10d_pct,
         "rsi_14": rsi_14,
         "atr_14": atr_14,
         "atr_pct": atr_pct,
@@ -731,6 +741,153 @@ def detect_multitimeframe_trendlines(
     return result
 
 
+def classify_nifty_regime(
+    nifty_close: float,
+    nifty_ema20: float,
+    nifty_ema50: float,
+    max_parallel_trades: int = 3,
+) -> tuple[str, int]:
+    """Classify Nifty 50 regime into BULLISH, PULLBACK, or BEARISH with effective slot cap."""
+    max_slots = max(0, int(max_parallel_trades))
+    if nifty_close < nifty_ema50:
+        return "BEARISH", 0
+    if nifty_close > nifty_ema20 and nifty_ema20 >= nifty_ema50:
+        return "BULLISH", max_slots
+    return "PULLBACK", min(2, max_slots)
+
+
+def compute_nifty50_regime_from_df(
+    df_nsei: pd.DataFrame,
+    max_parallel_trades: int = 3,
+    now_ist: datetime | None = None,
+    include_live: bool = False,
+) -> dict[str, Any]:
+    """Compute Nifty 50 (^NSEI) regime, EMAs, and 10D return from daily OHLCV."""
+    norm = _normalize_index(df_nsei.dropna(subset=["Close"]))
+    closed = drop_incomplete_daily_candle(norm, now_ist=now_ist, include_live=include_live)
+    close = closed["Close"].astype(float)
+    if len(close) < 2:
+        raise YahooFinanceFetchError("Insufficient ^NSEI daily bars for regime calculation.")
+
+    nifty_close = round(float(close.iloc[-1]), 2)
+    nifty_ema20 = round(float(close.ewm(span=20, adjust=False).mean().iloc[-1]), 2)
+    nifty_ema50 = round(float(close.ewm(span=50, adjust=False).mean().iloc[-1]), 2)
+    ref_10d = float(close.iloc[-11]) if len(close) >= 11 else float(close.iloc[0])
+    nifty_10d_return_pct = round(((nifty_close / ref_10d) - 1.0) * 100.0, 2) if ref_10d > 0 else 0.0
+    regime, effective_max_slots = classify_nifty_regime(
+        nifty_close, nifty_ema20, nifty_ema50, max_parallel_trades=max_parallel_trades
+    )
+
+    return {
+        "regime": regime,
+        "nifty_close": nifty_close,
+        "nifty_ema20": nifty_ema20,
+        "nifty_ema50": nifty_ema50,
+        "nifty_10d_return_pct": nifty_10d_return_pct,
+        "effective_max_slots": effective_max_slots,
+        "candle_date": closed.index[-1].strftime("%Y-%m-%d"),
+    }
+
+
+def fetch_nifty50_regime(
+    now_ist: datetime | None = None,
+    include_live: bool = False,
+    max_parallel_trades: int = 3,
+    df_nsei: pd.DataFrame | None = None,
+    max_retries: int = 3,
+) -> dict[str, Any]:
+    """Fetch ^NSEI 1y daily bars via yfinance and classify Nifty 50 market regime."""
+    if df_nsei is not None:
+        return compute_nifty50_regime_from_df(
+            df_nsei, max_parallel_trades=max_parallel_trades, now_ist=now_ist, include_live=include_live
+        )
+
+    last_err: Exception | None = None
+    for attempt in range(1, max_retries + 1):
+        try:
+            raw = yf.Ticker("^NSEI").history(period="1y", interval="1d", auto_adjust=True)
+            if raw is None or raw.empty:
+                raise YahooFinanceFetchError("Empty ^NSEI OHLCV response from Yahoo Finance.")
+            return compute_nifty50_regime_from_df(
+                raw, max_parallel_trades=max_parallel_trades, now_ist=now_ist, include_live=include_live
+            )
+        except Exception as exc:
+            last_err = exc
+            if attempt < max_retries:
+                time.sleep(1.5 * attempt)
+
+    print(f"[WARN] Could not fetch ^NSEI regime ({last_err}); defaulting to BULLISH.", flush=True)
+    return {
+        "regime": "BULLISH",
+        "nifty_close": 0.0,
+        "nifty_ema20": 0.0,
+        "nifty_ema50": 0.0,
+        "nifty_10d_return_pct": 0.0,
+        "effective_max_slots": max(0, int(max_parallel_trades)),
+        "candle_date": (now_ist or datetime.now(IST)).astimezone(IST).strftime("%Y-%m-%d"),
+        "error": str(last_err),
+    }
+
+
+def classify_trendline_pattern(
+    trendlines: dict[str, dict[str, Any] | None],
+    last_close: float,
+    df_daily: pd.DataFrame | None = None,
+) -> tuple[str, float]:
+    """Classify chart geometry using Daily (or Weekly) resistance & support normalized slopes."""
+    if last_close <= 0:
+        return "NONE", 0.0
+
+    res = trendlines.get("daily_resistance")
+    sup = trendlines.get("daily_support")
+    if res is None or sup is None:
+        res = trendlines.get("weekly_resistance")
+        sup = trendlines.get("weekly_support")
+    if res is None or sup is None:
+        return "NONE", 0.0
+
+    rel_res = float(res["slope_per_day"]) / last_close
+    rel_sup = float(sup["slope_per_day"]) / last_close
+    y_res = float(res["y_today"])
+    y_sup = float(sup["y_today"])
+
+    converging = (rel_res < rel_sup) and (y_res >= y_sup * 0.98)
+
+    # 1. Ascending Triangle: flat resistance, rising support
+    if converging and abs(rel_res) <= 0.0005 and rel_sup > 0.0005:
+        return "ASCENDING_TRIANGLE", 4.0
+
+    # 2. Descending Triangle: falling resistance, flat support
+    if converging and rel_res < -0.0005 and abs(rel_sup) <= 0.0005:
+        return "DESCENDING_TRIANGLE", -10.0
+
+    # 3. Symmetrical Triangle: falling resistance, rising support
+    if converging and rel_res < -0.0005 and rel_sup > 0.0005:
+        return "SYMMETRICAL_TRIANGLE", 2.0
+
+    # 4. Rising Wedge: rising resistance, steeper rising support
+    if converging and rel_res > 0.0 and rel_sup > rel_res:
+        return "RISING_WEDGE", -6.0
+
+    # 5. Bull Flag / Parallel Channel: parallel gentle pullback/channel after prior rally
+    is_parallel = abs(rel_res - rel_sup) <= 0.0004 and -0.0035 <= rel_res <= 0.0010 and y_res > y_sup
+    if is_parallel:
+        prior_rally = True
+        if df_daily is not None and len(df_daily) >= 30:
+            closes = df_daily["Close"].astype(float)
+            base_idx = -60 if len(closes) >= 60 else 0
+            anchor_end = -20 if len(closes) >= 60 else -10
+            prior_rally = float(closes.iloc[anchor_end]) > float(closes.iloc[base_idx]) * 1.04
+        if prior_rally:
+            return "BULL_CHANNEL", 2.5
+
+    # 6. Falling Wedge: falling resistance, gentler falling support (converging)
+    if converging and rel_res < -0.0005 and rel_sup < 0.0 and rel_sup > rel_res:
+        return "FALLING_WEDGE", 4.0
+
+    return "NONE", 0.0
+
+
 def detect_setup_events(
     df_daily: pd.DataFrame,
     indicators: dict[str, Any],
@@ -740,10 +897,13 @@ def detect_setup_events(
     close = indicators["last_close"]
     prev_close = indicators["prev_close"]
     vol_ratio = indicators["volume_vs_20d_avg"]
+    ema_50 = indicators.get("ema_50", indicators["sma_50"])
+    ema_50_rising = bool(indicators.get("ema_50_rising", True))
     sma_50 = indicators["sma_50"]
     sma_200 = indicators["sma_200"]
     rsi = indicators["rsi_14"]
     is_green = indicators["is_green"]
+    medium_uptrend = (ema_50 is not None and ema_50 > 0 and close > ema_50 and ema_50_rising)
 
     events: list[dict[str, Any]] = []
     tail_25 = df_daily.tail(25)
@@ -771,8 +931,8 @@ def detect_setup_events(
                     "note": f"Broke above {line['timeframe']} resistance (₹{y_today:,.2f}, +{pct_above:.2f}%) on {vol_ratio:.2f}x vol.",
                 })
 
-            # 2. RETEST: Broke above resistance in last 15 sessions & currently within ±1.8%
-            if abs(pct_above) <= 1.8 and len(tail_25) >= 16:
+            # 2. RETEST: Broke above resistance in last 15 sessions & currently within ±1.8% (require medium uptrend)
+            if medium_uptrend and abs(pct_above) <= 1.8 and len(tail_25) >= 16:
                 proj = np.array([project_line_at(line, ts) for ts in tail_25.index], dtype=float)
                 closes_25 = tail_25["Close"].to_numpy(dtype=float)
                 had_prior_below = bool(np.any(closes_25[:-1] < proj[:-1] * 0.998))
@@ -793,11 +953,12 @@ def detect_setup_events(
                     })
 
         elif line["kind"] == "support" and line["timeframe"] in ("Weekly", "Daily"):
-            # 3. SUPPORT_BOUNCE: Above 200 SMA, within +2% of rising Weekly/Daily support, green close, RSI 42-66
+            # 3. SUPPORT_BOUNCE: Above 200 SMA & rising 50 EMA, within +2% of rising Weekly/Daily support, green close, RSI 42-66
             pct_above = ((close - y_today) / y_today) * 100.0
             rising_or_flat = line["slope_per_day"] >= -0.0004 * close
             if (
-                sma_200 is not None
+                medium_uptrend
+                and sma_200 is not None
                 and close > sma_200
                 and is_green
                 and 42.0 <= rsi <= 66.0
@@ -814,8 +975,8 @@ def detect_setup_events(
                     "note": f"Green bounce off {line['timeframe']} support (₹{y_today:,.2f}, +{pct_above:.2f}%) with RSI {rsi:.1f}.",
                 })
 
-    # Also check 50 SMA SUPPORT_BOUNCE if above 200 SMA, green close, RSI 42-66
-    if sma_200 is not None and close > sma_200 and is_green and 42.0 <= rsi <= 66.0:
+    # Also check 50 SMA SUPPORT_BOUNCE if above 200 SMA & rising 50 EMA, green close, RSI 42-66
+    if medium_uptrend and sma_200 is not None and close > sma_200 and is_green and 42.0 <= rsi <= 66.0:
         pct_sma50 = ((close - sma_50) / sma_50) * 100.0 if sma_50 > 0 else 999.0
         if 0.0 <= pct_sma50 <= 2.0:
             events.append({
@@ -919,17 +1080,22 @@ def compute_trade_levels(
     if entry_2 <= entry_1:
         entry_2 = round_tick(entry_1 + max(0.5 * atr, 0.10))
 
-    # SL 1 (Initial Stop Loss below Entry 1)
+    # SL 1 (Initial Stop Loss below Entry 1, enforcing >= max(1.25 * atr_14, 2.5% * entry_1))
     man_sl1 = _override(ovr, "sl_1")
     if man_sl1 is not None:
         sl_1 = man_sl1
     else:
+        min_stop_dist = max(1.25 * atr, 0.025 * entry_1)
         structural_sl = daily_support - 0.45 * atr
-        atr_floor = entry_1 - 2.0 * atr
-        atr_cap = entry_1 - 1.15 * atr
-        sl_1 = round_tick(max(0.05, min(atr_cap, max(atr_floor, structural_sl))))
+        atr_cap = entry_1 - min_stop_dist
+        atr_floor = entry_1 - max(2.0 * atr, min_stop_dist)
+        raw_sl1 = min(atr_cap, max(atr_floor, structural_sl))
+        floored_sl1 = math.floor((raw_sl1 + 1e-9) / NSE_TICK_SIZE) * NSE_TICK_SIZE
+        sl_1 = round(max(NSE_TICK_SIZE, floored_sl1), 2)
+        if entry_1 - sl_1 < min_stop_dist - 1e-6:
+            sl_1 = round(max(NSE_TICK_SIZE, sl_1 - NSE_TICK_SIZE), 2)
     if sl_1 >= entry_1:
-        sl_1 = round_tick(max(0.05, entry_1 - max(atr, 0.10)))
+        sl_1 = round_tick(max(0.05, entry_1 - max(atr, 0.025 * entry_1, 0.10)))
 
     # SL 2 (Trailing Stop Loss after Entry 2 fills)
     man_sl2 = _override(ovr, "sl_2")
@@ -1248,9 +1414,11 @@ def compute_position_sizing(
             if ev["capital_deployed"] <= capital_inr and ev["worst_case_net_loss"] <= max_net_risk_inr:
                 has_both = 1 if q2 >= 1 else 0
                 total_q = q1 + q2
-                is_balanced = 1 if (has_both and min(q1, q2) >= max(1, int(0.35 * total_q))) else 0
-                balance_score = -abs(q1 - q2)
-                score = (is_balanced, has_both, total_q, balance_score)
+                t1_cap_share = (q1 * e1) / ev["capital_deployed"] if ev["capital_deployed"] > 0 else 0.0
+                # Prefer 60% T1 / 40% T2 capital allocation (reduces flat CDSL DP fee drag per T1 delivery)
+                is_target_split = 1 if (has_both and 0.45 <= t1_cap_share <= 0.72 and q1 >= q2) else 0
+                split_closeness = -int(round(abs(t1_cap_share - 0.60) * 1000))
+                score = (is_target_split, has_both, total_q, split_closeness)
                 if score > best_score:
                     best_score = score
                     best_pair = (q1, q2)
@@ -1362,6 +1530,8 @@ def score_candidate(
     indicators: dict[str, Any],
     sizing: dict[str, Any],
     events: list[dict[str, Any]],
+    pattern_score_delta: float = 0.0,
+    rs_outperforms: bool = False,
 ) -> tuple[float, float]:
     """Score a stock (0-100) and return (score, best_estimated_rr)."""
     close = indicators["last_close"]
@@ -1407,7 +1577,9 @@ def score_candidate(
     # 5. Risk:Reward >= 1.8 (up to 10 pts)
     rr_pts = min(10.0, max(0.0, ((best_rr - 1.5) / 3.0) * 10.0)) if best_rr >= 1.8 else 0.0
 
-    total = round(min(100.0, event_pts + align_pts + vol_pts + rsi_pts + rr_pts), 1)
+    rs_pts = 3.0 if rs_outperforms else 0.0
+    raw_total = event_pts + align_pts + vol_pts + rsi_pts + rr_pts + rs_pts + float(pattern_score_delta)
+    total = round(max(0.0, min(100.0, raw_total)), 1)
     return total, round(best_rr, 2)
 
 
@@ -1433,10 +1605,22 @@ def run_stage1_scan(
     previous_swing_plan_path: Path | None = None,
     now_ist: datetime | None = None,
     include_live: bool = False,
+    df_nsei: pd.DataFrame | None = None,
+    max_parallel_trades: int | None = None,
 ) -> dict[str, Any]:
     """Run Stage 1 Nifty 100 multi-timeframe trendline scan and shortlist top candidates."""
     cfg = load_config(config_path)
     universe = load_nifty100_universe(nifty100_path)
+
+    if max_parallel_trades is None:
+        funds_path = ROOT_DIR / "data" / "paper_funds.json"
+        if funds_path.is_file():
+            try:
+                max_parallel_trades = int(json.loads(funds_path.read_text(encoding="utf-8")).get("max_parallel_trades", 3))
+            except Exception:
+                max_parallel_trades = 3
+        else:
+            max_parallel_trades = 3
 
     meta_by_ticker: dict[str, dict[str, str]] = {item["ticker"]: item for item in universe}
     pinned_set = set(cfg["pinned_watchlist"])
@@ -1454,6 +1638,21 @@ def run_stage1_scan(
     print(f"[Stage 1] Downloading 10y daily OHLCV for {len(all_tickers)} symbols...", flush=True)
     ohlcv_map = fetch_bulk_ohlcv(all_tickers, period="10y")
     print(f"[Stage 1] Fetched valid 10y OHLCV for {len(ohlcv_map)}/{len(all_tickers)} symbols.", flush=True)
+
+    market_regime = fetch_nifty50_regime(
+        now_ist=now_ist,
+        include_live=include_live,
+        max_parallel_trades=max_parallel_trades,
+        df_nsei=df_nsei,
+    )
+    nifty_10d_ret = float(market_regime.get("nifty_10d_return_pct", 0.0))
+    print(
+        f"[Stage 1] Market Regime (^NSEI): {market_regime['regime']} | "
+        f"Close ₹{market_regime['nifty_close']:,.2f} | EMA20 ₹{market_regime['nifty_ema20']:,.2f} | "
+        f"EMA50 ₹{market_regime['nifty_ema50']:,.2f} | 10D {nifty_10d_ret:+.2f}% | "
+        f"Slots={market_regime['effective_max_slots']}/{max_parallel_trades}",
+        flush=True,
+    )
 
     state_data = load_trendlines_state(trendlines_state_path) if trendlines_state_path is not None else {"locks": {}}
     locks_map: dict[str, Any] = dict(state_data.get("locks", {}))
@@ -1474,6 +1673,10 @@ def run_stage1_scan(
         symbol = meta_by_ticker[ticker]["symbol"]
         updated_sym_locks: dict[str, Any] = {}
         indicators = compute_indicators(df_daily)
+        rs_outperforms = bool(indicators["return_10d_pct"] > nifty_10d_ret)
+        indicators["nifty_10d_return_pct"] = nifty_10d_ret
+        indicators["rs_outperforms_nifty"] = rs_outperforms
+
         trendlines = detect_multitimeframe_trendlines(
             df_daily,
             now_ist=now_ist,
@@ -1483,12 +1686,23 @@ def run_stage1_scan(
         )
         if updated_sym_locks:
             locks_map[symbol] = updated_sym_locks
+        pattern_tag, pattern_score_delta = classify_trendline_pattern(
+            trendlines,
+            indicators["last_close"],
+            df_daily=df_daily,
+        )
         events = detect_setup_events(df_daily, indicators, trendlines)
         overrides = cfg["optional_levels"].get(ticker, {})
         levels = compute_trade_levels(indicators, trendlines, events, overrides=overrides)
         sizing = compute_position_sizing(levels, cfg["capital_inr"], cfg["max_net_risk_inr"], cfg["broker"])
         gtt_orders = compute_gtt_orders(levels, sizing)
-        score, best_rr = score_candidate(indicators, sizing, events)
+        score, best_rr = score_candidate(
+            indicators,
+            sizing,
+            events,
+            pattern_score_delta=pattern_score_delta,
+            rs_outperforms=rs_outperforms,
+        )
 
         has_qty = (
             sizing["two_tranche"]["total_qty"] >= 1
@@ -1516,6 +1730,8 @@ def run_stage1_scan(
             "industry": meta_by_ticker[ticker]["industry"],
             "is_pinned": is_pinned,
             "continuity_bonus": continuity_bonus,
+            "pattern_tag": pattern_tag,
+            "pattern_score_delta": pattern_score_delta,
             "swing_score": score,
             "best_rr": best_rr,
             "primary_setup": events[0]["setup_type"] if events else "PINNED_WATCH",
@@ -1563,6 +1779,7 @@ def run_stage1_scan(
 
     return {
         "config": cfg,
+        "market_regime": market_regime,
         "total_scanned": len(all_tickers),
         "ohlcv_fetched": len(ohlcv_map),
         "qualifying_count": len(qualifying),

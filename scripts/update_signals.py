@@ -64,7 +64,31 @@ GEMINI_MODEL = PRIMARY_MODEL
 GEMINI_FALLBACK_MODELS = (FALLBACK_MODEL,)
 SUPPORTED_GEMINI4_THINKING_LEVELS = ("low", "medium", "high")
 DAILY_QUOTA_MARKERS = ("perday", "requestsperday", "generaterequestsperday", "daily", "per day")
-INTER_CALL_SLEEP_SECONDS = 8.0
+INTER_CALL_SLEEP_SECONDS = 4.0
+
+CHART_PATTERN_ENUM = [
+    "Ascending Triangle",
+    "Falling Wedge",
+    "Symmetrical Triangle",
+    "Bull Flag / Channel",
+    "Inverse H&S",
+    "Cup & Handle",
+    "Double Bottom",
+    "Head & Shoulders",
+    "Double Top",
+    "Descending Triangle",
+    "Rising Wedge",
+    "None",
+]
+BEARISH_VETO_PATTERNS = {"Head & Shoulders", "Double Top", "Descending Triangle", "Rising Wedge"}
+PATTERN_TAG_TO_LABEL = {
+    "ASCENDING_TRIANGLE": "Ascending Triangle",
+    "FALLING_WEDGE": "Falling Wedge",
+    "SYMMETRICAL_TRIANGLE": "Symmetrical Triangle",
+    "BULL_CHANNEL": "Bull Flag / Channel",
+    "DESCENDING_TRIANGLE": "Descending Triangle",
+    "RISING_WEDGE": "Rising Wedge",
+}
 
 
 class ExecutionStyleAudit(BaseModel):
@@ -82,8 +106,25 @@ class ChartVisualAudit(BaseModel):
     verdict: Literal["READY NOW", "WAIT FOR PULLBACK", "WAIT FOR BREAKOUT", "AVOID"] = Field(
         description="Actionable readiness verdict after inspecting both the chart and quant metrics."
     )
+    chart_pattern: Literal[
+        "Ascending Triangle",
+        "Falling Wedge",
+        "Symmetrical Triangle",
+        "Bull Flag / Channel",
+        "Inverse H&S",
+        "Cup & Handle",
+        "Double Bottom",
+        "Head & Shoulders",
+        "Double Top",
+        "Descending Triangle",
+        "Rising Wedge",
+        "None",
+    ] = Field(
+        default="None",
+        description="Dominant classical chart pattern visible on the 180-day candlestick chart.",
+    )
     verdict_reason: str = Field(
-        description="1 clear sentence explaining specifically why this stock received its verdict, citing the trigger condition, trendline touch/breakout, and volume or chart quality."
+        description="1 clear sentence explaining specifically why this stock received its verdict, citing the trigger condition, trendline touch/breakout, pattern quality, and volume."
     )
     trendline_audit: str = Field(
         description="1-2 line visual assessment of the plotted Red (Monthly), Purple (Weekly), and Blue (Daily) trendlines, wick rejections, or false-breakout signs."
@@ -233,13 +274,40 @@ def render_trendline_chart(candidate: dict[str, Any], charts_dir: Path) -> Path:
     return out_path
 
 
+def _apply_bearish_pattern_veto(data: dict[str, Any]) -> dict[str, Any]:
+    """Ensure bearish chart patterns never pass through as READY NOW."""
+    pattern = str(data.get("chart_pattern") or "None").strip()
+    if pattern not in CHART_PATTERN_ENUM:
+        pattern = "None"
+    data["chart_pattern"] = pattern
+
+    verdict = str(data.get("verdict") or "AVOID").strip().upper()
+    if verdict == "SKIP":
+        verdict = "AVOID"
+    if verdict == "READY NOW" and pattern in BEARISH_VETO_PATTERNS:
+        verdict = "AVOID"
+        reason = str(data.get("verdict_reason") or "").strip()
+        prefix = f"Bearish pattern veto ({pattern}):"
+        if not reason.startswith("Bearish pattern veto"):
+            data["verdict_reason"] = f"{prefix} {reason}".strip()
+    data["verdict"] = verdict
+    return data
+
+
 def _fallback_visual_audit(candidate: dict[str, Any], reason: str) -> dict[str, Any]:
     ind = candidate["indicators"]
     lvl = candidate["levels"]
     setup = candidate["primary_setup"]
     vol = ind["volume_vs_20d_avg"]
+    pattern_tag = str(candidate.get("pattern_tag") or "")
+    chart_pattern = PATTERN_TAG_TO_LABEL.get(pattern_tag, "None")
 
-    if setup == "BREAKOUT" and vol >= 1.25:
+    if chart_pattern in BEARISH_VETO_PATTERNS:
+        verdict = "AVOID"
+        verdict_reason = (
+            f"Bearish pattern veto ({chart_pattern}): downgraded setup near ₹{ind['last_close']:,.2f} to AVOID."
+        )
+    elif setup == "BREAKOUT" and vol >= 1.25:
         verdict = "READY NOW"
         verdict_reason = (
             f"Classified READY NOW because price broke above resistance near ₹{ind['last_close']:,.2f} "
@@ -259,13 +327,14 @@ def _fallback_visual_audit(candidate: dict[str, Any], reason: str) -> dict[str, 
 
     return {
         "verdict": verdict,
+        "chart_pattern": chart_pattern,
         "verdict_reason": verdict_reason,
         "trendline_audit": f"Algorithmic non-body-cutting Red/Purple/Blue lines rendered cleanly ({reason}).",
         "rationale": [
             f"{setup} detected near ₹{ind['last_close']:,.2f} with RSI(14) at {ind['rsi_14']:.1f} and {vol:.2f}x 20D volume.",
             f"Two-Tranche Entry 1 at ₹{lvl['entry_1']:,.2f} / Entry 2 at ₹{lvl['entry_2']:,.2f} targets ₹{lvl['target_2']:,.2f} (R:R {candidate['best_rr']:.2f}x).",
         ],
-        "time_stop_rule": f"Exit if trade fails to progress toward Target 1 within 10 trading days or closes below SL 1 (₹{lvl['sl_1']:,.2f}).",
+        "time_stop_rule": f"Evaluate EOD time-stop after 10–12 trading sessions if Entry 2 has not triggered or close falls below SL 1 (₹{lvl['sl_1']:,.2f}).",
         "execution_styles": {
             "two_tranche": {
                 "win_rate_band": "48%–56%",
@@ -491,6 +560,7 @@ def _classify_gemini_error(exc: Exception) -> dict[str, Any]:
         or bool(re.search(r"\bday\b", message or "", re.IGNORECASE))
     )
     retry_delay = _extract_retry_delay_seconds(exc, full_text)
+    raw_error = f"{type(exc).__name__}: {exc}".strip().replace("\n", " ")
     summary = (message or str(exc)).strip().replace("\n", " ")[:240]
 
     return {
@@ -500,6 +570,7 @@ def _classify_gemini_error(exc: Exception) -> dict[str, Any]:
         "is_daily_quota": is_daily_quota,
         "retry_delay": retry_delay,
         "summary": summary,
+        "raw_error": raw_error[:500],
     }
 
 
@@ -522,7 +593,7 @@ def call_gemini_with_daily_fallback(
     safe_thinking = thinking_level if thinking_level in SUPPORTED_GEMINI4_THINKING_LEVELS else "low"
 
     def _invoke_model(model_name: str) -> dict[str, Any]:
-        # Remove temperature=0.2 so models use native deterministic-friendly defaults; never mix thinking_level & thinking_budget
+        # Keep temperature omitted on both models; only send thinking_level to gemini-4-hydrogen (never to gemini-3.5-flash-lite).
         gen_cfg: dict[str, Any] = {}
         if model_name == active_tracker.primary_model:
             gen_cfg["thinking_level"] = safe_thinking
@@ -549,7 +620,7 @@ def call_gemini_with_daily_fallback(
         parsed = ChartVisualAudit.model_validate_json(interaction.output_text)
         data = parsed.model_dump()
         data["rationale"] = list(data["rationale"])[:2]
-        return data
+        return _apply_bearish_pattern_veto(data)
 
     def _graceful_skip(reason: str) -> tuple[dict[str, Any], str]:
         if candidate is not None:
@@ -568,7 +639,7 @@ def call_gemini_with_daily_fallback(
             except Exception as exc:
                 info = _classify_gemini_error(exc)
                 print(
-                    f"  [{symbol} / {active_tracker.primary_model}] {info['summary'][:200]}",
+                    f"  [{symbol} / {active_tracker.primary_model}] {info['raw_error']}",
                     flush=True,
                 )
                 if info["is_daily_quota"]:
@@ -599,7 +670,8 @@ def call_gemini_with_daily_fallback(
                     active_tracker.mark_hydrogen_exhausted(warn_msg)
                     break
 
-                # Case C: Non-quota errors (500/503/network/parse) retry briefly on active model; never trip RPD fallback
+                # Case C: Non-quota errors (500/503/network/parse) retry briefly on primary model;
+                # if retries fail, try fallback model for THIS stock without tripping the daily RPD breaker.
                 if server_retries < len(server_backoffs):
                     delay = server_backoffs[server_retries]
                     server_retries += 1
@@ -607,14 +679,14 @@ def call_gemini_with_daily_fallback(
                     continue
 
                 print(
-                    f"  [WARN] {active_tracker.primary_model} failed with non-quota error for {symbol}; "
-                    f"skipping AI audit without tripping daily fallback.",
+                    f"  [WARN] {active_tracker.primary_model} failed with non-quota error for {symbol} "
+                    f"({info['raw_error']}); falling back to {active_tracker.fallback_model} for this stock "
+                    f"without tripping daily fallback.",
                     flush=True,
                 )
-                active_tracker.fallback_failures += 1
-                return _graceful_skip(f"{active_tracker.primary_model} non-quota error: {info['summary'][:120]}")
+                break
 
-    # Phase 2: Daily quota fallback model (gemini-3.5-flash-lite)
+    # Phase 2: Fallback model (gemini-3.5-flash-lite)
     fb_rpm_retries = 0
     fb_server_retries = 0
     last_fb_summary = active_tracker.fallback_reason or "fallback failed"
@@ -625,9 +697,9 @@ def call_gemini_with_daily_fallback(
             return data, active_tracker.fallback_model
         except Exception as exc:
             info = _classify_gemini_error(exc)
-            last_fb_summary = info["summary"]
+            last_fb_summary = info["raw_error"]
             print(
-                f"  [{symbol} / {active_tracker.fallback_model}] {info['summary'][:200]}",
+                f"  [{symbol} / {active_tracker.fallback_model}] {info['raw_error']}",
                 flush=True,
             )
             if info["is_daily_quota"]:
@@ -706,6 +778,7 @@ def run_gemini_visual_audit(
         "name": candidate["name"],
         "industry": candidate["industry"],
         "primary_setup": candidate["primary_setup"],
+        "pattern_tag": candidate.get("pattern_tag", "NONE"),
         "swing_score": candidate["swing_score"],
         "setup_events": candidate["setup_events"],
         "trendlines": tl_summary,
@@ -729,32 +802,48 @@ def run_gemini_visual_audit(
         "Inspect the attached 180-day candlestick chart (Red=Monthly S/R, Purple=Weekly S/R, Blue=Daily S/R, Amber=20 EMA, White=50 SMA) "
         "alongside the deterministic Python quant JSON. "
         "Do NOT recalculate or alter any prices, quantities, or charges.\n\n"
-        "Apply this strict binary evaluation checklist before assigning `verdict`:\n"
+        "First classify `chart_pattern` into exactly one enum value from:\n"
+        "['Ascending Triangle', 'Falling Wedge', 'Symmetrical Triangle', 'Bull Flag / Channel', "
+        "'Inverse H&S', 'Cup & Handle', 'Double Bottom', 'Head & Shoulders', 'Double Top', "
+        "'Descending Triangle', 'Rising Wedge', 'None'].\n\n"
+        "BEARISH PATTERN VETO RULE (CRITICAL):\n"
+        "- If the chart clearly displays a bearish pattern (`Head & Shoulders`, `Double Top`, "
+        "`Descending Triangle`, or `Rising Wedge`) near resistance or pressing against horizontal support, "
+        "VETO `READY NOW` and downgrade `verdict` to `AVOID` (skip) — or `WAIT FOR BREAKOUT` ONLY "
+        "for an unbroken `Descending Triangle` or `Rising Wedge` awaiting a decisive upside breakout.\n\n"
+        "Apply this strict 4-gate evaluation checklist before assigning `verdict`:\n"
         "1. Structure Gate: Are at least 2 multi-timeframe trendline anchors genuinely respected without repeated candle-body slicing?\n"
-        "2. Supply/Rejection Gate: Is there NO heavy upper-wick supply rejection blocking immediate upside?\n"
+        "2. Supply/Pattern Gate: Is there NO bearish reversal/continuation pattern (`Head & Shoulders`, `Double Top`, `Descending Triangle`, `Rising Wedge`) AND NO heavy upper-wick supply rejection blocking upside?\n"
         "3. Actionability Gate: Does price match the trigger right now (BREAKOUT 0..+3% with >=1.25x volume, RETEST within ±1.8%, or SUPPORT_BOUNCE green candle with RSI 42–66)?\n"
         "4. Risk-Reward Gate: Is visual & computed R:R cleanly >= 1.8?\n\n"
         "Decision mapping (choose one exact enum value):\n"
-        "- READY NOW: Passes ALL 4 gates cleanly right now.\n"
-        "- WAIT FOR BREAKOUT: Passes Gate 1 & 4, coiled just below resistance awaiting breakout close + volume.\n"
+        "- READY NOW: Passes ALL 4 gates cleanly right now (never choose READY NOW if a bearish pattern is present).\n"
+        "- WAIT FOR BREAKOUT: Passes Gate 1 & 4, coiled just below resistance (or unbroken Descending Triangle / Rising Wedge) awaiting breakout close + volume.\n"
         "- WAIT FOR PULLBACK: Passes Gate 1 & 4, but extended above support or showing mild profit-taking needing a dip.\n"
-        "- AVOID: Fails Gate 1, 2, or 4 (skip this setup: sloppy lines, heavy upper-wick rejection, or weak R:R)."
+        "- AVOID: Fails Gate 1, 2 (bearish pattern / supply rejection), or 4 (skip this setup)."
     )
 
     prompt = (
-        "Audit the attached chart against the 4-gate checklist and deterministic setup metrics, then return strict JSON.\n\n"
+        "Audit the attached chart for classical chart patterns and the 4-gate checklist, then return strict JSON.\n\n"
         f"Quant Metrics:\n{json.dumps(quant_payload, indent=2)}\n\n"
-        "Always populate `verdict` with one of ['READY NOW', 'WAIT FOR BREAKOUT', 'WAIT FOR PULLBACK', 'AVOID'] "
-        "and `verdict_reason` with a concrete 1-sentence justification citing which checklist gates passed or failed."
+        "Always populate `chart_pattern`, `verdict` in ['READY NOW', 'WAIT FOR BREAKOUT', 'WAIT FOR PULLBACK', 'AVOID'], "
+        "and `verdict_reason` with a concrete 1-sentence justification citing the pattern and which checklist gates passed or failed."
     )
 
     audit_schema = ChartVisualAudit.model_json_schema()
-    if isinstance(audit_schema.get("properties"), dict) and "verdict" in audit_schema["properties"]:
-        audit_schema["properties"]["verdict"] = {
-            "type": "string",
-            "enum": ["READY NOW", "WAIT FOR BREAKOUT", "WAIT FOR PULLBACK", "AVOID"],
-            "description": "Strict readiness verdict enum from the 4-gate visual checklist.",
-        }
+    if isinstance(audit_schema.get("properties"), dict):
+        if "verdict" in audit_schema["properties"]:
+            audit_schema["properties"]["verdict"] = {
+                "type": "string",
+                "enum": ["READY NOW", "WAIT FOR BREAKOUT", "WAIT FOR PULLBACK", "AVOID"],
+                "description": "Strict readiness verdict enum from the 4-gate visual checklist.",
+            }
+        if "chart_pattern" in audit_schema["properties"]:
+            audit_schema["properties"]["chart_pattern"] = {
+                "type": "string",
+                "enum": CHART_PATTERN_ENUM,
+                "description": "Dominant classical chart pattern visible on the 180-day chart.",
+            }
 
     return call_gemini_with_daily_fallback(
         client=client,
@@ -899,6 +988,7 @@ def run_pipeline(
             "generated_at_iso": now_ist.isoformat(timespec="seconds"),
             "model": ", ".join(sorted(models_used)) if models_used else PRIMARY_MODEL,
             "gemini_summary": tracker.summary_dict(),
+            "market_regime": stage1.get("market_regime"),
             "capital_inr": cfg["capital_inr"],
             "max_net_risk_inr": cfg["max_net_risk_inr"],
             "broker": cfg["broker"],
@@ -917,6 +1007,7 @@ def run_pipeline(
                 "setup_counts": stage1["setup_counts"],
             },
         },
+        "market_regime": stage1.get("market_regime"),
         "stocks": stocks_out,
     }
 

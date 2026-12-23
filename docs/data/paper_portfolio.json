@@ -13,8 +13,8 @@
     "realized_pnl_net_inr": -881.95,
     "unrealized_pnl_inr": -62.7,
     "open_positions_count": 3,
-    "max_parallel_trades": 4,
-    "max_per_sector": 2,
+    "max_parallel_trades": 3,
+    "max_per_sector": 1,
     "sector_counts": {
       "BANKING": 2,
       "FINANCIAL_SERVICES": 1
@@ -22,7 +22,7 @@
     "reinvest_realized_pnl": false
   },
   "scanner_rules": {
-    "capital_inr": 10000.0,
+    "capital_inr": 13300.0,
     "max_net_risk_inr": 500.0,
     "broker": "Zerodha",
     "data_provider": "yfinance"

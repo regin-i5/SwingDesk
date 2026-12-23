@@ -161,14 +161,14 @@ class TestPaperTrader(unittest.TestCase):
             ]
             paths = self._setup_workspace(tmp, stocks, initial_funds=6000, max_parallel=1)
             df_one = _make_5m_df([
-                ("2026-12-14 09:35:00", 101.0, 101.5, 99.5, 100.5),
+                ("2026-12-14 09:35:00", 100.5, 101.5, 99.5, 101.0),
                 ("2026-12-14 10:15:00", 105.0, 107.0, 104.5, 106.5),
             ])
             df_two = _make_5m_df([
-                ("2026-12-14 09:40:00", 101.0, 101.5, 99.5, 100.5),
+                ("2026-12-14 09:40:00", 100.5, 101.5, 99.5, 101.0),
             ])
             df_three = _make_5m_df([
-                ("2026-12-14 09:45:00", 101.0, 101.5, 99.5, 100.5),
+                ("2026-12-14 09:45:00", 100.5, 101.5, 99.5, 101.0),
             ])
             provider = MockMarketDataProvider({"ONE.NS": df_one, "TWO.NS": df_two, "THREE.NS": df_three})
             now = datetime(2026, 12, 14, 10, 35, tzinfo=IST)
@@ -185,29 +185,35 @@ class TestPaperTrader(unittest.TestCase):
                 port2 = pt.run_paper_trader(*paths2, provider=MockMarketDataProvider({"BIG.NS": df_two}), now_ist=now, **self._log_kwargs(tmp2))
                 self.assertEqual(port2["order_history"][-1]["action"], "REJECTED_INSUFFICIENT_FUNDS")
 
-    def test_7_session_timestop_and_dry_run(self) -> None:
+    def test_10_session_eod_timestop_and_dry_run(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             stocks = [_sample_stock("TIME", e1=100.0, e2=110.0, sl1=95.0, sl2=101.0, t2=125.0, q1=40, q2=40)]
             paths = self._setup_workspace(tmp, stocks)
-            rows = [("2026-12-14 09:35:00", 101.0, 102.0, 99.5, 100.5)]
-            # Add 7 subsequent trading sessions below Entry 2 and above SL 1
-            for d in ("15", "16", "17", "18", "21", "22", "23"):
-                rows.append((f"2026-12-{d} 15:20:00", 102.0, 104.0, 101.0, 103.0))
+            rows = [("2026-12-14 09:35:00", 100.5, 102.0, 99.5, 101.0)]
+            # Sessions 1..9 must NOT trigger time-stop even if underwater at 15:20
+            for d in ("15", "16", "17", "18", "21", "22", "23", "24", "28"):
+                rows.append((f"2026-12-{d} 15:20:00", 99.0, 99.5, 98.0, 98.5))
+            # Session 10 morning (09:30) must NOT trigger time-stop; only 15:15+ EOD when underwater (< 0.995 * avg)
+            rows.append(("2026-12-29 09:30:00", 98.5, 99.0, 98.0, 98.5))
+            rows.append(("2026-12-29 15:20:00", 98.5, 99.0, 98.0, 98.5))
             df = _make_5m_df(rows)
             provider = MockMarketDataProvider({"TIME.NS": df})
-            now = datetime(2026, 12, 23, 15, 35, tzinfo=IST)
+            now = datetime(2026, 12, 29, 15, 35, tzinfo=IST)
 
             # Dry run should not create portfolio_path
             port_dry = pt.run_paper_trader(*paths, provider=provider, now_ist=now, dry_run=True)
             self.assertFalse(paths[4].exists())
+            self.assertEqual(len(port_dry["closed_trades"]), 1)
             self.assertEqual(port_dry["closed_trades"][0]["exit_reason"], "SELL_TIMESTOP")
+            self.assertEqual(port_dry["closed_trades"][0]["exit_timestamp_ist"], "2026-12-29T15:20:00+05:30")
+            self.assertEqual(port_dry["closed_trades"][0]["sessions_held"], 10)
 
     def test_profit_vault_separation_vs_reinvest_toggle(self) -> None:
         # Target 2 profit ~ +₹680 net on 50 shares * (114.60 - 100.00) - charges (~₹50) = +₹680
         with tempfile.TemporaryDirectory() as tmp:
             stocks = [_sample_stock("VAULT", e1=100.0, e2=106.0, sl1=95.0, sl2=101.0, t2=114.60, q1=50, q2=0, setup="RETEST")]
             df = _make_5m_df([
-                ("2026-12-14 09:35:00", 101.0, 102.0, 99.5, 101.0),
+                ("2026-12-14 09:35:00", 100.1, 102.0, 99.5, 100.2),
                 ("2026-12-14 11:15:00", 112.0, 115.0, 111.5, 114.6),
             ])
             provider = MockMarketDataProvider({"VAULT.NS": df})
@@ -282,7 +288,7 @@ class TestPaperTrader(unittest.TestCase):
                 ("2026-12-14 09:35:00", 167.5, 168.5, 167.20, 168.00),
             ])
             df_poor = _make_5m_df([
-                ("2026-12-14 09:35:00", 101.0, 102.0, 99.50, 100.50),
+                ("2026-12-14 09:35:00", 100.50, 102.0, 99.50, 101.00),
             ])
             provider = MockMarketDataProvider({"EARLY.NS": df_early, "POOR.NS": df_poor})
             now = datetime(2026, 12, 14, 10, 35, tzinfo=IST)
@@ -303,7 +309,7 @@ class TestPaperTrader(unittest.TestCase):
             def get_intraday_5m(self, symbol: str, lookback_days: int = 5) -> pd.DataFrame:
                 if symbol == "BAD.NS":
                     raise RuntimeError("Simulated Yahoo timeout")
-                return _make_5m_df([("2026-12-14 09:35:00", 101.0, 102.0, 99.5, 101.0)])
+                return _make_5m_df([("2026-12-14 09:35:00", 100.5, 102.0, 99.5, 101.0)])
 
         with tempfile.TemporaryDirectory() as tmp:
             stocks = [
@@ -385,24 +391,27 @@ class TestPaperTrader(unittest.TestCase):
                 _sample_stock("HDFCLIFE", e1=600.0, e2=615.0, sl1=575.0, sl2=595.0, t2=660.0, q1=8, q2=8),
             ]
             paths = self._setup_workspace(tmp, stocks, initial_funds=60000, max_parallel=4)
+            f_cfg = json.loads(paths[2].read_text(encoding="utf-8"))
+            f_cfg["max_per_sector"] = 2
+            paths[2].write_text(json.dumps(f_cfg), encoding="utf-8")
             log_kw = self._log_kwargs(tmp)
 
-            df_m = _make_5m_df([("2026-12-16 09:30:00", 168.9, 169.5, 168.5, 169.1), ("2026-12-16 12:15:00", 169.5, 170.0, 169.0, 169.8), ("2026-12-16 12:20:00", 169.8, 170.2, 169.4, 170.0)])
-            df_t = _make_5m_df([("2026-12-16 09:30:00", 959.0, 962.0, 958.0, 960.5), ("2026-12-16 12:15:00", 960.0, 962.0, 959.0, 961.0), ("2026-12-16 12:20:00", 961.0, 963.0, 960.0, 962.0)])
-            df_i = _make_5m_df([("2026-12-16 09:30:00", 1159.0, 1162.0, 1158.0, 1160.5), ("2026-12-16 12:15:00", 1160.0, 1163.0, 1159.0, 1161.0), ("2026-12-16 12:20:00", 1161.0, 1164.0, 1160.0, 1162.0)])
-            df_w = _make_5m_df([("2026-12-16 09:30:00", 195.8, 196.2, 195.5, 195.9), ("2026-12-16 12:15:00", 190.5, 190.6, 189.8, 189.9), ("2026-12-16 12:20:00", 189.9, 190.0, 189.5, 189.6)])
-            df_lt = _make_5m_df([("2026-12-16 09:30:00", 4280.0, 4295.0, 4278.0, 4294.1), ("2026-12-16 12:15:00", 4300.0, 4310.0, 4298.0, 4305.0), ("2026-12-16 12:20:00", 4305.0, 4315.0, 4302.0, 4310.0)])
-            df_h = _make_5m_df([("2026-12-16 09:30:00", 605.0, 608.0, 604.0, 606.0), ("2026-12-16 12:15:00", 603.0, 604.0, 601.5, 602.0), ("2026-12-16 12:20:00", 601.0, 602.0, 599.0, 600.5)])
+            df_m = _make_5m_df([("2026-12-16 09:30:00", 168.9, 169.5, 168.5, 169.1), ("2026-12-16 10:05:00", 169.0, 169.6, 168.8, 169.4), ("2026-12-16 12:15:00", 169.5, 170.0, 169.0, 169.8), ("2026-12-16 12:20:00", 169.8, 170.2, 169.4, 170.0)])
+            df_t = _make_5m_df([("2026-12-16 09:30:00", 959.0, 962.0, 958.0, 960.5), ("2026-12-16 10:05:00", 959.5, 962.0, 959.0, 961.0), ("2026-12-16 12:15:00", 960.0, 962.0, 959.0, 961.0), ("2026-12-16 12:20:00", 961.0, 963.0, 960.0, 962.0)])
+            df_i = _make_5m_df([("2026-12-16 09:30:00", 1159.0, 1162.0, 1158.0, 1160.5), ("2026-12-16 10:05:00", 1160.0, 1162.5, 1159.5, 1161.0), ("2026-12-16 12:15:00", 1160.0, 1163.0, 1159.0, 1161.0), ("2026-12-16 12:20:00", 1161.0, 1164.0, 1160.0, 1162.0)])
+            df_w = _make_5m_df([("2026-12-16 09:30:00", 195.8, 196.2, 195.5, 196.0), ("2026-12-16 10:05:00", 194.5, 195.0, 194.0, 194.5), ("2026-12-16 12:15:00", 190.5, 190.6, 189.8, 189.9), ("2026-12-16 12:20:00", 189.9, 190.0, 189.5, 189.6)])
+            df_lt = _make_5m_df([("2026-12-16 10:05:00", 4280.0, 4295.0, 4278.0, 4294.1), ("2026-12-16 12:15:00", 4300.0, 4310.0, 4298.0, 4305.0), ("2026-12-16 12:20:00", 4305.0, 4315.0, 4302.0, 4310.0)])
+            df_h = _make_5m_df([("2026-12-16 09:30:00", 605.0, 608.0, 604.0, 606.0), ("2026-12-16 10:05:00", 604.0, 606.0, 603.0, 605.0), ("2026-12-16 12:15:00", 603.0, 604.0, 601.5, 602.0), ("2026-12-16 12:20:00", 600.2, 602.0, 599.0, 601.0)])
 
             provider = MockMarketDataProvider({
                 "MOTHERSON.NS": df_m, "EICHERMOT.NS": df_t, "CIPLA.NS": df_i,
                 "WIPRO.NS": df_w, "LT.NS": df_lt, "HDFCLIFE.NS": df_h,
             })
 
-            # Run 1 at 09:35 IST: 4 slots fill, LT is REJECTED for max slots
-            port_935 = pt.run_paper_trader(*paths, provider=provider, now_ist=datetime(2026, 12, 16, 9, 35, tzinfo=IST), **log_kw)
-            self.assertEqual(port_935["funds_summary"]["open_positions_count"], 4)
-            self.assertEqual(port_935["session_rejections"]["LT"]["reason"], "MAX_PARALLEL_TRADES")
+            # Run 1 at 10:35 IST: 4 slots fill, LT is REJECTED for max slots at 10:05
+            port_1035 = pt.run_paper_trader(*paths, provider=provider, now_ist=datetime(2026, 12, 16, 10, 35, tzinfo=IST), **log_kw)
+            self.assertEqual(port_1035["funds_summary"]["open_positions_count"], 4)
+            self.assertEqual(port_1035["session_rejections"]["LT"]["reason"], "MAX_PARALLEL_TRADES")
 
             # Run 2 at 12:35 IST: WIPRO closes at 12:15 IST; LT MUST remain REJECTED (no 09:30 backfill);
             # HDFCLIFE enters at 12:20 IST (strictly after 12:15 exit), NOT at 12:15 IST!
@@ -482,8 +491,8 @@ class TestPaperTrader(unittest.TestCase):
             paths = self._setup_workspace(tmp, stocks, broker="Zerodha")
             log_kw = self._log_kwargs(tmp)
             df = _make_5m_df([
-                # Normal open (within gap-down guard: 195.90 - 0.35*5.85 = 193.85; 195.00 > 193.85)
-                ("2026-12-16 09:30:00", 195.50, 196.10, 195.20, 195.80),
+                # Normal open (within gap-down guard: 195.90 - 0.35*5.85 = 193.85; 195.50 > 193.85) + green bounce >= 195.90
+                ("2026-12-16 09:30:00", 195.50, 196.10, 195.20, 196.00),
                 ("2026-12-16 12:15:00", 190.50, 190.60, 189.83, 189.89),
             ])
             port = pt.run_paper_trader(
@@ -505,6 +514,142 @@ class TestPaperTrader(unittest.TestCase):
             self.assertIn("Slots=0/4", log_txt)
             self.assertIn("Setup=RETEST (IT)", log_txt)
             self.assertIn("Reason=SL_WICK", log_txt)
+
+    def test_6_two_step_dip_bounce_and_dip_failed_sl(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            stocks = [
+                _sample_stock("BOUNCE", e1=100.0, e2=106.0, sl1=95.0, sl2=101.0, t2=120.0, q1=40, q2=40),
+                _sample_stock("SLIDE", e1=100.0, e2=106.0, sl1=95.0, sl2=101.0, t2=120.0, q1=40, q2=40),
+            ]
+            paths = self._setup_workspace(tmp, stocks, max_parallel=3)
+            log_kw = self._log_kwargs(tmp)
+            # BOUNCE touches E1 with a falling RED bar at 09:35 (no blind buy!), then reclaims GREEN >= 99.8 at 10:00
+            df_b = _make_5m_df([
+                ("2026-12-16 09:35:00", 100.8, 100.9, 99.6, 99.7),
+                ("2026-12-16 09:40:00", 99.7, 99.9, 99.4, 99.5),
+                ("2026-12-16 10:00:00", 99.5, 100.3, 99.4, 100.1),
+            ])
+            # SLIDE touches E1 red at 09:35, then pierces SL1 (95.0) at 09:45 -> DIP_FAILED_SL
+            df_s = _make_5m_df([
+                ("2026-12-16 09:35:00", 100.8, 100.9, 99.6, 99.7),
+                ("2026-12-16 09:45:00", 98.0, 98.2, 94.8, 95.2),
+                ("2026-12-16 10:00:00", 95.2, 101.0, 95.0, 100.5),  # Already skipped for the day!
+            ])
+            port = pt.run_paper_trader(
+                *paths,
+                provider=MockMarketDataProvider({"BOUNCE.NS": df_b, "SLIDE.NS": df_s}),
+                now_ist=datetime(2026, 12, 16, 10, 35, tzinfo=IST),
+                **log_kw,
+            )
+            buys = [o for o in port["order_history"] if o["action"] == "BUY_T1"]
+            self.assertEqual([b["symbol"] for b in buys], ["BOUNCE"])
+            self.assertEqual(buys[0]["timestamp_ist"], "2026-12-16T10:00:00+05:30")
+            self.assertEqual(buys[0]["fill_reason"], "DIP_BOUNCE_CONFIRMED")
+            self.assertIn("ENTRY_SKIPPED_DIP_FAILED_SL", [o["action"] for o in port["order_history"] if o["symbol"] == "SLIDE"])
+
+    def test_7_breakout_10am_and_top35_range_filter(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            stocks = [_sample_stock("BRK", e1=100.0, e2=110.0, sl1=95.0, sl2=105.0, t2=125.0, q1=0, q2=0, setup="BREAKOUT")]
+            stocks[0]["sizing"]["pure_breakout"]["qty"] = 40
+            paths = self._setup_workspace(tmp, stocks, max_parallel=3)
+            log_kw = self._log_kwargs(tmp)
+            df = _make_5m_df([
+                # 09:45 before 10:00 IST -> ignored even though strong green close >= 110
+                ("2026-12-16 09:45:00", 109.0, 111.5, 108.5, 111.2),
+                # 10:15 after 10:00 IST, but weak upper wick: (110.2 - 109.0) / (114.0 - 109.0) = 24% < 65% -> ignored
+                ("2026-12-16 10:15:00", 109.5, 114.0, 109.0, 110.2),
+                # 10:30 top-35% green close: (112.0 - 109.5) / (112.5 - 109.5) = 83% >= 65% -> filled!
+                ("2026-12-16 10:30:00", 109.6, 112.5, 109.5, 112.0),
+            ])
+            port = pt.run_paper_trader(
+                *paths,
+                provider=MockMarketDataProvider({"BRK.NS": df}),
+                now_ist=datetime(2026, 12, 16, 10, 35, tzinfo=IST),
+                **log_kw,
+            )
+            buys = [o for o in port["order_history"] if o["action"] == "BUY_T1"]
+            self.assertEqual(len(buys), 1)
+            self.assertEqual(buys[0]["timestamp_ist"], "2026-12-16T10:30:00+05:30")
+            self.assertEqual(buys[0]["fill_reason"], "BREAKOUT_CLOSE")
+
+    def test_8_tiered_market_regime_throttle_and_rs_gate(self) -> None:
+        # PULLBACK: blocks RETEST, blocks weak-RS BREAKOUT, allows strong-RS BREAKOUT, caps at 2 slots
+        with tempfile.TemporaryDirectory() as tmp:
+            st_retest = _sample_stock("RETESTER", e1=100.0, e2=106.0, sl1=95.0, sl2=101.0, t2=120.0, q1=40, q2=40, setup="RETEST")
+            st_bo_strong = _sample_stock("STRONGBO", e1=100.0, e2=110.0, sl1=95.0, sl2=105.0, t2=125.0, q1=0, q2=0, setup="BREAKOUT")
+            st_bo_strong["sizing"]["pure_breakout"]["qty"] = 40
+            st_bo_strong["return_10d_pct"] = 5.0
+            st_bo_strong["ema_50"] = 104.0
+            st_bo_strong["rs_outperforms_nifty"] = True
+
+            st_bo_weak = _sample_stock("WEAKBO", e1=100.0, e2=110.0, sl1=95.0, sl2=105.0, t2=125.0, q1=0, q2=0, setup="BREAKOUT")
+            st_bo_weak["sizing"]["pure_breakout"]["qty"] = 40
+            st_bo_weak["return_10d_pct"] = -2.0
+            st_bo_weak["ema_50"] = 104.0
+            st_bo_weak["rs_outperforms_nifty"] = False
+
+            paths = self._setup_workspace(tmp, [st_retest, st_bo_strong, st_bo_weak], max_parallel=3)
+            plan = json.loads(paths[0].read_text(encoding="utf-8"))
+            plan["market_regime"] = {"regime": "PULLBACK", "nifty_10d_return_pct": 0.5, "effective_max_slots": 2}
+            paths[0].write_text(json.dumps(plan), encoding="utf-8")
+
+            provider = MockMarketDataProvider({
+                "RETESTER.NS": _make_5m_df([("2026-12-16 09:35:00", 100.2, 101.0, 99.5, 100.8)]),
+                "STRONGBO.NS": _make_5m_df([("2026-12-16 10:15:00", 109.5, 112.0, 109.0, 111.5)]),
+                "WEAKBO.NS": _make_5m_df([("2026-12-16 10:15:00", 109.5, 112.0, 109.0, 111.5)]),
+            })
+            port = pt.run_paper_trader(*paths, provider=provider, now_ist=datetime(2026, 12, 16, 10, 35, tzinfo=IST), **self._log_kwargs(tmp))
+            open_syms = {p["symbol"] for p in port["monitoring_bucket"] if p["status"] == "OPEN_T1"}
+            self.assertEqual(open_syms, {"STRONGBO"})
+            self.assertEqual(port["funds_summary"]["effective_max_parallel_trades"], 2)
+            self.assertEqual(port["session_rejections"]["RETESTER"]["reason"], "MARKET_REGIME")
+            self.assertEqual(port["session_rejections"]["WEAKBO"]["reason"], "MARKET_REGIME")
+
+        # BEARISH: pauses all new entries while managing/closing an existing open position
+        with tempfile.TemporaryDirectory() as tmp2:
+            st_new = _sample_stock("NEWBO", e1=100.0, e2=110.0, sl1=95.0, sl2=105.0, t2=125.0, q1=0, q2=0, setup="BREAKOUT")
+            st_new["sizing"]["pure_breakout"]["qty"] = 40
+            paths2 = self._setup_workspace(tmp2, [st_new], max_parallel=3)
+            plan2 = json.loads(paths2[0].read_text(encoding="utf-8"))
+            plan2["market_regime"] = {"regime": "BEARISH", "nifty_10d_return_pct": -3.5, "effective_max_slots": 0}
+            paths2[0].write_text(json.dumps(plan2), encoding="utf-8")
+            port2 = pt.run_paper_trader(
+                *paths2,
+                provider=MockMarketDataProvider({"NEWBO.NS": _make_5m_df([("2026-12-16 10:15:00", 109.5, 112.0, 109.0, 111.5)])}),
+                now_ist=datetime(2026, 12, 16, 10, 35, tzinfo=IST),
+                **self._log_kwargs(tmp2),
+            )
+            self.assertEqual(port2["funds_summary"]["open_positions_count"], 0)
+            self.assertEqual(port2["session_rejections"]["NEWBO"]["reason"], "MARKET_REGIME")
+
+    def test_9_0915_sl_wick_protection_vs_catastrophe_gap(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            stocks = [
+                _sample_stock("WICKSAFE", e1=100.0, e2=106.0, sl1=95.0, sl2=101.0, t2=120.0, q1=40, q2=40),
+                _sample_stock("GAPCRUSH", e1=100.0, e2=106.0, sl1=95.0, sl2=101.0, t2=120.0, q1=40, q2=40),
+            ]
+            stocks[0]["industry"] = "IT"
+            stocks[1]["industry"] = "Banking"
+            paths = self._setup_workspace(tmp, stocks, max_parallel=3)
+            # Day 1: both enter at 09:35; Day 2 09:15: WICKSAFE wicks to 94.0 (> 0.975*95=92.625) and recovers;
+            # GAPCRUSH opens at 92.8 (<= 0.98*95=93.10) -> triggers SL_CATASTROPHE_GAP
+            provider = MockMarketDataProvider({
+                "WICKSAFE.NS": _make_5m_df([
+                    ("2026-12-15 09:35:00", 100.2, 101.0, 99.5, 100.8),
+                    ("2026-12-16 09:15:00", 98.0, 98.5, 94.0, 97.5),
+                    ("2026-12-16 09:35:00", 97.5, 99.0, 96.5, 98.5),
+                ]),
+                "GAPCRUSH.NS": _make_5m_df([
+                    ("2026-12-15 09:35:00", 100.2, 101.0, 99.5, 100.8),
+                    ("2026-12-16 09:15:00", 92.8, 93.5, 92.5, 93.0),
+                ]),
+            })
+            port = pt.run_paper_trader(*paths, provider=provider, now_ist=datetime(2026, 12, 16, 9, 45, tzinfo=IST), **self._log_kwargs(tmp))
+            open_syms = [p["symbol"] for p in port["monitoring_bucket"] if p["status"] == "OPEN_T1"]
+            self.assertEqual(open_syms, ["WICKSAFE"])
+            self.assertEqual(len(port["closed_trades"]), 1)
+            self.assertEqual(port["closed_trades"][0]["symbol"], "GAPCRUSH")
+            self.assertEqual(port["closed_trades"][0]["fill_reason"], "SL_CATASTROPHE_GAP")
 
 
 if __name__ == "__main__":

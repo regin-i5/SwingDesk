@@ -406,6 +406,51 @@ class TestGeminiFallback(unittest.TestCase):
             self.assertEqual(resolved["fallback_model"], "gemini-3.5-flash-lite")
             self.assertEqual(resolved["thinking_level"], "low")
 
+    def test_7_503_high_demand_falls_back_per_stock_and_bearish_veto_blocks_ready_now(self) -> None:
+        # Case A: 503 high demand on gemini-4-hydrogen retries briefly then falls back to gemini-3.5-flash-lite
+        # without marking RPD daily exhaustion or sending thinking_level/thinking_config to flash-lite.
+        err_503 = _make_api_error(503, "UNAVAILABLE", "This model is currently experiencing high demand.")
+        client = FakeInteractionsClient(
+            {
+                us.PRIMARY_MODEL: [err_503, err_503, err_503],
+                us.FALLBACK_MODEL: [_sample_valid_audit_json("READY NOW")],
+            }
+        )
+        tracker = us.GeminiQuotaTracker(persist_state=False)
+        sleeps: list[float] = []
+        audit, used_model = us.call_gemini_with_daily_fallback(
+            client=client,
+            symbol="AXISBANK",
+            prompt="audit",
+            chart_b64="ZmFrZQ==",
+            system_instruction="sys",
+            response_schema=us.ChartVisualAudit.model_json_schema(),
+            tracker=tracker,
+            candidate=_sample_candidate("AXISBANK"),
+            sleep_fn=sleeps.append,
+        )
+        self.assertEqual(used_model, "gemini-3.5-flash-lite")
+        self.assertEqual(tracker.fallback_calls, 1)
+        self.assertEqual(tracker.fallback_failures, 0)
+        self.assertFalse(tracker.hydrogen_daily_quota_exhausted)
+        # Verify fallback call never received thinking_level or thinking_config
+        fb_calls = [c for c in client.calls if c["model"] == us.FALLBACK_MODEL]
+        self.assertEqual(len(fb_calls), 1)
+        self.assertNotIn("thinking_level", fb_calls[0]["generation_config"])
+        self.assertNotIn("thinking_config", fb_calls[0]["generation_config"])
+
+        # Case B: Bearish chart pattern vetoes READY NOW -> AVOID
+        hs_payload = json.loads(_sample_valid_audit_json("READY NOW"))
+        hs_payload["chart_pattern"] = "Head & Shoulders"
+        vetoed = us._apply_bearish_pattern_veto(dict(hs_payload))
+        self.assertEqual(vetoed["verdict"], "AVOID")
+        self.assertIn("Bearish pattern veto", vetoed["verdict_reason"])
+
+        dt_payload = json.loads(_sample_valid_audit_json("READY NOW"))
+        dt_payload["chart_pattern"] = "Descending Triangle"
+        vetoed_dt = us._apply_bearish_pattern_veto(dict(dt_payload))
+        self.assertEqual(vetoed_dt["verdict"], "AVOID")
+
 
 if __name__ == "__main__":
     unittest.main()
