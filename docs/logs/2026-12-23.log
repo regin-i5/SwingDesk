@@ -57,3 +57,12 @@ Slot=14:35 IST (lag +1.2m) | Duration=0.65s | Slots=3/4 | Avail=₹25,891.65 | B
   - LT           [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (INFRA_CAPITAL_GOODS) Plan=2026-12-22 E1=4224.25 E2=4363.75 LTP=4278.3 Candles=12 (13:35..14:30) | Low ₹4,273.10 at 14:20 IST stayed +1.16% above Entry (₹4,224.25).
   - ETERNAL      [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (AVIATION_SERVICES) Plan=2026-12-22 E1=391.5 E2=415.1 LTP=409.2 Candles=12 (13:35..14:30) | Low ₹406.50 at 13:35 IST stayed +3.83% above Entry (₹391.50).
 
+==============================================================================
+[23 Dec 2026, 03:35 PM IST] RUN=51305061797 | TRIGGER=workflow_dispatch | STATUS=SUCCESS
+Slot=15:35 IST (lag +1.0m) | Duration=0.87s | Slots=3/4 | Avail=₹25,891.65 | Blocked=₹13,226.40 | Scanned=5 Hits=0 NotHit=2 Missed=0 GapSkip=0 Exits=0 Errors=0
+  - AXISBANK     [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=RETEST (BANKING) Plan=2026-12-17 E1=1414.0 E2=1481.05 LTP=1398.2 Candles=11 (14:35..15:25) | Holding 3 qty: LTP ₹1,398.20 | Unrl P&L ₹-47.40 (-1.12%) | SL ₹1,350.70 | T2 ₹1,628.55.
+  - BSE          [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=BREAKOUT (FINANCIAL_SERVICES) Plan=2026-12-18 E1=4012.8 E2=4350.85 LTP=4297.1 Candles=11 (14:35..15:25) | Holding 1 qty: LTP ₹4,297.10 | Unrl P&L ₹-58.50 (-1.34%) | SL ₹4,012.80 | T2 ₹5,094.55.
+  - BANKBARODA   [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=BREAKOUT (BANKING) Plan=2026-12-18 E1=289.3 E2=305.05 LTP=292.0 Candles=11 (14:35..15:25) | Holding 16 qty: LTP ₹292.00 | Unrl P&L ₹+43.20 (+0.93%) | SL ₹279.90 | T2 ₹338.25.
+  - LT           [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (INFRA_CAPITAL_GOODS) Plan=2026-12-22 E1=4224.25 E2=4363.75 LTP=4264.0 Candles=11 (14:35..15:25) | Low ₹4,257.10 at 15:15 IST stayed +0.78% above Entry (₹4,224.25).
+  - ETERNAL      [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (AVIATION_SERVICES) Plan=2026-12-22 E1=391.5 E2=415.1 LTP=410.25 Candles=11 (14:35..15:25) | Low ₹408.95 at 14:45 IST stayed +4.46% above Entry (₹391.50).
+
