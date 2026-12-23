@@ -1,119 +1,113 @@
 {
-  "updated_at_ist": "2026-12-22T16:16:05+05:30",
+  "updated_at_ist": "2026-12-23T16:15:58+05:30",
   "locks": {
     "ABB": {
       "monthly_resistance": {
         "x1_date": "2024-06-30",
         "x2_date": "2026-07-31",
-        "saved_score": 18.9588,
-        "updated_at": "2026-12-22T16:15:53+05:30"
-      },
-      "monthly_support": {
-        "x1_date": "2023-10-31",
-        "x2_date": "2025-08-31",
-        "saved_score": 17.7326,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 18.9936,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-06-21",
         "x2_date": "2026-07-17",
-        "saved_score": 39.93,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 39.9647,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-01-23",
         "x2_date": "2026-10-30",
-        "saved_score": 18.4367,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 18.4112,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-07-16",
         "x2_date": "2026-12-08",
-        "saved_score": 87.5508,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 91.5198,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "daily_support": {
         "x1_date": "2026-10-26",
         "x2_date": "2026-12-11",
-        "saved_score": 70.7637,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 70.7735,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       }
     },
     "ADANIENSOL": {
       "monthly_resistance": {
         "x1_date": "2022-09-30",
         "x2_date": "2026-07-31",
-        "saved_score": 10.6869,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 10.554,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "monthly_support": {
         "x1_date": "2024-11-30",
         "x2_date": "2026-01-31",
-        "saved_score": 13.6768,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 13.7656,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-07-24",
         "x2_date": "2026-11-27",
-        "saved_score": 10.0917,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 9.9658,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-01-23",
         "x2_date": "2026-10-23",
-        "saved_score": 30.9563,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 30.8355,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "daily_resistance": {
-        "x1_date": "2026-10-01",
+        "x1_date": "2026-08-11",
         "x2_date": "2026-11-23",
-        "saved_score": 25.6445,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 18.2973,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "daily_support": {
-        "x1_date": "2026-04-02",
-        "x2_date": "2026-12-01",
-        "saved_score": 40.1433,
-        "updated_at": "2026-12-15T23:10:37+05:30"
+        "x1_date": "2026-06-29",
+        "x2_date": "2026-10-08",
+        "saved_score": 30.317,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       }
     },
     "ADANIENT": {
       "monthly_support": {
         "x1_date": "2023-02-28",
         "x2_date": "2026-03-31",
-        "saved_score": 14.634,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 14.6476,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-08-28",
         "x2_date": "2026-11-23",
-        "saved_score": 38.3064,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 38.2874,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "daily_support": {
         "x1_date": "2026-06-12",
         "x2_date": "2026-10-27",
-        "saved_score": 27.1783,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 31.177,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       }
     },
     "ADANIGREEN": {
       "monthly_support": {
         "x1_date": "2020-03-31",
         "x2_date": "2026-01-31",
-        "saved_score": 15.5706,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 15.5699,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-01-23",
         "x2_date": "2026-03-27",
-        "saved_score": 17.7421,
+        "saved_score": 17.7422,
         "updated_at": "2026-12-17T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-09-16",
         "x2_date": "2026-10-08",
-        "saved_score": 30.0742,
+        "saved_score": 30.0731,
         "updated_at": "2026-12-21T16:15:57+05:30"
       }
     },
@@ -121,533 +115,533 @@
       "monthly_resistance": {
         "x1_date": "2025-06-30",
         "x2_date": "2026-07-31",
-        "saved_score": 18.2313,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 18.2438,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-10-17",
         "x2_date": "2026-07-03",
-        "saved_score": 50.0139,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 50.0261,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-03-27",
         "x2_date": "2026-09-04",
-        "saved_score": 30.6209,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 30.612,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-11-11",
         "x2_date": "2026-11-23",
-        "saved_score": 58.2286,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 58.2372,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "daily_support": {
         "x1_date": "2026-11-16",
         "x2_date": "2026-12-01",
-        "saved_score": 46.4289,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 50.4015,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       }
     },
     "ADANIPOWER": {
       "monthly_support": {
         "x1_date": "2023-02-28",
         "x2_date": "2024-11-30",
-        "saved_score": 17.8599,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 17.8179,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-08-28",
         "x2_date": "2026-11-27",
-        "saved_score": 14.0392,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 14.1001,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-05-09",
         "x2_date": "2025-08-08",
-        "saved_score": 29.1962,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 29.1528,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-10-16",
         "x2_date": "2026-11-11",
-        "saved_score": 33.5362,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 33.5809,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "daily_support": {
         "x1_date": "2026-07-08",
         "x2_date": "2026-08-31",
-        "saved_score": 117.6826,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 117.6204,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       }
     },
     "AMBUJACEM": {
       "monthly_support": {
         "x1_date": "2024-06-30",
         "x2_date": "2025-03-31",
-        "saved_score": 14.1186,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 14.0427,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-05-01",
         "x2_date": "2026-11-27",
-        "saved_score": 38.0303,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 38.1276,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "weekly_support": {
         "x1_date": "2023-09-29",
         "x2_date": "2026-10-09",
-        "saved_score": 28.8238,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 28.9039,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-02-10",
         "x2_date": "2026-11-23",
-        "saved_score": 19.7473,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 19.8355,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "daily_support": {
         "x1_date": "2026-03-23",
         "x2_date": "2026-10-08",
-        "saved_score": 31.5653,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 35.4763,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       }
     },
     "APOLLOHOSP": {
       "monthly_resistance": {
         "x1_date": "2017-02-28",
         "x2_date": "2021-11-30",
-        "saved_score": 10.2,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 10.1393,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "monthly_support": {
         "x1_date": "2023-01-31",
         "x2_date": "2026-01-31",
-        "saved_score": 34.2718,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 34.3143,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-02-23",
         "x2_date": "2026-08-07",
-        "saved_score": 72.2582,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 72.3115,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-01-23",
         "x2_date": "2026-10-23",
-        "saved_score": 14.2035,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 14.2473,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-07-07",
         "x2_date": "2026-11-23",
-        "saved_score": 143.3796,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 143.4013,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "daily_support": {
         "x1_date": "2026-04-02",
         "x2_date": "2026-10-22",
-        "saved_score": 18.8614,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 18.8942,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       }
     },
     "ASIANPAINT": {
       "monthly_resistance": {
         "x1_date": "2022-01-31",
         "x2_date": "2023-12-31",
-        "saved_score": 25.2648,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 25.3254,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "monthly_support": {
         "x1_date": "2018-02-28",
         "x2_date": "2026-03-31",
-        "saved_score": 28.2614,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 28.22,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-09-20",
         "x2_date": "2026-06-19",
-        "saved_score": 43.3737,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 43.4259,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-05-09",
         "x2_date": "2026-03-27",
-        "saved_score": 25.9507,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 25.9117,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-07-29",
         "x2_date": "2026-11-17",
-        "saved_score": 46.9516,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 46.9945,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "daily_support": {
         "x1_date": "2026-07-24",
         "x2_date": "2026-10-08",
-        "saved_score": 69.8363,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 69.7815,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       }
     },
     "DMART": {
       "monthly_resistance": {
         "x1_date": "2024-09-30",
         "x2_date": "2026-04-30",
-        "saved_score": 17.8436,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 17.8553,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "monthly_support": {
         "x1_date": "2024-02-29",
         "x2_date": "2025-03-31",
-        "saved_score": 17.6863,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 17.6787,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-06-26",
         "x2_date": "2026-10-02",
-        "saved_score": 26.5284,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 26.5139,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-07-18",
         "x2_date": "2026-10-23",
-        "saved_score": 34.9382,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 34.9291,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-09-23",
         "x2_date": "2026-12-01",
-        "saved_score": 98.7796,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 98.7822,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "daily_support": {
         "x1_date": "2026-04-13",
         "x2_date": "2026-06-02",
-        "saved_score": 64.7297,
-        "updated_at": "2026-12-22T16:15:53+05:30"
+        "saved_score": 64.7065,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       }
     },
     "AXISBANK": {
       "monthly_resistance": {
         "x1_date": "2024-07-31",
         "x2_date": "2026-06-30",
-        "saved_score": 22.8943,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 22.9117,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "monthly_support": {
         "x1_date": "2022-06-30",
         "x2_date": "2026-09-30",
-        "saved_score": 35.1675,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 35.1534,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-07-12",
         "x2_date": "2026-02-06",
-        "saved_score": 31.037,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 31.0549,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-05-22",
         "x2_date": "2026-08-14",
-        "saved_score": 41.8459,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 41.8306,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-04-22",
         "x2_date": "2026-11-23",
-        "saved_score": 63.8199,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 63.8274,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "daily_support": {
         "x1_date": "2026-04-02",
         "x2_date": "2026-10-23",
-        "saved_score": 63.2081,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 63.1838,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       }
     },
     "BSE": {
       "monthly_resistance": {
         "x1_date": "2017-07-31",
         "x2_date": "2026-05-31",
-        "saved_score": 12.6506,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 12.676,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2023-12-08",
         "x2_date": "2025-06-13",
-        "saved_score": 17.8483,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 17.8742,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-03-14",
         "x2_date": "2026-10-02",
-        "saved_score": 14.7205,
-        "updated_at": "2026-12-21T16:15:57+05:30"
+        "saved_score": 14.705,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-09-07",
         "x2_date": "2026-11-17",
-        "saved_score": 62.791,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 62.7639,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       },
       "daily_support": {
         "x1_date": "2026-10-01",
         "x2_date": "2026-10-23",
-        "saved_score": 21.7207,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 21.6978,
+        "updated_at": "2026-12-23T16:15:54+05:30"
       }
     },
     "BAJAJ-AUTO": {
       "monthly_resistance": {
         "x1_date": "2025-05-31",
         "x2_date": "2026-09-30",
-        "saved_score": 13.7718,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 13.7644,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "monthly_support": {
         "x1_date": "2025-04-30",
         "x2_date": "2026-04-30",
-        "saved_score": 10.3381,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 10.3432,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-11-28",
         "x2_date": "2026-02-27",
-        "saved_score": 49.0777,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 49.0694,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_support": {
         "x1_date": "2023-08-18",
         "x2_date": "2026-04-03",
-        "saved_score": 27.9812,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 27.9861,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-09-01",
         "x2_date": "2026-11-12",
-        "saved_score": 50.7576,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 54.7511,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_support": {
         "x1_date": "2026-04-02",
         "x2_date": "2026-12-04",
-        "saved_score": 32.2372,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 32.2329,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "BAJFINANCE": {
       "monthly_resistance": {
         "x1_date": "2024-06-30",
         "x2_date": "2025-06-30",
-        "saved_score": 21.4358,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 21.5219,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "monthly_support": {
         "x1_date": "2020-05-31",
         "x2_date": "2024-11-30",
-        "saved_score": 22.511,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 22.4555,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2023-10-06",
         "x2_date": "2025-10-24",
-        "saved_score": 22.7147,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 22.7971,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_support": {
         "x1_date": "2024-11-22",
         "x2_date": "2026-03-27",
-        "saved_score": 22.3598,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 22.3035,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-11-25",
         "x2_date": "2026-12-08",
-        "saved_score": 38.4703,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 38.4344,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_support": {
         "x1_date": "2026-06-02",
         "x2_date": "2026-10-28",
-        "saved_score": 46.767,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 46.6973,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "BAJAJFINSV": {
       "monthly_resistance": {
         "x1_date": "2022-01-31",
         "x2_date": "2024-09-30",
-        "saved_score": 33.9614,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 33.9843,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "monthly_support": {
         "x1_date": "2024-12-31",
         "x2_date": "2026-04-30",
-        "saved_score": 18.2954,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 18.2782,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-10-24",
         "x2_date": "2026-11-27",
-        "saved_score": 35.0416,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 35.0639,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_support": {
         "x1_date": "2024-11-22",
         "x2_date": "2026-10-30",
-        "saved_score": 43.6598,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 43.6425,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-01-06",
         "x2_date": "2026-08-05",
-        "saved_score": 38.5288,
+        "saved_score": 38.5415,
         "updated_at": "2026-12-21T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-06-11",
         "x2_date": "2026-10-28",
-        "saved_score": 26.8184,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 26.7909,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "BAJAJHLDNG": {
       "monthly_support": {
         "x1_date": "2020-03-31",
         "x2_date": "2026-04-30",
-        "saved_score": 23.3456,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 23.3425,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-07-03",
         "x2_date": "2026-09-04",
-        "saved_score": 42.1584,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 42.1616,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-05-15",
         "x2_date": "2026-10-30",
-        "saved_score": 18.2974,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 18.2934,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-05-26",
         "x2_date": "2026-07-03",
-        "saved_score": 57.1132,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 57.1053,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_support": {
         "x1_date": "2026-09-17",
         "x2_date": "2026-10-30",
-        "saved_score": 37.6293,
-        "updated_at": "2026-12-16T16:16:06+05:30"
+        "saved_score": 37.6089,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "BANKBARODA": {
       "monthly_resistance": {
         "x1_date": "2019-05-31",
         "x2_date": "2024-03-31",
-        "saved_score": 22.6168,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 22.6851,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "monthly_support": {
         "x1_date": "2021-12-31",
         "x2_date": "2026-09-30",
-        "saved_score": 23.0505,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 23.0041,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-05-03",
         "x2_date": "2026-02-27",
-        "saved_score": 22.7967,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 22.8656,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_support": {
-        "x1_date": "2026-05-22",
-        "x2_date": "2026-07-31",
-        "saved_score": 45.4097,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "x1_date": "2025-08-29",
+        "x2_date": "2026-10-02",
+        "saved_score": 22.3219,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-08-12",
         "x2_date": "2026-11-23",
-        "saved_score": 62.9733,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 63.0202,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_support": {
         "x1_date": "2026-04-02",
         "x2_date": "2026-10-26",
-        "saved_score": 46.8648,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 46.8081,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "BEL": {
       "monthly_resistance": {
         "x1_date": "2017-05-31",
         "x2_date": "2025-07-31",
-        "saved_score": 23.918,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 23.8942,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-03-06",
         "x2_date": "2026-04-24",
-        "saved_score": 22.0661,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 22.0834,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_support": {
         "x1_date": "2024-02-16",
         "x2_date": "2026-10-23",
-        "saved_score": 32.1445,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 32.1629,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-08-18",
         "x2_date": "2026-12-03",
-        "saved_score": 83.1712,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 87.1406,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_support": {
         "x1_date": "2026-05-20",
         "x2_date": "2026-07-29",
-        "saved_score": 53.1782,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 53.1799,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "BPCL": {
       "monthly_resistance": {
         "x1_date": "2026-02-28",
         "x2_date": "2026-08-31",
-        "saved_score": 22.5127,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 22.5418,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "monthly_support": {
         "x1_date": "2025-09-30",
         "x2_date": "2026-04-30",
-        "saved_score": 13.7239,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 13.7496,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-02-06",
         "x2_date": "2026-11-13",
-        "saved_score": 26.8499,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 26.8172,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-06-13",
         "x2_date": "2026-04-03",
-        "saved_score": 14.1012,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 14.1297,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-11-11",
         "x2_date": "2026-11-23",
-        "saved_score": 50.3588,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 54.3228,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_support": {
         "x1_date": "2026-08-19",
         "x2_date": "2026-09-11",
-        "saved_score": 49.5058,
+        "saved_score": 49.5203,
         "updated_at": "2026-12-22T16:15:54+05:30"
       }
     },
@@ -655,713 +649,707 @@
       "monthly_resistance": {
         "x1_date": "2021-05-31",
         "x2_date": "2025-07-31",
-        "saved_score": 30.3891,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 30.3871,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-09-27",
         "x2_date": "2025-11-21",
-        "saved_score": 29.624,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 29.622,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-05-23",
         "x2_date": "2026-10-02",
-        "saved_score": 50.9748,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 50.9746,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-03-18",
         "x2_date": "2026-11-23",
-        "saved_score": 71.8358,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 71.8233,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_support": {
         "x1_date": "2026-03-16",
         "x2_date": "2026-05-13",
-        "saved_score": 44.6456,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 44.6346,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "BOSCHLTD": {
       "monthly_resistance": {
         "x1_date": "2021-05-31",
         "x2_date": "2024-06-30",
-        "saved_score": 22.6332,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 22.0093,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-01-02",
         "x2_date": "2026-09-04",
-        "saved_score": 30.8606,
-        "updated_at": "2026-12-22T16:15:54+05:30"
-      },
-      "weekly_support": {
-        "x1_date": "2026-05-22",
-        "x2_date": "2026-10-09",
-        "saved_score": 30.1112,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 30.2119,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-06-03",
         "x2_date": "2026-07-03",
-        "saved_score": 60.7346,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 61.5062,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_support": {
-        "x1_date": "2026-06-29",
-        "x2_date": "2026-10-26",
-        "saved_score": 74.4234,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "x1_date": "2026-10-26",
+        "x2_date": "2026-11-25",
+        "saved_score": 25.7665,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "BRITANNIA": {
       "monthly_resistance": {
         "x1_date": "2025-09-30",
         "x2_date": "2026-08-31",
-        "saved_score": 30.0693,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 30.0511,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "monthly_support": {
         "x1_date": "2023-11-30",
         "x2_date": "2025-03-31",
-        "saved_score": 14.3611,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 14.3779,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-10-04",
         "x2_date": "2026-02-27",
-        "saved_score": 42.0786,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 42.0577,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_support": {
         "x1_date": "2023-08-18",
         "x2_date": "2025-03-07",
-        "saved_score": 42.3501,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 42.3663,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-04-22",
         "x2_date": "2026-08-13",
-        "saved_score": 41.9033,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 41.8749,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_support": {
         "x1_date": "2026-01-28",
         "x2_date": "2026-06-04",
-        "saved_score": 57.4455,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 57.4453,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "CGPOWER": {
       "monthly_resistance": {
         "x1_date": "2024-10-31",
         "x2_date": "2026-07-31",
-        "saved_score": 13.8293,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 13.8278,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "monthly_support": {
         "x1_date": "2022-03-31",
         "x2_date": "2026-01-31",
-        "saved_score": 14.5122,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 14.514,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-10-11",
         "x2_date": "2026-07-03",
-        "saved_score": 22.535,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 22.5334,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-03-27",
         "x2_date": "2026-11-06",
-        "saved_score": 14.7454,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 14.7479,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-10-06",
         "x2_date": "2026-12-03",
-        "saved_score": 38.732,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 38.7284,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_support": {
         "x1_date": "2026-10-23",
         "x2_date": "2026-12-14",
-        "saved_score": 58.7955,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 62.7869,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "CANBK": {
       "monthly_support": {
         "x1_date": "2023-02-28",
         "x2_date": "2025-03-31",
-        "saved_score": 17.7662,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 17.7636,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-06-19",
         "x2_date": "2026-11-27",
-        "saved_score": 22.2766,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 22.2813,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-07-10",
         "x2_date": "2026-10-30",
-        "saved_score": 26.2681,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 26.262,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-05-11",
         "x2_date": "2026-11-23",
-        "saved_score": 43.33,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 43.3248,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_support": {
         "x1_date": "2026-08-14",
         "x2_date": "2026-10-07",
-        "saved_score": 77.6638,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 77.6432,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "CHOLAFIN": {
       "monthly_resistance": {
         "x1_date": "2024-09-30",
         "x2_date": "2025-10-31",
-        "saved_score": 26.0878,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 26.1055,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "monthly_support": {
         "x1_date": "2023-08-31",
         "x2_date": "2024-12-31",
-        "saved_score": 25.6871,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 25.6743,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-04-25",
         "x2_date": "2026-07-10",
-        "saved_score": 42.7061,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 42.7238,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_support": {
         "x1_date": "2024-11-15",
         "x2_date": "2026-10-30",
-        "saved_score": 31.4074,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 31.3943,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-08-06",
         "x2_date": "2026-11-25",
-        "saved_score": 30.8037,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 30.813,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_support": {
         "x1_date": "2026-04-30",
         "x2_date": "2026-10-26",
-        "saved_score": 38.7795,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 38.7555,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "CIPLA": {
       "monthly_resistance": {
         "x1_date": "2024-10-31",
         "x2_date": "2026-07-31",
-        "saved_score": 34.7564,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 34.6305,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "monthly_support": {
         "x1_date": "2020-03-31",
         "x2_date": "2026-04-30",
-        "saved_score": 11.4408,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 11.3345,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-08-29",
         "x2_date": "2026-07-03",
-        "saved_score": 54.6729,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 54.5483,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-04-03",
         "x2_date": "2026-10-09",
-        "saved_score": 26.354,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 26.2396,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-06-29",
         "x2_date": "2026-11-26",
-        "saved_score": 95.4197,
+        "saved_score": 95.2826,
         "updated_at": "2026-12-18T16:16:07+05:30"
       },
       "daily_support": {
         "x1_date": "2026-10-22",
         "x2_date": "2026-11-18",
-        "saved_score": 58.4096,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 58.2793,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "COALINDIA": {
       "monthly_resistance": {
         "x1_date": "2026-04-30",
         "x2_date": "2026-09-30",
-        "saved_score": 22.4126,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 22.3508,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "monthly_support": {
         "x1_date": "2021-12-31",
         "x2_date": "2022-05-31",
-        "saved_score": 29.0344,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 29.0911,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-05-01",
         "x2_date": "2026-09-11",
-        "saved_score": 58.554,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 58.4941,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-02-21",
         "x2_date": "2025-08-08",
-        "saved_score": 41.8556,
+        "saved_score": 41.8817,
         "updated_at": "2026-12-17T16:15:58+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-09-30",
         "x2_date": "2026-12-01",
-        "saved_score": 102.8115,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 106.7435,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_support": {
         "x1_date": "2026-08-20",
         "x2_date": "2026-11-25",
-        "saved_score": 82.9824,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 87.0334,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "CUMMINSIND": {
       "weekly_support": {
         "x1_date": "2025-10-03",
         "x2_date": "2026-01-30",
-        "saved_score": 21.8593,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 21.8241,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-06-19",
         "x2_date": "2026-08-18",
-        "saved_score": 65.7238,
+        "saved_score": 65.7618,
         "updated_at": "2026-12-15T23:10:38+05:30"
       },
       "daily_support": {
         "x1_date": "2026-11-06",
         "x2_date": "2026-12-11",
-        "saved_score": 50.6761,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 54.635,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "DLF": {
       "monthly_resistance": {
         "x1_date": "2024-04-30",
         "x2_date": "2024-09-30",
-        "saved_score": 17.8148,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 17.8019,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-12-20",
         "x2_date": "2025-06-13",
-        "saved_score": 17.5425,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 17.5563,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-04-03",
         "x2_date": "2026-09-18",
-        "saved_score": 18.1815,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 18.1743,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-05-07",
         "x2_date": "2026-11-30",
-        "saved_score": 51.7411,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 51.7397,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_support": {
         "x1_date": "2026-04-02",
         "x2_date": "2026-10-23",
-        "saved_score": 43.2727,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 43.2557,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "DIVISLAB": {
       "monthly_resistance": {
         "x1_date": "2019-03-31",
         "x2_date": "2021-10-31",
-        "saved_score": 21.813,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 21.8251,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-01-05",
         "x2_date": "2024-10-18",
-        "saved_score": 13.4179,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 13.4312,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-06-10",
         "x2_date": "2026-11-09",
-        "saved_score": 59.3399,
+        "saved_score": 59.3079,
         "updated_at": "2026-12-22T16:15:54+05:30"
       },
       "daily_support": {
         "x1_date": "2026-07-01",
         "x2_date": "2026-10-23",
-        "saved_score": 34.13,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 34.1352,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "DRREDDY": {
       "monthly_resistance": {
         "x1_date": "2024-08-31",
         "x2_date": "2026-06-30",
-        "saved_score": 22.6664,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 22.7418,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "monthly_support": {
         "x1_date": "2018-05-31",
         "x2_date": "2025-04-30",
-        "saved_score": 35.6772,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 35.6157,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-08-23",
         "x2_date": "2026-07-03",
-        "saved_score": 43.511,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 43.5863,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-08-08",
         "x2_date": "2026-04-03",
-        "saved_score": 41.9984,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 41.937,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-04-29",
         "x2_date": "2026-11-25",
-        "saved_score": 99.7124,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 99.7776,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_support": {
         "x1_date": "2026-11-17",
         "x2_date": "2026-12-02",
-        "saved_score": 34.4692,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 34.3845,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "EICHERMOT": {
       "monthly_resistance": {
         "x1_date": "2022-01-31",
         "x2_date": "2026-02-28",
-        "saved_score": 19.1046,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 19.1247,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "monthly_support": {
         "x1_date": "2023-11-30",
         "x2_date": "2025-02-28",
-        "saved_score": 17.5422,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 17.5282,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-11-29",
         "x2_date": "2026-02-27",
-        "saved_score": 34.0896,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 34.1104,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-06-13",
         "x2_date": "2026-10-09",
-        "saved_score": 22.8565,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 22.8416,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-05-26",
         "x2_date": "2026-08-17",
-        "saved_score": 105.8236,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 105.8313,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_support": {
         "x1_date": "2026-10-23",
         "x2_date": "2026-12-02",
-        "saved_score": 78.6522,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 82.6504,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "ETERNAL": {
       "monthly_resistance": {
         "x1_date": "2021-11-30",
         "x2_date": "2024-12-31",
-        "saved_score": 15.2199,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 15.1008,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-12-13",
         "x2_date": "2025-10-17",
-        "saved_score": 13.7721,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 13.9107,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-05-22",
         "x2_date": "2026-10-23",
-        "saved_score": 14.0416,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 13.945,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-07-09",
         "x2_date": "2026-08-06",
-        "saved_score": 93.6335,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 93.7444,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_support": {
         "x1_date": "2026-06-25",
         "x2_date": "2026-10-23",
-        "saved_score": 22.35,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 22.2438,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "GAIL": {
       "monthly_resistance": {
         "x1_date": "2024-07-31",
         "x2_date": "2026-08-31",
-        "saved_score": 22.7714,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 22.7685,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "monthly_support": {
         "x1_date": "2020-10-31",
         "x2_date": "2026-03-31",
-        "saved_score": 27.0569,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 27.0565,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-09-12",
         "x2_date": "2025-11-28",
-        "saved_score": 41.7341,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 41.7351,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-03-27",
         "x2_date": "2026-10-23",
-        "saved_score": 18.4633,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 18.4644,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-06-22",
         "x2_date": "2026-08-03",
-        "saved_score": 65.7276,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 65.7175,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_support": {
         "x1_date": "2026-06-29",
         "x2_date": "2026-10-23",
-        "saved_score": 46.3858,
-        "updated_at": "2026-12-22T16:15:54+05:30"
+        "saved_score": 46.3728,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "GODREJCP": {
       "monthly_resistance": {
         "x1_date": "2026-01-31",
         "x2_date": "2026-07-31",
-        "saved_score": 18.0037,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 17.9893,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "monthly_support": {
         "x1_date": "2024-04-30",
         "x2_date": "2025-03-31",
-        "saved_score": 13.5178,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 13.5285,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-07-26",
         "x2_date": "2025-09-05",
-        "saved_score": 53.6453,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 53.628,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-08-15",
         "x2_date": "2026-10-30",
-        "saved_score": 26.7821,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 26.7917,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-07-06",
         "x2_date": "2026-11-25",
-        "saved_score": 55.17,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 55.1477,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_support": {
         "x1_date": "2026-05-18",
         "x2_date": "2026-10-05",
-        "saved_score": 102.4827,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 102.4808,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "GRASIM": {
       "monthly_resistance": {
         "x1_date": "2019-05-31",
         "x2_date": "2024-07-31",
-        "saved_score": 14.5567,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 14.6207,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "monthly_support": {
         "x1_date": "2024-06-30",
         "x2_date": "2026-03-31",
-        "saved_score": 26.2852,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 26.2397,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-05-16",
         "x2_date": "2025-06-27",
-        "saved_score": 32.9026,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 32.9628,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_support": {
         "x1_date": "2024-06-07",
         "x2_date": "2026-03-27",
-        "saved_score": 30.97,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 30.9246,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-08-10",
         "x2_date": "2026-11-30",
-        "saved_score": 63.0365,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 63.0845,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_support": {
         "x1_date": "2026-04-30",
         "x2_date": "2026-10-08",
-        "saved_score": 67.114,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 67.0542,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "HCLTECH": {
       "monthly_resistance": {
         "x1_date": "2025-06-30",
         "x2_date": "2026-02-28",
-        "saved_score": 13.5216,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 13.4578,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-04-17",
         "x2_date": "2026-11-06",
-        "saved_score": 22.7835,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 22.7307,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-10-09",
         "x2_date": "2026-11-20",
-        "saved_score": 26.4703,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 26.5302,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-08-03",
         "x2_date": "2026-11-06",
-        "saved_score": 62.7666,
+        "saved_score": 62.7001,
         "updated_at": "2026-12-22T16:15:55+05:30"
       },
       "daily_support": {
         "x1_date": "2026-10-07",
         "x2_date": "2026-12-03",
-        "saved_score": 42.7997,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 42.7566,
+        "updated_at": "2026-12-23T16:15:55+05:30"
       }
     },
     "HDFCAMC": {
       "monthly_resistance": {
         "x1_date": "2019-11-30",
         "x2_date": "2025-10-31",
-        "saved_score": 19.5829,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 19.5806,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-10-17",
         "x2_date": "2026-11-13",
-        "saved_score": 43.2285,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 43.2278,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-02-14",
         "x2_date": "2026-10-23",
-        "saved_score": 27.2324,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 27.2346,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-08-25",
         "x2_date": "2026-11-27",
-        "saved_score": 74.9274,
+        "saved_score": 74.9154,
         "updated_at": "2026-12-17T16:15:58+05:30"
       },
       "daily_support": {
         "x1_date": "2026-11-19",
         "x2_date": "2026-12-02",
-        "saved_score": 30.2218,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 30.2089,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       }
     },
     "HDFCBANK": {
       "monthly_resistance": {
         "x1_date": "2021-02-28",
         "x2_date": "2025-10-31",
-        "saved_score": 34.6938,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 34.6948,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "monthly_support": {
         "x1_date": "2025-01-31",
         "x2_date": "2026-03-31",
-        "saved_score": 17.756,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 17.7542,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-07-25",
         "x2_date": "2025-12-05",
-        "saved_score": 49.4071,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 49.4087,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-01-17",
         "x2_date": "2026-04-03",
-        "saved_score": 30.1263,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 30.1244,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-07-30",
         "x2_date": "2026-12-15",
-        "saved_score": 79.4176,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 79.4048,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_support": {
         "x1_date": "2026-03-30",
         "x2_date": "2026-09-11",
-        "saved_score": 34.2309,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 34.219,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       }
     },
     "HDFCLIFE": {
       "weekly_resistance": {
         "x1_date": "2025-11-28",
         "x2_date": "2026-11-20",
-        "saved_score": 43.2364,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 43.2384,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-04-03",
         "x2_date": "2026-08-07",
         "saved_score": 37.9666,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-05-07",
         "x2_date": "2026-11-25",
-        "saved_score": 75.8018,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 75.7911,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_support": {
         "x1_date": "2026-09-10",
         "x2_date": "2026-10-28",
-        "saved_score": 37.9461,
+        "saved_score": 37.9372,
         "updated_at": "2026-12-21T16:15:58+05:30"
       }
     },
@@ -1369,165 +1357,165 @@
       "monthly_support": {
         "x1_date": "2020-03-31",
         "x2_date": "2022-06-30",
-        "saved_score": 33.2283,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 33.2425,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-05-29",
         "x2_date": "2026-11-13",
-        "saved_score": 34.8022,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 34.791,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-04-11",
         "x2_date": "2026-11-27",
-        "saved_score": 27.7399,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 27.7582,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-05-29",
         "x2_date": "2026-08-27",
-        "saved_score": 90.4653,
+        "saved_score": 94.4462,
         "updated_at": "2026-12-15T23:10:39+05:30"
       },
       "daily_support": {
         "x1_date": "2026-07-17",
         "x2_date": "2026-10-26",
-        "saved_score": 42.3906,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 42.391,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       }
     },
     "HAL": {
       "monthly_resistance": {
         "x1_date": "2025-05-31",
         "x2_date": "2026-08-31",
-        "saved_score": 18.4285,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 18.443,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-05-16",
         "x2_date": "2026-08-21",
-        "saved_score": 38.9427,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 38.9572,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-06-12",
         "x2_date": "2026-10-02",
-        "saved_score": 33.9704,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 33.9865,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-05-08",
         "x2_date": "2026-08-17",
-        "saved_score": 78.3237,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 78.3316,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_support": {
         "x1_date": "2026-06-08",
         "x2_date": "2026-11-18",
-        "saved_score": 34.899,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 34.9045,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       }
     },
     "HINDUNILVR": {
       "monthly_resistance": {
         "x1_date": "2024-09-30",
         "x2_date": "2025-09-30",
-        "saved_score": 14.001,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 14.0768,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "monthly_support": {
         "x1_date": "2022-11-30",
         "x2_date": "2024-04-30",
-        "saved_score": 13.3467,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 13.2945,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-08-01",
         "x2_date": "2026-04-24",
-        "saved_score": 30.5409,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 30.474,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_support": {
-        "x1_date": "2026-06-05",
+        "x1_date": "2024-04-19",
         "x2_date": "2026-10-30",
-        "saved_score": 17.7852,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 15.7389,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-06-17",
         "x2_date": "2026-07-03",
-        "saved_score": 28.6039,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 28.6708,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_support": {
         "x1_date": "2026-06-02",
         "x2_date": "2026-10-13",
-        "saved_score": 62.2358,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 62.1707,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       }
     },
     "HINDZINC": {
       "monthly_resistance": {
         "x1_date": "2024-05-31",
         "x2_date": "2026-05-31",
-        "saved_score": 9.9496,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 10.0156,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "monthly_support": {
         "x1_date": "2022-07-31",
         "x2_date": "2024-03-31",
-        "saved_score": 9.446,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 9.4063,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-05-15",
         "x2_date": "2026-11-13",
-        "saved_score": 18.5754,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 18.6351,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-08-01",
         "x2_date": "2026-10-30",
-        "saved_score": 31.277,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 31.2288,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-11-11",
         "x2_date": "2026-12-08",
-        "saved_score": 38.4565,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 38.5075,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_support": {
         "x1_date": "2026-10-26",
         "x2_date": "2026-12-11",
-        "saved_score": 46.7747,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 50.7712,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       }
     },
     "POWERINDIA": {
       "weekly_resistance": {
         "x1_date": "2026-06-05",
         "x2_date": "2026-08-14",
-        "saved_score": 14.2085,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 14.1908,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-03-20",
         "x2_date": "2026-10-23",
-        "saved_score": 14.2439,
+        "saved_score": 14.2625,
         "updated_at": "2026-12-22T16:15:55+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-06-23",
         "x2_date": "2026-12-01",
-        "saved_score": 39.3661,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 39.337,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_support": {
         "x1_date": "2026-01-16",
         "x2_date": "2026-11-06",
-        "saved_score": 36.2109,
+        "saved_score": 36.2246,
         "updated_at": "2026-12-17T16:15:58+05:30"
       }
     },
@@ -1535,515 +1523,515 @@
       "monthly_resistance": {
         "x1_date": "2025-09-30",
         "x2_date": "2026-08-31",
-        "saved_score": 10.8359,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 10.8547,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "monthly_support": {
         "x1_date": "2025-04-30",
         "x2_date": "2026-04-30",
-        "saved_score": 10.8819,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 10.8702,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-01-09",
         "x2_date": "2026-11-20",
-        "saved_score": 42.7013,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 42.7182,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-04-11",
         "x2_date": "2026-04-10",
-        "saved_score": 14.8445,
+        "saved_score": 14.8327,
         "updated_at": "2026-12-17T16:15:58+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-08-13",
         "x2_date": "2026-11-20",
-        "saved_score": 50.1937,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 50.2005,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_support": {
         "x1_date": "2026-04-24",
         "x2_date": "2026-10-26",
-        "saved_score": 43.5569,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 43.5595,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       }
     },
     "ITC": {
       "monthly_resistance": {
         "x1_date": "2025-05-31",
         "x2_date": "2025-09-30",
-        "saved_score": 17.3182,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 17.3519,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "monthly_support": {
         "x1_date": "2021-05-31",
         "x2_date": "2022-01-31",
-        "saved_score": 20.8772,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 20.8554,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-09-27",
         "x2_date": "2025-12-26",
-        "saved_score": 34.514,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 34.5449,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-02-06",
         "x2_date": "2026-10-30",
-        "saved_score": 54.2789,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 54.2557,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_resistance": {
         "x1_date": "2025-12-24",
         "x2_date": "2026-11-25",
-        "saved_score": 72.9148,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 76.9347,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_support": {
         "x1_date": "2026-09-11",
         "x2_date": "2026-10-28",
-        "saved_score": 53.7536,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 53.7208,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       }
     },
     "IOC": {
       "monthly_support": {
         "x1_date": "2023-03-31",
         "x2_date": "2023-10-31",
-        "saved_score": 17.3981,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 17.3741,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-05-08",
         "x2_date": "2026-11-27",
-        "saved_score": 22.7286,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 22.7582,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_support": {
         "x1_date": "2023-10-27",
         "x2_date": "2026-10-16",
-        "saved_score": 24.4775,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 24.4534,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-05-29",
         "x2_date": "2026-11-11",
-        "saved_score": 63.3912,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 63.4105,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_support": {
         "x1_date": "2026-06-30",
         "x2_date": "2026-10-14",
-        "saved_score": 58.139,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 58.1028,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       }
     },
     "IRFC": {
       "monthly_resistance": {
         "x1_date": "2024-07-31",
         "x2_date": "2025-12-31",
-        "saved_score": 10.7672,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 10.739,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-04-24",
         "x2_date": "2026-11-13",
-        "saved_score": 18.3591,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 18.3859,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_support": {
         "x1_date": "2023-10-27",
         "x2_date": "2026-10-09",
-        "saved_score": 28.7747,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 28.7561,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-07-15",
         "x2_date": "2026-11-11",
-        "saved_score": 54.4434,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 54.4563,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_support": {
         "x1_date": "2026-05-18",
         "x2_date": "2026-10-09",
-        "saved_score": 46.4558,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 46.4222,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       }
     },
     "INFY": {
       "monthly_support": {
         "x1_date": "2017-08-31",
         "x2_date": "2026-09-30",
-        "saved_score": 24.6479,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 24.6868,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-06-05",
         "x2_date": "2026-11-06",
-        "saved_score": 22.5074,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 22.4614,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-04-11",
         "x2_date": "2026-10-02",
-        "saved_score": 30.9077,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 30.942,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-07-30",
         "x2_date": "2026-11-06",
-        "saved_score": 58.6506,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 58.5917,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_support": {
         "x1_date": "2026-07-01",
         "x2_date": "2026-09-29",
-        "saved_score": 22.1068,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 22.1343,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       }
     },
     "INDIGO": {
       "monthly_resistance": {
         "x1_date": "2025-11-30",
         "x2_date": "2026-08-31",
-        "saved_score": 14.528,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 14.5702,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "monthly_support": {
         "x1_date": "2023-09-30",
         "x2_date": "2026-03-31",
-        "saved_score": 22.2428,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 22.2796,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-10-24",
         "x2_date": "2025-11-28",
-        "saved_score": 21.2799,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 21.2288,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-03-27",
         "x2_date": "2026-10-23",
-        "saved_score": 18.2567,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 18.2965,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-07-03",
         "x2_date": "2026-11-11",
-        "saved_score": 75.0423,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 74.9838,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_support": {
         "x1_date": "2026-11-20",
         "x2_date": "2026-12-03",
-        "saved_score": 30.4456,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 30.4115,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       }
     },
     "JSWSTEEL": {
       "monthly_resistance": {
         "x1_date": "2018-09-30",
         "x2_date": "2025-10-31",
-        "saved_score": 40.2281,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 40.202,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "monthly_support": {
         "x1_date": "2022-05-31",
         "x2_date": "2025-01-31",
-        "saved_score": 30.2883,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 30.3107,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-10-04",
         "x2_date": "2026-11-06",
-        "saved_score": 87.9949,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 87.9677,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-08-01",
         "x2_date": "2026-03-27",
-        "saved_score": 54.1509,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 54.1742,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-04-28",
         "x2_date": "2026-05-15",
-        "saved_score": 72.8883,
+        "saved_score": 72.851,
         "updated_at": "2026-12-15T23:10:40+05:30"
       },
       "daily_support": {
         "x1_date": "2026-05-05",
         "x2_date": "2026-10-14",
-        "saved_score": 90.7844,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 90.7939,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       }
     },
     "JINDALSTEL": {
       "monthly_resistance": {
         "x1_date": "2018-01-31",
         "x2_date": "2026-04-30",
-        "saved_score": 23.7692,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 23.7491,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "monthly_support": {
         "x1_date": "2022-06-30",
         "x2_date": "2025-01-31",
-        "saved_score": 22.5382,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 22.5538,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-04-24",
         "x2_date": "2026-11-13",
-        "saved_score": 34.7079,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 34.6945,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-10-17",
         "x2_date": "2026-10-23",
-        "saved_score": 50.9135,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 50.9274,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-04-21",
         "x2_date": "2026-12-01",
-        "saved_score": 83.9864,
+        "saved_score": 83.9633,
         "updated_at": "2026-12-15T23:10:40+05:30"
       },
       "daily_support": {
         "x1_date": "2026-03-23",
         "x2_date": "2026-04-02",
-        "saved_score": 60.0241,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 60.0234,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       }
     },
     "JIOFIN": {
       "monthly_resistance": {
         "x1_date": "2025-08-31",
         "x2_date": "2026-08-31",
-        "saved_score": 18.3347,
-        "updated_at": "2026-12-21T16:15:59+05:30"
+        "saved_score": 18.3422,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-08-08",
         "x2_date": "2026-08-07",
-        "saved_score": 30.3849,
-        "updated_at": "2026-12-21T16:15:59+05:30"
+        "saved_score": 30.3924,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-02-06",
         "x2_date": "2026-10-23",
-        "saved_score": 22.8185,
-        "updated_at": "2026-12-21T16:15:59+05:30"
+        "saved_score": 22.8134,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-09-22",
         "x2_date": "2026-11-26",
-        "saved_score": 54.3646,
-        "updated_at": "2026-12-21T16:15:59+05:30"
+        "saved_score": 54.3472,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_support": {
         "x1_date": "2026-04-21",
         "x2_date": "2026-10-01",
-        "saved_score": 71.1442,
-        "updated_at": "2026-12-21T16:15:59+05:30"
+        "saved_score": 71.1184,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       }
     },
     "KOTAKBANK": {
       "monthly_resistance": {
         "x1_date": "2022-05-31",
         "x2_date": "2025-10-31",
-        "saved_score": 38.919,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 38.9458,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2023-09-15",
         "x2_date": "2025-03-28",
-        "saved_score": 42.5058,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 42.4757,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-04-03",
         "x2_date": "2026-10-02",
-        "saved_score": 30.0091,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 30.0345,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-08-05",
         "x2_date": "2026-09-01",
-        "saved_score": 49.6956,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 49.6467,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_support": {
         "x1_date": "2026-09-29",
         "x2_date": "2026-12-11",
-        "saved_score": 58.9511,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 58.9004,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       }
     },
     "LTM": {
       "monthly_resistance": {
         "x1_date": "2026-01-31",
         "x2_date": "2026-08-31",
-        "saved_score": 22.4358,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 22.4556,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "monthly_support": {
         "x1_date": "2023-04-30",
         "x2_date": "2026-06-30",
-        "saved_score": 18.6132,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 18.6355,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-01-23",
         "x2_date": "2026-11-06",
-        "saved_score": 19.0524,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 19.0306,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-04-03",
         "x2_date": "2026-05-15",
-        "saved_score": 25.3556,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 25.3756,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-08-28",
         "x2_date": "2026-11-06",
-        "saved_score": 42.5427,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 42.5059,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_support": {
         "x1_date": "2026-06-30",
         "x2_date": "2026-10-07",
-        "saved_score": 66.7844,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 66.7857,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       }
     },
     "LT": {
       "monthly_resistance": {
         "x1_date": "2017-05-31",
         "x2_date": "2024-06-30",
-        "saved_score": 23.5066,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 23.5333,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "monthly_support": {
         "x1_date": "2022-06-30",
         "x2_date": "2025-04-30",
-        "saved_score": 14.4978,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 14.4772,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-03-28",
         "x2_date": "2026-02-27",
-        "saved_score": 41.7939,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 41.8216,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-05-15",
         "x2_date": "2026-10-16",
-        "saved_score": 38.0136,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 37.992,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-06-25",
         "x2_date": "2026-11-23",
-        "saved_score": 75.4733,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 75.4387,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_support": {
         "x1_date": "2026-06-11",
         "x2_date": "2026-10-13",
-        "saved_score": 86.2715,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 86.2397,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       }
     },
     "M&M": {
       "monthly_resistance": {
         "x1_date": "2019-10-31",
         "x2_date": "2026-01-31",
-        "saved_score": 27.2496,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 27.2848,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "monthly_support": {
         "x1_date": "2022-03-31",
         "x2_date": "2023-03-31",
-        "saved_score": 17.0085,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 16.9862,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-11-29",
         "x2_date": "2026-01-09",
-        "saved_score": 69.7063,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 69.7425,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2024-03-15",
         "x2_date": "2026-10-09",
-        "saved_score": 19.8274,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 19.8041,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
-        "x1_date": "2026-01-05",
-        "x2_date": "2026-11-20",
-        "saved_score": 48.7741,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "x1_date": "2026-08-10",
+        "x2_date": "2026-12-16",
+        "saved_score": 67.433,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-04-02",
         "x2_date": "2026-10-08",
-        "saved_score": 22.6039,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 22.5698,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "MARUTI": {
       "monthly_support": {
         "x1_date": "2021-05-31",
         "x2_date": "2023-03-31",
-        "saved_score": 25.4479,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 25.4921,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-04-10",
         "x2_date": "2026-07-10",
-        "saved_score": 17.7182,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 17.6549,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2024-11-01",
         "x2_date": "2026-10-23",
-        "saved_score": 43.3279,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 43.3702,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-11-23",
         "x2_date": "2026-12-15",
-        "saved_score": 46.5989,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 50.5432,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-03-30",
         "x2_date": "2026-10-13",
-        "saved_score": 54.7736,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 54.8034,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "MAXHEALTH": {
       "monthly_resistance": {
         "x1_date": "2025-07-31",
         "x2_date": "2026-07-31",
-        "saved_score": 18.7422,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 18.8032,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-07-04",
         "x2_date": "2026-07-10",
-        "saved_score": 34.9574,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 35.0299,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2025-12-24",
         "x2_date": "2026-02-26",
-        "saved_score": 48.7263,
+        "saved_score": 48.6336,
         "updated_at": "2026-12-21T16:15:59+05:30"
       }
     },
@@ -2051,559 +2039,559 @@
       "monthly_resistance": {
         "x1_date": "2025-05-31",
         "x2_date": "2026-08-31",
-        "saved_score": 10.0038,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 9.9553,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-05-30",
         "x2_date": "2026-08-28",
-        "saved_score": 10.3954,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 10.3471,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2024-10-11",
         "x2_date": "2026-10-30",
-        "saved_score": 15.6532,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 15.69,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-08-26",
         "x2_date": "2026-12-09",
-        "saved_score": 31.1868,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 35.146,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-03-30",
         "x2_date": "2026-10-27",
-        "saved_score": 15.1132,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 15.1353,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "MUTHOOTFIN": {
       "monthly_support": {
         "x1_date": "2023-03-31",
         "x2_date": "2024-02-29",
-        "saved_score": 17.8815,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 17.8452,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-04-17",
         "x2_date": "2026-11-13",
-        "saved_score": 26.2575,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 26.3093,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2024-07-26",
         "x2_date": "2026-11-06",
-        "saved_score": 20.2491,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 20.212,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-05-07",
         "x2_date": "2026-11-12",
-        "saved_score": 43.1169,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 43.1589,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-03-23",
         "x2_date": "2026-11-02",
-        "saved_score": 23.4781,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 23.4278,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "NTPC": {
       "monthly_resistance": {
         "x1_date": "2024-09-30",
         "x2_date": "2026-04-30",
-        "saved_score": 13.7818,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 13.8058,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "monthly_support": {
         "x1_date": "2025-06-30",
         "x2_date": "2025-12-31",
-        "saved_score": 14.264,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 14.2458,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-10-04",
         "x2_date": "2026-05-01",
-        "saved_score": 10.368,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 10.392,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-05-09",
         "x2_date": "2026-10-23",
-        "saved_score": 59.2442,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 59.2267,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-07-27",
         "x2_date": "2026-11-30",
-        "saved_score": 39.1469,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 39.1577,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-06-25",
         "x2_date": "2026-10-23",
-        "saved_score": 62.3626,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 62.3315,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "NESTLEIND": {
       "monthly_resistance": {
         "x1_date": "2025-01-31",
         "x2_date": "2026-08-31",
-        "saved_score": 25.92,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 25.8569,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "monthly_support": {
         "x1_date": "2023-08-31",
         "x2_date": "2025-08-31",
-        "saved_score": 30.1186,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 30.1599,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-03-15",
         "x2_date": "2026-08-07",
-        "saved_score": 35.4397,
-        "updated_at": "2026-12-15T23:10:40+05:30"
+        "saved_score": 35.379,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2024-11-22",
         "x2_date": "2025-08-15",
-        "saved_score": 65.4918,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 65.533,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-08-07",
         "x2_date": "2026-11-26",
-        "saved_score": 55.159,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 59.1047,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-05-20",
         "x2_date": "2026-10-28",
-        "saved_score": 66.6811,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 66.7064,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "ONGC": {
       "monthly_support": {
         "x1_date": "2024-06-30",
         "x2_date": "2025-04-30",
-        "saved_score": 9.5557,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 9.5427,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-07-24",
         "x2_date": "2026-11-13",
-        "saved_score": 34.5695,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 34.5882,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-08-08",
         "x2_date": "2026-10-09",
-        "saved_score": 39.2542,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 39.239,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-08-19",
         "x2_date": "2026-12-01",
-        "saved_score": 155.019,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 155.0264,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-08-06",
         "x2_date": "2026-10-08",
-        "saved_score": 74.0366,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 74.0081,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "PIDILITIND": {
       "monthly_resistance": {
         "x1_date": "2022-01-31",
         "x2_date": "2024-09-30",
-        "saved_score": 17.7594,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 17.8281,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "monthly_support": {
         "x1_date": "2019-02-28",
         "x2_date": "2026-04-30",
-        "saved_score": 23.8175,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 23.7716,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-07-04",
         "x2_date": "2025-09-05",
-        "saved_score": 49.3114,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 49.3719,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2024-05-10",
         "x2_date": "2026-04-10",
-        "saved_score": 18.7124,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 18.6693,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-05-08",
         "x2_date": "2026-08-14",
-        "saved_score": 89.4325,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 89.4873,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-10-29",
         "x2_date": "2026-12-07",
-        "saved_score": 30.6132,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 30.6478,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "POLYCAB": {
       "monthly_support": {
         "x1_date": "2026-01-31",
         "x2_date": "2026-04-30",
-        "saved_score": 14.089,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 14.1491,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-06-26",
         "x2_date": "2026-10-16",
-        "saved_score": 42.5081,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 42.4498,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-01-30",
         "x2_date": "2026-11-20",
-        "saved_score": 35.1066,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 35.0404,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-09-25",
         "x2_date": "2026-11-12",
-        "saved_score": 42.1166,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 42.0366,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-04-02",
         "x2_date": "2026-11-19",
-        "saved_score": 56.0958,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 56.0193,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "PFC": {
       "monthly_support": {
         "x1_date": "2025-02-28",
         "x2_date": "2025-12-31",
-        "saved_score": 10.4653,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 10.4329,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-06-26",
         "x2_date": "2026-08-07",
-        "saved_score": 13.2578,
+        "saved_score": 13.302,
         "updated_at": "2026-12-17T16:15:59+05:30"
       },
       "weekly_support": {
         "x1_date": "2024-01-19",
         "x2_date": "2026-10-30",
-        "saved_score": 44.7721,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 44.8048,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-09-07",
         "x2_date": "2026-11-30",
-        "saved_score": 42.5521,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 42.5802,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-02-16",
         "x2_date": "2026-10-26",
-        "saved_score": 39.9543,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 39.9099,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "POWERGRID": {
       "monthly_resistance": {
         "x1_date": "2024-09-30",
         "x2_date": "2026-04-30",
-        "saved_score": 14.1681,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 14.1643,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "monthly_support": {
         "x1_date": "2020-03-31",
         "x2_date": "2021-02-28",
-        "saved_score": 21.0894,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 21.0942,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-08-02",
         "x2_date": "2026-05-01",
-        "saved_score": 22.8577,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 22.8536,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2024-03-15",
         "x2_date": "2026-10-23",
-        "saved_score": 40.2127,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 40.216,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-06-09",
         "x2_date": "2026-08-04",
-        "saved_score": 53.6617,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 53.6474,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-06-25",
         "x2_date": "2026-10-08",
-        "saved_score": 86.0645,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 86.0524,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "PNB": {
       "monthly_resistance": {
         "x1_date": "2019-04-30",
         "x2_date": "2024-04-30",
-        "saved_score": 18.9229,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 18.9498,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-07-18",
         "x2_date": "2026-11-20",
-        "saved_score": 31.0995,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 31.125,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-03-07",
         "x2_date": "2026-07-10",
-        "saved_score": 30.3559,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 30.3382,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-02-03",
         "x2_date": "2026-11-19",
-        "saved_score": 44.0764,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 44.0916,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-10-01",
         "x2_date": "2026-10-16",
-        "saved_score": 37.9891,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 37.9642,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "RELIANCE": {
       "monthly_resistance": {
         "x1_date": "2026-01-31",
         "x2_date": "2026-05-31",
-        "saved_score": 14.4421,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 14.4384,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "monthly_support": {
         "x1_date": "2022-03-31",
         "x2_date": "2025-04-30",
-        "saved_score": 14.7922,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 14.7925,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-02-06",
         "x2_date": "2026-11-27",
-        "saved_score": 22.6268,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 22.6277,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-06-06",
         "x2_date": "2026-10-16",
-        "saved_score": 47.1752,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 47.1737,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-10-07",
         "x2_date": "2026-11-26",
-        "saved_score": 73.8598,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 73.8381,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-06-30",
         "x2_date": "2026-10-13",
-        "saved_score": 70.3271,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 70.313,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "SBILIFE": {
       "monthly_resistance": {
         "x1_date": "2018-04-30",
         "x2_date": "2019-10-31",
-        "saved_score": 15.9359,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 15.9231,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "monthly_support": {
         "x1_date": "2020-03-31",
         "x2_date": "2025-02-28",
-        "saved_score": 19.4613,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 19.4713,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-09-06",
         "x2_date": "2025-11-28",
-        "saved_score": 37.7143,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 37.7019,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-04-03",
         "x2_date": "2026-09-18",
-        "saved_score": 34.3908,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 34.3983,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
-        "x1_date": "2026-06-22",
+        "x1_date": "2026-05-11",
         "x2_date": "2026-08-03",
-        "saved_score": 72.7707,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 69.7483,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-06-29",
         "x2_date": "2026-09-15",
-        "saved_score": 62.0312,
-        "updated_at": "2026-12-16T16:16:10+05:30"
+        "saved_score": 62.0269,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "MOTHERSON": {
       "monthly_resistance": {
         "x1_date": "2018-12-31",
         "x2_date": "2026-08-31",
-        "saved_score": 20.3698,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 20.4049,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-01-02",
         "x2_date": "2026-08-21",
-        "saved_score": 25.942,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 25.9773,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-04-03",
         "x2_date": "2026-10-30",
-        "saved_score": 14.7504,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 14.7233,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-08-10",
         "x2_date": "2026-11-30",
-        "saved_score": 71.0076,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 71.0326,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
-        "x1_date": "2026-10-26",
-        "x2_date": "2026-12-07",
-        "saved_score": 54.6396,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "x1_date": "2026-06-08",
+        "x2_date": "2026-10-26",
+        "saved_score": 46.8882,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "SHRIRAMFIN": {
       "monthly_support": {
         "x1_date": "2024-06-30",
         "x2_date": "2025-08-31",
-        "saved_score": 13.7748,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 13.7487,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-08-07",
         "x2_date": "2026-11-27",
-        "saved_score": 22.106,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 22.1499,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2023-10-27",
         "x2_date": "2025-08-29",
-        "saved_score": 14.4375,
+        "saved_score": 14.4111,
         "updated_at": "2026-12-15T23:10:41+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-08-06",
         "x2_date": "2026-08-26",
-        "saved_score": 32.9608,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 32.9951,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-05-14",
         "x2_date": "2026-10-28",
-        "saved_score": 43.059,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 43.0165,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "ENRIN": {
       "monthly_resistance": {
         "x1_date": "2025-09-30",
         "x2_date": "2026-05-31",
-        "saved_score": 9.7839,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 9.8171,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "monthly_support": {
         "x1_date": "2026-01-31",
         "x2_date": "2026-10-31",
-        "saved_score": 10.9684,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 10.9484,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-08-07",
         "x2_date": "2026-10-09",
-        "saved_score": 26.098,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 26.0672,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-01-23",
         "x2_date": "2026-10-23",
-        "saved_score": 18.9604,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 18.9402,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-09-22",
         "x2_date": "2026-12-03",
-        "saved_score": 62.7472,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 62.7639,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-10-23",
         "x2_date": "2026-11-23",
-        "saved_score": 34.278,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 34.2526,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "SIEMENS": {
       "monthly_resistance": {
         "x1_date": "2024-10-31",
         "x2_date": "2026-08-31",
-        "saved_score": 18.5961,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 18.6779,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "monthly_support": {
         "x1_date": "2023-10-31",
         "x2_date": "2026-01-31",
-        "saved_score": 22.3762,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 22.3139,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-03-28",
         "x2_date": "2026-08-28",
-        "saved_score": 50.797,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 50.8821,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-04-11",
         "x2_date": "2026-10-23",
-        "saved_score": 35.2257,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 35.162,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-04-23",
         "x2_date": "2026-08-04",
-        "saved_score": 89.7044,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 89.779,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-06-11",
         "x2_date": "2026-10-23",
-        "saved_score": 34.4735,
+        "saved_score": 34.4004,
         "updated_at": "2026-12-21T16:16:00+05:30"
       }
     },
@@ -2611,343 +2599,343 @@
       "monthly_resistance": {
         "x1_date": "2017-04-30",
         "x2_date": "2025-06-30",
-        "saved_score": 20.3544,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 20.3123,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-07-12",
         "x2_date": "2026-09-18",
-        "saved_score": 23.3859,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 23.3367,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-06-19",
         "x2_date": "2026-11-06",
-        "saved_score": 18.3786,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 18.4153,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-09-23",
         "x2_date": "2026-10-13",
-        "saved_score": 78.0317,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 77.9812,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-09-16",
         "x2_date": "2026-11-25",
-        "saved_score": 38.4676,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 38.4916,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "SBIN": {
       "monthly_resistance": {
         "x1_date": "2022-12-31",
         "x2_date": "2026-02-28",
-        "saved_score": 14.1807,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 14.2046,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "monthly_support": {
         "x1_date": "2023-10-31",
         "x2_date": "2025-03-31",
-        "saved_score": 17.5297,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 17.5151,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-04-24",
         "x2_date": "2026-11-27",
-        "saved_score": 18.5756,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 18.5968,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-12-05",
         "x2_date": "2026-05-22",
-        "saved_score": 41.9375,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 41.9199,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-04-20",
         "x2_date": "2026-11-23",
-        "saved_score": 31.6626,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 31.6739,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2025-12-30",
         "x2_date": "2026-10-26",
-        "saved_score": 123.9827,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 123.955,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "SUNPHARMA": {
       "monthly_resistance": {
         "x1_date": "2017-03-31",
         "x2_date": "2024-09-30",
-        "saved_score": 15.9136,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 15.9207,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "monthly_support": {
         "x1_date": "2024-06-30",
         "x2_date": "2025-09-30",
-        "saved_score": 25.7559,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 25.7508,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-03-13",
         "x2_date": "2026-05-22",
-        "saved_score": 30.2101,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 30.2046,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-01-30",
         "x2_date": "2026-10-23",
-        "saved_score": 42.2695,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 42.2645,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-09-21",
         "x2_date": "2026-11-30",
-        "saved_score": 34.59,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 34.5753,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-10-22",
         "x2_date": "2026-12-04",
-        "saved_score": 82.3192,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 82.3092,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "TVSMOTOR": {
       "monthly_resistance": {
         "x1_date": "2021-11-30",
         "x2_date": "2024-09-30",
-        "saved_score": 22.4478,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 22.4737,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-09-12",
         "x2_date": "2026-08-28",
-        "saved_score": 42.6028,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 42.6293,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-06-13",
         "x2_date": "2025-07-25",
-        "saved_score": 28.9739,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 28.9537,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-08-10",
         "x2_date": "2026-11-25",
-        "saved_score": 58.7631,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 58.78,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-11-18",
         "x2_date": "2026-12-14",
-        "saved_score": 42.5841,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 46.5445,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "TATACAP": {
       "monthly_resistance": {
         "x1_date": "2026-01-31",
         "x2_date": "2026-08-31",
-        "saved_score": 14.4884,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 14.4799,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "monthly_support": {
         "x1_date": "2025-11-30",
         "x2_date": "2026-06-30",
-        "saved_score": 22.2611,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 22.265,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-08-07",
         "x2_date": "2026-11-13",
-        "saved_score": 22.7571,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 22.7543,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-11-21",
         "x2_date": "2026-06-05",
-        "saved_score": 25.9737,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 25.9775,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-08-27",
         "x2_date": "2026-11-25",
-        "saved_score": 66.8598,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 66.8467,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-03-16",
         "x2_date": "2026-06-02",
-        "saved_score": 40.9974,
-        "updated_at": "2026-12-17T16:16:00+05:30"
+        "saved_score": 40.9912,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "TCS": {
       "monthly_resistance": {
         "x1_date": "2024-12-31",
         "x2_date": "2026-02-28",
-        "saved_score": 10.4674,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 10.4157,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "monthly_support": {
         "x1_date": "2018-10-31",
         "x2_date": "2026-07-31",
-        "saved_score": 19.8498,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 19.8914,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-03-28",
         "x2_date": "2025-12-26",
-        "saved_score": 42.0348,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 41.9786,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-10-02",
         "x2_date": "2026-11-20",
-        "saved_score": 22.5107,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 22.5218,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-04-09",
         "x2_date": "2026-11-26",
-        "saved_score": 63.9818,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 63.916,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-09-29",
         "x2_date": "2026-11-20",
-        "saved_score": 62.6443,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 66.6814,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "TATACONSUM": {
       "monthly_resistance": {
         "x1_date": "2025-04-30",
         "x2_date": "2026-01-31",
-        "saved_score": 26.0237,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 26.1218,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-05-02",
         "x2_date": "2025-11-07",
-        "saved_score": 49.6888,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 49.7863,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-06-20",
         "x2_date": "2026-10-02",
-        "saved_score": 38.719,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 38.6461,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-06-16",
         "x2_date": "2026-11-25",
-        "saved_score": 39.3994,
+        "saved_score": 39.4814,
         "updated_at": "2026-12-22T16:15:56+05:30"
       },
       "daily_support": {
         "x1_date": "2026-04-02",
         "x2_date": "2026-10-05",
-        "saved_score": 50.7059,
-        "updated_at": "2026-12-21T16:16:00+05:30"
+        "saved_score": 50.6232,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "TMCV": {
       "monthly_resistance": {
         "x1_date": "2026-02-28",
         "x2_date": "2026-08-31",
-        "saved_score": 14.3648,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 14.4233,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "monthly_support": {
         "x1_date": "2026-06-30",
         "x2_date": "2026-10-31",
-        "saved_score": 10.9155,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 10.8705,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-02-27",
         "x2_date": "2026-11-13",
-        "saved_score": 27.6005,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 27.6573,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-06-12",
         "x2_date": "2026-10-30",
-        "saved_score": 11.0552,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 11.0101,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-08-20",
         "x2_date": "2026-11-25",
-        "saved_score": 26.5204,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 26.5681,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-09-16",
         "x2_date": "2026-10-01",
-        "saved_score": 17.4531,
-        "updated_at": "2026-12-22T16:15:56+05:30"
+        "saved_score": 17.3945,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "TMPV": {
       "weekly_resistance": {
         "x1_date": "2024-08-02",
         "x2_date": "2026-11-13",
-        "saved_score": 28.2236,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 28.2787,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-05-15",
         "x2_date": "2026-11-20",
-        "saved_score": 18.6796,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 18.6376,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-08-05",
         "x2_date": "2026-11-12",
-        "saved_score": 38.5339,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 38.5738,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       },
       "daily_support": {
         "x1_date": "2026-04-30",
         "x2_date": "2026-09-29",
-        "saved_score": 62.9651,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 62.9135,
+        "updated_at": "2026-12-23T16:15:57+05:30"
       }
     },
     "TATAPOWER": {
       "monthly_support": {
         "x1_date": "2025-08-31",
         "x2_date": "2026-01-31",
-        "saved_score": 9.9358,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 9.9748,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-05-01",
         "x2_date": "2026-11-13",
-        "saved_score": 10.5197,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 10.475,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-05-15",
         "x2_date": "2026-09-04",
-        "saved_score": 30.3475,
+        "saved_score": 30.387,
         "updated_at": "2026-12-17T16:16:00+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-07-21",
         "x2_date": "2026-09-15",
-        "saved_score": 93.8438,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 93.7845,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "daily_support": {
         "x1_date": "2026-06-12",
         "x2_date": "2026-08-31",
-        "saved_score": 62.0172,
+        "saved_score": 62.0433,
         "updated_at": "2026-12-21T16:16:00+05:30"
       }
     },
@@ -2955,314 +2943,332 @@
       "monthly_support": {
         "x1_date": "2023-03-31",
         "x2_date": "2025-04-30",
-        "saved_score": 26.2628,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 26.27,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-08-07",
         "x2_date": "2026-11-13",
-        "saved_score": 17.7844,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 17.7757,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-08-01",
         "x2_date": "2025-08-29",
-        "saved_score": 33.594,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 33.6015,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-08-27",
         "x2_date": "2026-11-09",
-        "saved_score": 49.8689,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 49.8491,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "daily_support": {
         "x1_date": "2026-08-31",
         "x2_date": "2026-11-25",
-        "saved_score": 38.7131,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 38.7026,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       }
     },
     "TECHM": {
       "monthly_resistance": {
         "x1_date": "2022-09-30",
         "x2_date": "2024-12-31",
-        "saved_score": 17.8325,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 17.691,
+        "updated_at": "2026-12-23T16:15:58+05:30"
+      },
+      "monthly_support": {
+        "x1_date": "2020-03-31",
+        "x2_date": "2025-04-30",
+        "saved_score": 30.6087,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-04-24",
         "x2_date": "2026-07-31",
-        "saved_score": 34.3278,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 34.2049,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-03-13",
         "x2_date": "2026-10-16",
-        "saved_score": 25.9978,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 26.0894,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-06-02",
         "x2_date": "2026-11-06",
-        "saved_score": 91.3777,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 91.2447,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "daily_support": {
-        "x1_date": "2026-11-19",
-        "x2_date": "2026-12-03",
-        "saved_score": 30.4106,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "x1_date": "2026-03-09",
+        "x2_date": "2026-07-01",
+        "saved_score": 37.194,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       }
     },
     "TITAN": {
       "monthly_resistance": {
         "x1_date": "2019-10-31",
         "x2_date": "2026-08-31",
-        "saved_score": 32.0,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 32.0402,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "monthly_support": {
         "x1_date": "2025-04-30",
         "x2_date": "2025-09-30",
-        "saved_score": 17.997,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 17.9649,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-06-21",
         "x2_date": "2026-08-28",
-        "saved_score": 39.6483,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 39.6886,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-01-30",
         "x2_date": "2026-10-23",
-        "saved_score": 34.587,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 34.5549,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-02-26",
         "x2_date": "2026-08-27",
-        "saved_score": 94.3917,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 94.4223,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "daily_support": {
-        "x1_date": "2026-10-23",
-        "x2_date": "2026-12-03",
-        "saved_score": 50.5913,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "x1_date": "2026-05-13",
+        "x2_date": "2026-10-23",
+        "saved_score": 38.9648,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       }
     },
     "TORNTPHARM": {
       "monthly_resistance": {
         "x1_date": "2018-09-30",
         "x2_date": "2026-08-31",
-        "saved_score": 16.5433,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 16.5731,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "monthly_support": {
         "x1_date": "2025-03-31",
         "x2_date": "2025-10-31",
-        "saved_score": 29.9941,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 29.9699,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-09-26",
         "x2_date": "2026-08-07",
-        "saved_score": 22.3157,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 22.3457,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "weekly_support": {
         "x1_date": "2023-09-01",
         "x2_date": "2025-06-06",
-        "saved_score": 58.2376,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 58.2149,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-08-20",
         "x2_date": "2026-11-30",
-        "saved_score": 51.0505,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 51.0694,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "daily_support": {
         "x1_date": "2026-04-23",
         "x2_date": "2026-11-19",
-        "saved_score": 83.6387,
+        "saved_score": 83.604,
         "updated_at": "2026-12-15T23:10:42+05:30"
       }
     },
     "TRENT": {
+      "monthly_support": {
+        "x1_date": "2023-01-31",
+        "x2_date": "2026-03-31",
+        "saved_score": 14.2822,
+        "updated_at": "2026-12-23T16:15:58+05:30"
+      },
       "weekly_resistance": {
         "x1_date": "2026-02-13",
         "x2_date": "2026-07-03",
-        "saved_score": 13.45,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 13.4111,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-04-03",
         "x2_date": "2026-10-02",
-        "saved_score": 14.1257,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 14.151,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "daily_resistance": {
         "x1_date": "2025-12-26",
         "x2_date": "2026-12-02",
-        "saved_score": 28.843,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 28.8076,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "daily_support": {
         "x1_date": "2026-05-04",
         "x2_date": "2026-10-01",
-        "saved_score": 50.2521,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 50.2615,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       }
     },
     "ULTRACEMCO": {
       "monthly_resistance": {
         "x1_date": "2018-12-31",
         "x2_date": "2024-09-30",
-        "saved_score": 38.6424,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 38.6774,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "monthly_support": {
         "x1_date": "2023-01-31",
         "x2_date": "2026-03-31",
-        "saved_score": 22.9717,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 22.9461,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-07-05",
         "x2_date": "2025-07-25",
-        "saved_score": 69.8963,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 69.9281,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "weekly_support": {
         "x1_date": "2023-08-18",
         "x2_date": "2026-03-27",
-        "saved_score": 59.8708,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 59.8453,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-06-15",
         "x2_date": "2026-07-22",
-        "saved_score": 56.9086,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 56.9283,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "daily_support": {
         "x1_date": "2026-07-08",
         "x2_date": "2026-10-12",
-        "saved_score": 46.1618,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 46.1254,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       }
     },
     "UNIONBANK": {
       "monthly_resistance": {
         "x1_date": "2026-02-28",
         "x2_date": "2026-08-31",
-        "saved_score": 18.4462,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 18.3851,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-03-08",
         "x2_date": "2026-02-27",
-        "saved_score": 35.0589,
+        "saved_score": 35.1284,
         "updated_at": "2026-12-17T16:16:00+05:30"
       },
       "weekly_support": {
         "x1_date": "2025-01-17",
         "x2_date": "2025-08-29",
-        "saved_score": 41.7413,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 41.6867,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-05-29",
         "x2_date": "2026-08-18",
-        "saved_score": 53.6161,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 53.6733,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "daily_support": {
         "x1_date": "2026-07-08",
         "x2_date": "2026-10-15",
-        "saved_score": 38.5226,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 38.4587,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       }
     },
     "VBL": {
       "monthly_resistance": {
         "x1_date": "2024-07-31",
         "x2_date": "2026-06-30",
-        "saved_score": 14.0421,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 14.0003,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "monthly_support": {
         "x1_date": "2025-03-31",
         "x2_date": "2026-03-31",
-        "saved_score": 9.9097,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 9.938,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-08-02",
         "x2_date": "2026-06-19",
-        "saved_score": 30.874,
+        "saved_score": 30.8324,
         "updated_at": "2026-12-17T16:16:00+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-03-27",
         "x2_date": "2026-10-23",
-        "saved_score": 18.4988,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 18.5312,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-08-10",
         "x2_date": "2026-11-30",
-        "saved_score": 119.122,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 119.0766,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "daily_support": {
         "x1_date": "2026-03-23",
         "x2_date": "2026-10-23",
-        "saved_score": 27.4311,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 27.4535,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       }
     },
     "VAML": {
       "daily_resistance": {
-        "x1_date": "2026-09-09",
-        "x2_date": "2026-11-17",
-        "saved_score": 46.562,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "x1_date": "2026-08-06",
+        "x2_date": "2026-12-08",
+        "saved_score": 23.5241,
+        "updated_at": "2026-12-23T16:15:58+05:30"
+      },
+      "daily_support": {
+        "x1_date": "2026-06-29",
+        "x2_date": "2026-10-26",
+        "saved_score": 14.9033,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       }
     },
     "VEDL": {
       "monthly_support": {
         "x1_date": "2025-04-30",
         "x2_date": "2026-07-31",
-        "saved_score": 14.6651,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 14.6676,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2026-08-28",
         "x2_date": "2026-11-06",
-        "saved_score": 18.0585,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 18.0568,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "weekly_support": {
         "x1_date": "2023-09-29",
         "x2_date": "2026-10-30",
-        "saved_score": 25.0529,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 25.0459,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-09-09",
         "x2_date": "2026-11-05",
-        "saved_score": 37.9639,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 37.9486,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "daily_support": {
         "x1_date": "2026-04-30",
         "x2_date": "2026-10-26",
-        "saved_score": 19.2771,
-        "updated_at": "2026-12-22T16:15:57+05:30"
+        "saved_score": 19.2687,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       }
     },
     "IDEA": {
@@ -3301,114 +3307,114 @@
       "monthly_resistance": {
         "x1_date": "2025-02-28",
         "x2_date": "2025-12-31",
-        "saved_score": 13.9879,
-        "updated_at": "2026-12-22T16:16:05+05:30"
+        "saved_score": 13.9356,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "monthly_support": {
         "x1_date": "2023-10-31",
         "x2_date": "2026-09-30",
-        "saved_score": 18.5973,
-        "updated_at": "2026-12-22T16:16:05+05:30"
+        "saved_score": 18.6372,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2025-12-26",
         "x2_date": "2026-11-13",
-        "saved_score": 39.0727,
-        "updated_at": "2026-12-22T16:16:05+05:30"
+        "saved_score": 39.0265,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "weekly_support": {
         "x1_date": "2023-10-27",
         "x2_date": "2026-10-02",
-        "saved_score": 24.1689,
-        "updated_at": "2026-12-22T16:16:05+05:30"
+        "saved_score": 24.2088,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-06-17",
         "x2_date": "2026-12-09",
-        "saved_score": 79.4487,
-        "updated_at": "2026-12-22T16:16:05+05:30"
+        "saved_score": 79.3826,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "daily_support": {
         "x1_date": "2026-07-02",
         "x2_date": "2026-09-29",
-        "saved_score": 17.7794,
-        "updated_at": "2026-12-22T16:16:05+05:30"
+        "saved_score": 17.805,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       }
     },
     "ZYDUSLIFE": {
       "monthly_resistance": {
         "x1_date": "2017-06-30",
         "x2_date": "2024-08-31",
-        "saved_score": 11.3816,
-        "updated_at": "2026-12-22T16:16:05+05:30"
+        "saved_score": 11.3726,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "monthly_support": {
         "x1_date": "2026-04-30",
         "x2_date": "2026-09-30",
-        "saved_score": 14.2281,
-        "updated_at": "2026-12-22T16:16:05+05:30"
+        "saved_score": 14.2394,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-12-13",
         "x2_date": "2026-10-02",
-        "saved_score": 47.6852,
-        "updated_at": "2026-12-22T16:16:05+05:30"
+        "saved_score": 47.6929,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-04-03",
         "x2_date": "2026-11-27",
-        "saved_score": 30.5662,
-        "updated_at": "2026-12-22T16:16:05+05:30"
+        "saved_score": 30.5763,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-05-20",
         "x2_date": "2026-08-12",
-        "saved_score": 78.1545,
-        "updated_at": "2026-12-22T16:16:05+05:30"
+        "saved_score": 78.1334,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       },
       "daily_support": {
         "x1_date": "2026-07-02",
         "x2_date": "2026-07-28",
-        "saved_score": 117.0151,
-        "updated_at": "2026-12-22T16:16:05+05:30"
+        "saved_score": 117.011,
+        "updated_at": "2026-12-23T16:15:58+05:30"
       }
     },
     "ICICIBANK": {
       "monthly_resistance": {
         "x1_date": "2023-07-31",
         "x2_date": "2024-12-31",
-        "saved_score": 37.9336,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 37.9652,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "monthly_support": {
         "x1_date": "2022-03-31",
         "x2_date": "2026-04-30",
-        "saved_score": 22.685,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 22.6628,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_resistance": {
         "x1_date": "2024-11-01",
         "x2_date": "2025-07-25",
-        "saved_score": 61.6864,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 61.7177,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "weekly_support": {
         "x1_date": "2026-04-03",
         "x2_date": "2026-10-02",
-        "saved_score": 34.0789,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 34.0558,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_resistance": {
         "x1_date": "2026-05-26",
         "x2_date": "2026-06-15",
-        "saved_score": 68.602,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 68.6199,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       },
       "daily_support": {
         "x1_date": "2026-09-29",
         "x2_date": "2026-10-28",
-        "saved_score": 46.0404,
-        "updated_at": "2026-12-22T16:15:55+05:30"
+        "saved_score": 46.009,
+        "updated_at": "2026-12-23T16:15:56+05:30"
       }
     }
   }
