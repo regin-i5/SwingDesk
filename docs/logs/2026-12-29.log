@@ -62,3 +62,12 @@ Slot=14:35 IST (lag +1.0m) | Duration=0.92s | Slots=3/3 | Avail=₹25,891.65 | B
   - APOLLOHOSP   [ENTRY_MISSED] WAITING_FOR_ENTRY -> REJECTED | Setup=RETEST (PHARMA_HEALTHCARE) Plan=2026-12-28 E1=9392.35 E2=9720.05 LTP=9395.5 Candles=12 (13:35..14:30) | Reason=PULLBACK_NO_DIP At=13:45:00 OHLC=(9391.0/9400.0/9390.0/9395.5) | MISSED (Market regime PULLBACK (Nifty <= 20 EMA): RETEST dip entries paused.)
   - ETERNAL      [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (AVIATION_SERVICES) Plan=2026-12-28 E1=396.35 E2=419.25 LTP=409.25 Candles=12 (13:35..14:30) | Low ₹408.75 at 13:45 IST stayed +3.13% above Entry (₹396.35).
 
+==============================================================================
+[29 Dec 2026, 03:35 PM IST] RUN=52497291484 | TRIGGER=workflow_dispatch | STATUS=SUCCESS
+Slot=15:35 IST (lag +0.9m) | Duration=1.43s | Slots=3/3 | Avail=₹25,891.65 | Blocked=₹13,226.40 | Scanned=5 Hits=0 NotHit=1 Missed=0 GapSkip=1 Exits=0 Errors=0
+  - AXISBANK     [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=RETEST (BANKING) Plan=2026-12-17 E1=1414.0 E2=1481.05 LTP=1397.5 Candles=11 (14:35..15:25) | Holding 3 qty: LTP ₹1,397.50 | Unrl P&L ₹-49.50 (-1.17%) | SL ₹1,350.70 | T2 ₹1,628.55.
+  - BSE          [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=BREAKOUT (FINANCIAL_SERVICES) Plan=2026-12-18 E1=4012.8 E2=4350.85 LTP=4200.0 Candles=11 (14:35..15:25) | Holding 1 qty: LTP ₹4,200.00 | Unrl P&L ₹-155.60 (-3.57%) | SL ₹4,012.80 | T2 ₹5,094.55.
+  - BANKBARODA   [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=BREAKOUT (BANKING) Plan=2026-12-18 E1=289.3 E2=305.05 LTP=289.5 Candles=11 (14:35..15:25) | Holding 16 qty: LTP ₹289.50 | Unrl P&L ₹+3.20 (+0.07%) | SL ₹279.90 | T2 ₹338.25.
+  - HAL          [ENTRY_SKIPPED_GAP_DOWN] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (INFRA_CAPITAL_GOODS) Plan=2026-12-28 E1=5547.2 E2=5965.05 LTP=5451.0 Candles=11 (14:35..15:25) | Reason=GAP_DOWN_GUARD At=14:35:00 OHLC=(5443.0/5447.5/5442.0/5447.0) | Skipped dip Entry 1 on gap-down (-1.88%): Open ₹5,443.00 vs E1 ₹5,547.20.
+  - ETERNAL      [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (AVIATION_SERVICES) Plan=2026-12-28 E1=396.35 E2=419.25 LTP=411.45 Candles=11 (14:35..15:25) | Low ₹408.85 at 15:25 IST stayed +3.15% above Entry (₹396.35).
+
