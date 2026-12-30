@@ -27,3 +27,12 @@ Slot=11:35 IST (lag +0.8m) | Duration=2.01s | Slots=3/3 | Avail=₹25,891.65 | B
   - APOLLOHOSP   [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (PHARMA_HEALTHCARE) Plan=2026-12-29 E1=9394.85 E2=9720.05 LTP=9474.0 Candles=12 (10:35..11:30) | Low ₹9,474.00 at 11:30 IST stayed +0.84% above Entry (₹9,394.85).
   - BOSCHLTD     [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=BREAKOUT (AUTO) Plan=2026-12-29 E1=2741.25 E2=2858.8 LTP=2780.0 Candles=12 (10:35..11:30) | Low ₹2,770.00 at 10:45 IST stayed +1.05% above Entry (₹2,741.25).
 
+==============================================================================
+[30 Dec 2026, 12:35 PM IST] RUN=52699934649 | TRIGGER=workflow_dispatch | STATUS=SUCCESS
+Slot=12:35 IST (lag +1.0m) | Duration=1.37s | Slots=3/3 | Avail=₹25,891.65 | Blocked=₹13,226.40 | Scanned=5 Hits=0 NotHit=2 Missed=0 GapSkip=0 Exits=0 Errors=0
+  - AXISBANK     [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=RETEST (BANKING) Plan=2026-12-17 E1=1414.0 E2=1481.05 LTP=1390.8 Candles=12 (11:35..12:30) | Holding 3 qty: LTP ₹1,390.80 | Unrl P&L ₹-69.60 (-1.64%) | SL ₹1,350.70 | T2 ₹1,628.55.
+  - BSE          [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=BREAKOUT (FINANCIAL_SERVICES) Plan=2026-12-18 E1=4012.8 E2=4350.85 LTP=4071.1 Candles=12 (11:35..12:30) | Holding 1 qty: LTP ₹4,071.10 | Unrl P&L ₹-284.50 (-6.53%) | SL ₹4,012.80 | T2 ₹5,094.55.
+  - BANKBARODA   [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=BREAKOUT (BANKING) Plan=2026-12-18 E1=289.3 E2=305.05 LTP=287.1 Candles=12 (11:35..12:30) | Holding 16 qty: LTP ₹287.10 | Unrl P&L ₹-35.20 (-0.76%) | SL ₹279.90 | T2 ₹338.25.
+  - APOLLOHOSP   [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (PHARMA_HEALTHCARE) Plan=2026-12-29 E1=9394.85 E2=9720.05 LTP=9460.5 Candles=12 (11:35..12:30) | Low ₹9,450.00 at 12:20 IST stayed +0.59% above Entry (₹9,394.85).
+  - BOSCHLTD     [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=BREAKOUT (AUTO) Plan=2026-12-29 E1=2741.25 E2=2858.8 LTP=2800.0 Candles=12 (11:35..12:30) | Low ₹2,770.00 at 11:40 IST stayed +1.05% above Entry (₹2,741.25).
+
