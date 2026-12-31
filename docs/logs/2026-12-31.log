@@ -1,0 +1,9 @@
+==============================================================================
+[31 Dec 2026, 09:35 AM IST] RUN=52898572989 | TRIGGER=workflow_dispatch | STATUS=SUCCESS
+Slot=09:35 IST (lag +0.9m) | Duration=1.35s | Slots=2/3 | Avail=₹29,879.79 | Blocked=₹8,870.80 | Scanned=3 Hits=0 NotHit=1 Missed=0 GapSkip=0 Exits=0 Errors=0
+  * [PLAN_PRUNED] APOLLOHOSP (Plan 2026-12-29): Pruned stale WAITING_FOR_ENTRY (signal 2026-12-29): no longer READY NOW in 2026-12-30 plan (30 Dec 2026, 04:28 PM IST).
+  * [PLAN_PRUNED] BOSCHLTD (Plan 2026-12-29): Pruned stale WAITING_FOR_ENTRY (signal 2026-12-29): no longer READY NOW in 2026-12-30 plan (30 Dec 2026, 04:28 PM IST).
+  - AXISBANK     [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=RETEST (BANKING) Plan=2026-12-17 E1=1414.0 E2=1481.05 LTP=1396.5 Candles=4 (09:15..09:30) | Holding 3 qty: LTP ₹1,396.50 | Unrl P&L ₹-52.50 (-1.24%) | SL ₹1,350.70 | T2 ₹1,628.55.
+  - BANKBARODA   [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=BREAKOUT (BANKING) Plan=2026-12-18 E1=289.3 E2=305.05 LTP=287.3 Candles=4 (09:15..09:30) | Holding 16 qty: LTP ₹287.30 | Unrl P&L ₹-32.00 (-0.69%) | SL ₹279.90 | T2 ₹338.25.
+  - DMART        [ENTRY_NOT_HIT] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=BREAKOUT (AVIATION_SERVICES) Plan=2026-12-30 E1=3485.05 E2=3554.95 LTP=3498.4 Candles=4 (09:15..09:30) | Low ₹3,487.50 at 09:15 IST stayed +0.07% above Entry (₹3,485.05).
+
