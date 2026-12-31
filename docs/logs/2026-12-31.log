@@ -14,3 +14,9 @@ Slot=10:35 IST (lag +1.1m) | Duration=0.56s | Slots=2/3 | Avail=₹29,879.79 | B
   - BANKBARODA   [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=BREAKOUT (BANKING) Plan=2026-12-18 E1=289.3 E2=305.05 LTP=286.15 Candles=12 (09:35..10:30) | Holding 16 qty: LTP ₹286.15 | Unrl P&L ₹-50.40 (-1.09%) | SL ₹279.90 | T2 ₹338.25.
   - DMART        [ENTRY_MISSED] WAITING_FOR_ENTRY -> REJECTED | Setup=BREAKOUT (AVIATION_SERVICES) Plan=2026-12-30 E1=3485.05 E2=3554.95 LTP=3491.4 Candles=12 (09:35..10:30) | Reason=PULLBACK_NO_DIP At=10:00:00 OHLC=(3490.0/3493.0/3484.5/3491.4) | MISSED (Market regime PULLBACK (Nifty <= 20 EMA): BREAKOUT dip entries paused.)
 
+==============================================================================
+[31 Dec 2026, 11:35 AM IST] RUN=52913122427 | TRIGGER=workflow_dispatch | STATUS=SUCCESS
+Slot=11:35 IST (lag +0.8m) | Duration=0.59s | Slots=2/3 | Avail=₹29,879.79 | Blocked=₹8,870.80 | Scanned=2 Hits=0 NotHit=0 Missed=0 GapSkip=0 Exits=0 Errors=0
+  - AXISBANK     [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=RETEST (BANKING) Plan=2026-12-17 E1=1414.0 E2=1481.05 LTP=1386.5 Candles=12 (10:35..11:30) | Holding 3 qty: LTP ₹1,386.50 | Unrl P&L ₹-82.50 (-1.94%) | SL ₹1,350.70 | T2 ₹1,628.55.
+  - BANKBARODA   [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=BREAKOUT (BANKING) Plan=2026-12-18 E1=289.3 E2=305.05 LTP=286.0 Candles=12 (10:35..11:30) | Holding 16 qty: LTP ₹286.00 | Unrl P&L ₹-52.80 (-1.14%) | SL ₹279.90 | T2 ₹338.25.
+
