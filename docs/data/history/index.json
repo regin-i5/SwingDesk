@@ -1,6 +1,24 @@
 {
   "dates": [
     {
+      "date": "2026-12-31",
+      "generated_at_ist": "31 Dec 2026, 04:21 PM IST",
+      "summary_text": "Scanned 100 stocks → 6 Shortlisted → 1 READY NOW",
+      "ready_now_count": 1,
+      "shortlisted_count": 6,
+      "ready_symbols": [
+        "APOLLOHOSP"
+      ],
+      "all_symbols": [
+        "APOLLOHOSP",
+        "ABB",
+        "TORNTPHARM",
+        "SUNPHARMA",
+        "MAXHEALTH",
+        "SIEMENS"
+      ]
+    },
+    {
       "date": "2026-12-30",
       "generated_at_ist": "30 Dec 2026, 04:28 PM IST",
       "summary_text": "Scanned 100 stocks → 6 Shortlisted → 1 READY NOW",
