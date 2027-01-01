@@ -1,8 +1,8 @@
 {
   "meta": {
-    "last_refreshed_ist": "01 Jan 2027, 09:36 AM IST",
-    "last_refreshed_iso": "2027-01-01T09:36:10+05:30",
-    "next_order_seq": 95,
+    "last_refreshed_ist": "01 Jan 2027, 10:35 AM IST",
+    "last_refreshed_iso": "2027-01-01T10:35:52+05:30",
+    "next_order_seq": 96,
     "market_regime": {
       "regime": "PULLBACK",
       "nifty_close": 25309.9,
@@ -20,7 +20,7 @@
     "available_to_trade_inr": 29879.79,
     "blocked_margin_inr": 8870.8,
     "realized_pnl_net_inr": -1249.41,
-    "unrealized_pnl_inr": -78.8,
+    "unrealized_pnl_inr": 8.1,
     "open_positions_count": 2,
     "max_parallel_trades": 3,
     "effective_max_parallel_trades": 2,
@@ -66,13 +66,13 @@
       "total_open_qty": 3,
       "blocked_capital_inr": 4242.0,
       "active_sl": 1350.7,
-      "ltp": 1393.6,
-      "unrealized_pnl_inr": -61.2,
-      "unrealized_pnl_pct": -1.44,
+      "ltp": 1418.3,
+      "unrealized_pnl_inr": 12.9,
+      "unrealized_pnl_pct": 0.3,
       "entry_date": "2026-12-18",
       "entry_timestamp_ist": "2026-12-18T13:25:00+05:30",
-      "last_checked_ist": "2027-01-01T09:30:00+05:30",
-      "last_evaluated_ts": "2027-01-01T09:30:00+05:30",
+      "last_checked_ist": "2027-01-01T10:30:00+05:30",
+      "last_evaluated_ts": "2027-01-01T10:30:00+05:30",
       "rejected_date": null,
       "gap_down_paused_date": null,
       "t2_rejected_date": null,
@@ -117,13 +117,13 @@
       "total_open_qty": 16,
       "blocked_capital_inr": 4628.8,
       "active_sl": 279.9,
-      "ltp": 288.2,
-      "unrealized_pnl_inr": -17.6,
-      "unrealized_pnl_pct": -0.38,
+      "ltp": 289.0,
+      "unrealized_pnl_inr": -4.8,
+      "unrealized_pnl_pct": -0.1,
       "entry_date": "2026-12-21",
       "entry_timestamp_ist": "2026-12-21T15:00:00+05:30",
-      "last_checked_ist": "2027-01-01T09:30:00+05:30",
-      "last_evaluated_ts": "2027-01-01T09:30:00+05:30",
+      "last_checked_ist": "2027-01-01T10:30:00+05:30",
+      "last_evaluated_ts": "2027-01-01T10:30:00+05:30",
       "rejected_date": null,
       "gap_down_paused_date": null,
       "t2_rejected_date": null,
@@ -147,7 +147,7 @@
       "signal_date": "2026-12-31",
       "plan_generated_at": "31 Dec 2026, 04:21 PM IST",
       "queued_at_ist": "2027-01-01T09:36:10+05:30",
-      "status": "WAITING_FOR_ENTRY",
+      "status": "REJECTED",
       "primary_setup": "RETEST",
       "setup_type": "RETEST",
       "return_10d_pct": 0.54,
@@ -171,21 +171,22 @@
       "total_open_qty": 0,
       "blocked_capital_inr": 0.0,
       "active_sl": 9174.5,
-      "ltp": 9531.0,
+      "ltp": 9522.5,
       "unrealized_pnl_inr": 0.0,
       "unrealized_pnl_pct": 0.0,
       "entry_date": null,
       "entry_timestamp_ist": null,
-      "last_checked_ist": "2027-01-01T09:30:00+05:30",
-      "last_evaluated_ts": "2027-01-01T09:30:00+05:30",
-      "rejected_date": null,
+      "last_checked_ist": "2027-01-01T09:50:00+05:30",
+      "last_evaluated_ts": "2027-01-01T09:50:00+05:30",
+      "rejected_date": "2027-01-01",
       "gap_down_paused_date": null,
-      "dip_touched": true,
-      "dip_touched_date": "2027-01-01",
+      "dip_touched": false,
+      "dip_touched_date": null,
       "dip_failed_date": null,
       "t2_rejected_date": null,
       "sessions_held": 0,
-      "trading_dates_seen": []
+      "trading_dates_seen": [],
+      "rejection_reason": "MARKET_REGIME"
     }
   ],
   "closed_trades": [
@@ -1741,6 +1742,27 @@
       "notes": "Auto-queued from 2026-12-31 scan (RETEST, PHARMA_HEALTHCARE, plan 31 Dec 2026, 04:21 PM IST).",
       "plan_date": "2026-12-31",
       "plan_generated_at": "31 Dec 2026, 04:21 PM IST"
+    },
+    {
+      "order_id": "PT-00095",
+      "timestamp_ist": "2027-01-01T09:50:00+05:30",
+      "symbol": "APOLLOHOSP",
+      "action": "REJECTED_MARKET_REGIME",
+      "qty": 1,
+      "price": 9522.5,
+      "charges_inr": 0.0,
+      "pnl_inr": null,
+      "notes": "Market regime PULLBACK (Nifty <= 20 EMA): RETEST dip entries paused.",
+      "trigger_ohlc": {
+        "open": 9519.5,
+        "high": 9534.0,
+        "low": 9516.0,
+        "close": 9522.5,
+        "volume": 1147
+      },
+      "fill_reason": "PULLBACK_NO_DIP",
+      "plan_date": "2026-12-31",
+      "plan_generated_at": "31 Dec 2026, 04:21 PM IST"
     }
   ],
   "strategy_stats": {
@@ -1749,7 +1771,7 @@
     "losing_trades": 6,
     "win_rate_pct": 0.0,
     "realized_pnl_net_inr": -1249.41,
-    "unrealized_pnl_inr": -78.8,
+    "unrealized_pnl_inr": 8.1,
     "avg_rr_achieved": -1.19,
     "profit_factor": 0.0,
     "avg_hold_days": 4.0,
@@ -1765,5 +1787,11 @@
     "reinvested_profits_inr": 0.0,
     "reinvest_realized_pnl": false
   },
-  "session_rejections": {}
+  "session_rejections": {
+    "APOLLOHOSP": {
+      "date": "2027-01-01",
+      "reason": "MARKET_REGIME",
+      "last_evaluated_ts": "2027-01-01T09:50:00+05:30"
+    }
+  }
 }

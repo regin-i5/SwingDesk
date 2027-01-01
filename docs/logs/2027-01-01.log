@@ -5,3 +5,10 @@ Slot=09:35 IST (lag +1.2m) | Duration=0.56s | Slots=2/3 | Avail=₹29,879.79 | B
   - BANKBARODA   [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=BREAKOUT (BANKING) Plan=2026-12-18 E1=289.3 E2=305.05 LTP=288.2 Candles=4 (09:15..09:30) | Holding 16 qty: LTP ₹288.20 | Unrl P&L ₹-17.60 (-0.38%) | SL ₹279.90 | T2 ₹338.25.
   - APOLLOHOSP   [ENTRY_MISSED] WAITING_FOR_ENTRY -> WAITING_FOR_ENTRY | Setup=RETEST (PHARMA_HEALTHCARE) Plan=2026-12-31 E1=9538.6 E2=9720.65 LTP=9531.0 Candles=4 (09:15..09:30) | Reason=PRE_0930_FILTER At=09:15:00 | MISSED: Low ₹9,530.50 hit at 09:15 IST (blocked by 09:30 AM entry filter).
 
+==============================================================================
+[01 Jan 2027, 10:35 AM IST] RUN=53092186541 | TRIGGER=workflow_dispatch | STATUS=SUCCESS
+Slot=10:35 IST (lag +0.9m) | Duration=0.76s | Slots=2/3 | Avail=₹29,879.79 | Blocked=₹8,870.80 | Scanned=3 Hits=0 NotHit=0 Missed=1 GapSkip=0 Exits=0 Errors=0
+  - AXISBANK     [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=RETEST (BANKING) Plan=2026-12-17 E1=1414.0 E2=1481.05 LTP=1418.3 Candles=12 (09:35..10:30) | Holding 3 qty: LTP ₹1,418.30 | Unrl P&L ₹+12.90 (+0.30%) | SL ₹1,350.70 | T2 ₹1,628.55.
+  - BANKBARODA   [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=BREAKOUT (BANKING) Plan=2026-12-18 E1=289.3 E2=305.05 LTP=289.0 Candles=12 (09:35..10:30) | Holding 16 qty: LTP ₹289.00 | Unrl P&L ₹-4.80 (-0.10%) | SL ₹279.90 | T2 ₹338.25.
+  - APOLLOHOSP   [ENTRY_MISSED] WAITING_FOR_ENTRY -> REJECTED | Setup=RETEST (PHARMA_HEALTHCARE) Plan=2026-12-31 E1=9538.6 E2=9720.65 LTP=9522.5 Candles=12 (09:35..10:30) | Reason=PULLBACK_NO_DIP At=09:50:00 OHLC=(9519.5/9534.0/9516.0/9522.5) | MISSED (Market regime PULLBACK (Nifty <= 20 EMA): RETEST dip entries paused.)
+
