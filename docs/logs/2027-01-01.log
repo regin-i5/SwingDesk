@@ -36,3 +36,9 @@ Slot=14:35 IST (lag +1.2m) | Duration=0.47s | Slots=2/3 | Avail=₹29,879.79 | B
   - AXISBANK     [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=RETEST (BANKING) Plan=2026-12-17 E1=1414.0 E2=1481.05 LTP=1416.1 Candles=12 (13:35..14:30) | Holding 3 qty: LTP ₹1,416.10 | Unrl P&L ₹+6.30 (+0.15%) | SL ₹1,350.70 | T2 ₹1,628.55.
   - BANKBARODA   [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=BREAKOUT (BANKING) Plan=2026-12-18 E1=289.3 E2=305.05 LTP=288.0 Candles=12 (13:35..14:30) | Holding 16 qty: LTP ₹288.00 | Unrl P&L ₹-20.80 (-0.45%) | SL ₹279.90 | T2 ₹338.25.
 
+==============================================================================
+[01 Jan 2027, 03:35 PM IST] RUN=53123222175 | TRIGGER=workflow_dispatch | STATUS=SUCCESS
+Slot=15:35 IST (lag +0.9m) | Duration=0.88s | Slots=2/3 | Avail=₹29,879.79 | Blocked=₹8,870.80 | Scanned=2 Hits=0 NotHit=0 Missed=0 GapSkip=0 Exits=0 Errors=0
+  - AXISBANK     [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=RETEST (BANKING) Plan=2026-12-17 E1=1414.0 E2=1481.05 LTP=1424.9 Candles=11 (14:35..15:25) | Holding 3 qty: LTP ₹1,424.90 | Unrl P&L ₹+32.70 (+0.77%) | SL ₹1,350.70 | T2 ₹1,628.55.
+  - BANKBARODA   [HOLDING_MONITORED] OPEN_T1 -> OPEN_T1 | Setup=BREAKOUT (BANKING) Plan=2026-12-18 E1=289.3 E2=305.05 LTP=288.15 Candles=11 (14:35..15:25) | Holding 16 qty: LTP ₹288.15 | Unrl P&L ₹-18.40 (-0.40%) | SL ₹279.90 | T2 ₹338.25.
+
